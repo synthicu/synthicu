@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <!-- Displayed chart name: the one setting. The static <title> stays neutral; startup sets the page title from this setting. -->
+    <meta name="chart-brand" content="SynthICU" />
+    <title>Chart</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/time_views.css" />
+    <link rel="stylesheet" href="/document_views.css" />
+    <link rel="stylesheet" href="/review_tray.css" />
+    <link rel="stylesheet" href="/review_workspace.css" />
+    <link rel="stylesheet" href="/workspace_shell.css" />
+    <link rel="stylesheet" href="/session_workspace.css" />
+    <link rel="stylesheet" href="/patient_views.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to chart</a>
+    <div id="app">
+      <main id="main"><p role="status">Loading chart…</p></main>
+    </div>
+    <div id="announcer" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

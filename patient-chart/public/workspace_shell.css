@@ -1,0 +1,329 @@
+/* Chart review shell: the side reader occupies layout space, not chart controls. */
+.tray-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  color: var(--teal);
+  background: #edf5f3;
+  border: 1px solid #c6dcd6;
+  min-width: 44px;
+}
+.tray-count .icon {
+  width: 18px;
+  height: 18px;
+}
+.window-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  margin: 0 0 16px;
+  border: 1px solid #c4d8d4;
+  border-left: 3px solid #377e71;
+  background: #f1f7f5;
+  border-radius: 7px;
+  flex-wrap: wrap;
+}
+.window-ribbon > div:first-child {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.window-ribbon strong {
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.window-ribbon small {
+  color: #49635e;
+  font-size: 0.73rem;
+}
+.window-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.window-actions button {
+  min-height: 36px;
+}
+.window-adjustment {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+}
+.source-destination {
+  padding: 10px 14px;
+  background: #e9f2ff;
+  border: 1px solid #c0d1e8;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.source-destination a {
+  margin-left: 8px;
+}
+.reading-context {
+  display: none;
+}
+.reading-commands {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 0 16px;
+}
+.page-heading {
+  flex-wrap: wrap;
+}
+.reading-toggle {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+.drawer-footer {
+  flex-wrap: wrap;
+}
+@media (min-width: 1200px) {
+  .chart-shell.with-detail {
+    padding-right: 445px;
+  }
+  .with-detail .chart-main {
+    padding-right: 24px;
+  }
+  .with-detail .header-actions {
+    padding-right: 0;
+  }
+  .with-detail .header-search,
+  .with-detail .encounter-context {
+    display: none;
+  }
+  .with-detail .mobile-search {
+    display: flex;
+  }
+  .with-detail .patient-context {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .with-detail .header-actions {
+    margin-left: auto;
+  }
+  .with-detail .safety-line {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .record-drawer {
+    width: min(600px, 90vw);
+  }
+}
+@media (max-width: 900px) {
+  .window-ribbon {
+    padding: 10px 12px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .window-ribbon strong {
+    font-size: 0.8rem;
+  }
+  .window-ribbon small {
+    font-size: 0.68rem;
+  }
+  .window-actions {
+    width: 100%;
+  }
+  .window-actions button {
+    min-height: 44px;
+  }
+  .header-actions .tray-count {
+    min-width: 40px;
+    padding: 6px;
+  }
+  .reading-toggle {
+    min-height: 44px;
+  }
+}
+/* Small visual viewports and enlarged text trade the full chrome for a compact,
+   persistent patient/cutoff context. All controls remain in Chart controls. */
+.space-constrained .chart-header,
+.reading-mode .chart-header,
+.space-constrained .bottom-nav,
+.reading-mode .bottom-nav {
+  display: none;
+}
+.space-constrained .reading-context,
+.reading-mode .reading-context {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  padding: 8px 12px;
+  background: #f6faf8;
+  border-bottom: 1px solid #b7ccc5;
+}
+.reading-context > div {
+  flex: 1;
+  min-width: 150px;
+  display: grid;
+  gap: 2px;
+}
+.reading-context strong {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.reading-context span {
+  font-size: 0.62rem;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.reading-context small {
+  font-size: 0.59rem;
+  color: #596b65;
+}
+.reading-context button {
+  font-size: 0.7rem;
+  min-height: 44px;
+  padding: 7px 9px;
+}
+.space-constrained .chart-main,
+.reading-mode .chart-main {
+  padding-bottom: 20px;
+}
+.space-constrained .sidebar,
+.reading-mode .sidebar {
+  display: none;
+}
+.space-constrained.chart-shell,
+.reading-mode.chart-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+.space-constrained .workspace,
+.reading-mode .workspace {
+  margin-left: 0;
+}
+.space-constrained .page-heading > p,
+.space-constrained .page-cutoff {
+  display: none;
+}
+/* Let long text flow through the whole reader instead of trapping it in a
+   zero-height flex body between oversized fixed header/footer blocks. */
+.record-drawer.scrolling-reader {
+  overflow: auto;
+  display: block;
+  scroll-padding-top: 60px;
+}
+.scrolling-reader .drawer-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 6px 10px;
+  background: white;
+  min-height: 0;
+  align-items: center;
+}
+.scrolling-reader .drawer-header .eyebrow {
+  display: none;
+}
+.scrolling-reader .drawer-header h2 {
+  font-size: 0.86rem;
+  margin: 0;
+}
+.scrolling-reader .drawer-patient {
+  font-size: 0.65rem;
+}
+.scrolling-reader .drawer-patient small {
+  font-size: 0.63rem;
+}
+.scrolling-reader .drawer-body {
+  overflow: visible;
+  flex: none;
+  min-height: 220px;
+}
+.scrolling-reader .drawer-footer {
+  position: static;
+}
+.scrolling-reader .drawer-header .icon-button {
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-context {
+    scroll-behavior: auto;
+  }
+}
+.window-ribbon ~ .time-workspace .tv-window {
+  display: none;
+}
+.window-ribbon ~ .review-workspace .rw-scope {
+  display: none;
+}
+.overview-coverage {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.scrolling-reader .drawer-patient {
+  position: sticky;
+  top: var(--reader-title-height, 50px);
+  z-index: 1;
+}
+.record-drawer.scrolling-reader {
+  scroll-padding-top: calc(
+    var(--reader-title-height, 50px) + var(--reader-context-height, 80px) + 8px
+  );
+}
+@media (max-width: 700px) {
+  .page-heading > div > p {
+    display: none;
+  }
+  .window-ribbon {
+    padding: 8px 10px;
+  }
+  .window-ribbon .eyebrow {
+    font-size: 0.6rem;
+  }
+  .window-ribbon small {
+    font-size: 0.63rem;
+  }
+}
+.revealed-source {
+  outline: 3px solid #b78b38;
+  outline-offset: 3px;
+  background: #fff6dd;
+}
+/* Preserve identical numeric/lane time coordinates without scaling desktop
+   source plots to the entire width of a large workstation. */
+.rw-plot svg,
+.rw-event-lanes svg {
+  max-width: 760px;
+  margin-inline: auto;
+}
+@media (min-width: 1000px) {
+  .rw-sample-inspector {
+    grid-template-columns: minmax(130px, 0.5fr) minmax(0, 2fr) auto;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .rw-sample-inspector > .rw-nearest-label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .rw-sample-inspector > strong {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .rw-sample-inspector > [data-rw-nearest-times] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .rw-sample-inspector > small {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .rw-sample-inspector > div {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}

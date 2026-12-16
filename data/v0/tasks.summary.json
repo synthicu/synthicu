@@ -1,0 +1,86 @@
+{
+  "answer_types": {
+    "enum": 722,
+    "integer": 911,
+    "list": 1884,
+    "number": 2499,
+    "time": 1003
+  },
+  "by_family": {
+    "allergy": {
+      "boundary": 0,
+      "codified": 248,
+      "n": 248
+    },
+    "first_time": {
+      "boundary": 49,
+      "codified": 498,
+      "n": 547
+    },
+    "latest_value": {
+      "boundary": 0,
+      "codified": 988,
+      "n": 988
+    },
+    "medication": {
+      "boundary": 0,
+      "codified": 2624,
+      "n": 2624
+    },
+    "pending": {
+      "boundary": 0,
+      "codified": 412,
+      "n": 412
+    },
+    "revision": {
+      "boundary": 0,
+      "codified": 425,
+      "n": 425
+    },
+    "score_at_time": {
+      "boundary": 160,
+      "codified": 833,
+      "n": 993
+    },
+    "trend": {
+      "boundary": 0,
+      "codified": 482,
+      "n": 482
+    },
+    "update": {
+      "boundary": 0,
+      "codified": 300,
+      "n": 300
+    }
+  },
+  "codified_share": 0.9702,
+  "label": "Synthetic data. Clinically unreviewed.",
+  "n_items": 7019,
+  "n_stays": 300,
+  "n_stays_with_items": 300,
+  "seed": 20261007,
+  "splits": {
+    "test": 1367,
+    "train": 5652
+  },
+  "tags": {
+    "amended": 362,
+    "artefact": 116,
+    "haemolysed": 45,
+    "hold": 3,
+    "late_entry": 906,
+    "missing_window": 99,
+    "not_collected": 172,
+    "omission": 47,
+    "pending_imaging": 74,
+    "pending_micro": 198,
+    "phase:early": 1526,
+    "phase:other": 3035,
+    "phase:recovery": 1154,
+    "phase:worst": 1304,
+    "split:test": 1367,
+    "split:train": 5652,
+    "weight_discrepancy": 162,
+    "withheld": 9
+  }
+}

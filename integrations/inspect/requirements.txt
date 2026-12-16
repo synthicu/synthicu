@@ -1,0 +1,3 @@
+# Synthetic data. Clinically unreviewed.
+# Inspect API target; installs nothing at task runtime.
+inspect-ai==0.3.291

@@ -1,0 +1,1144 @@
+{
+  "allowlist_sha256": "b18c14b1631c39e8de6b623747f49bdca444c07de92e99e31322aeb2ad8e0996",
+  "build_platform": {
+    "implementation": "CPython",
+    "libc": "",
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "system": "Darwin"
+  },
+  "built_artifacts": {
+    "synthicu-0.1.0-py3-none-any.whl": {
+      "sha256": "f3b7a623c2d4ede0598c7d4447a59672e3541b681fdfa6e836fa195247333ce2",
+      "size": 474420
+    },
+    "synthicu-0.1.0.tar.gz": {
+      "sha256": "c5fc208932c8ca39cc2d948cffe8c721c2a42c779f1aa1585f86872ae8fd3b5c",
+      "size": 422475
+    }
+  },
+  "clean_install": {
+    "chart_files": {
+      "chart_data.py": "8751d86915a06fb4e3ebad9385a45584cfbc7ba1ff70b0c6860fc96ca5d528ef",
+      "demo_fixture.py": "c4feab22b72957cddf02f0dbb36a33cae0c979c4a5fe5c633dd7431c250abc8f",
+      "descriptive_dictionary.py": "ff7da42a5f8cd73f19d90e852672475216f48d2b88f1d3f2d1020d27018398ac",
+      "server.py": "a2240870d4c61d2b8d699c4324d4e342c6053a8abc6229100cb136008e8f6128",
+      "session_store.py": "0ee08319b92338412c403578a083ed2ea8e503cc5494b1252f85711bf2328291",
+      "source_snapshot.py": "473b16038c6702725ec1e66ebc319ffee3dcbbddd1b0b1d90250f0d75a7493cc"
+    },
+    "chart_modules": [
+      "chart_data",
+      "demo_fixture",
+      "descriptive_dictionary",
+      "server",
+      "session_store",
+      "source_snapshot"
+    ],
+    "dependencies": {
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "attrs": "26.1.0",
+      "certifi": "2026.10.23",
+      "click": "8.5.0",
+      "fastapi": "0.143.0",
+      "fhir.resources": "8.3.0",
+      "fhir_core": "1.1.11",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "hypothesis": "6.169.0",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "numpy": "2.5.4",
+      "opentelemetry-api": "1.45.1",
+      "packaging": "26.3",
+      "pandas": "3.0.6",
+      "pip": "26.2.2",
+      "pluggy": "1.6.0",
+      "pyarrow": "25.0.1",
+      "pydantic": "2.14.1",
+      "pydantic_core": "2.50.1",
+      "pytest": "9.1.1",
+      "python-dateutil": "2.9.0.post0",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "setuptools": "84.2.1",
+      "six": "1.17.0",
+      "sortedcontainers": "2.4.0",
+      "starlette": "1.8.0",
+      "synthicu": "0.1.0",
+      "typing-inspection": "0.4.4",
+      "typing_extensions": "4.16.0",
+      "uvicorn": "0.54.0",
+      "wheel": "0.48.0"
+    },
+    "modules": [
+      "synthicu",
+      "synthicu.answers",
+      "synthicu.answers.ards",
+      "synthicu.answers.boundary",
+      "synthicu.answers.common",
+      "synthicu.answers.derived",
+      "synthicu.answers.dka",
+      "synthicu.answers.fluids",
+      "synthicu.answers.kdigo",
+      "synthicu.answers.news2",
+      "synthicu.answers.registry",
+      "synthicu.answers.revision",
+      "synthicu.answers.sepsis",
+      "synthicu.answers.sofa",
+      "synthicu.answers.sofa2",
+      "synthicu.answers.vasoactive",
+      "synthicu.chart_comments",
+      "synthicu.cli",
+      "synthicu.export",
+      "synthicu.export.codes",
+      "synthicu.export.csv",
+      "synthicu.export.dictionary",
+      "synthicu.export.fhir",
+      "synthicu.items",
+      "synthicu.record",
+      "synthicu.record.store",
+      "synthicu.record.view",
+      "synthicu.rng",
+      "synthicu.runner",
+      "synthicu.runner.adapters",
+      "synthicu.runner.azure",
+      "synthicu.runner.bedrock",
+      "synthicu.runner.bedrock_chat",
+      "synthicu.runner.cli",
+      "synthicu.runner.config",
+      "synthicu.runner.controls",
+      "synthicu.runner.core",
+      "synthicu.runner.environment",
+      "synthicu.runner.expert_episode",
+      "synthicu.runner.expert_reader",
+      "synthicu.runner.gemini",
+      "synthicu.runner.observations",
+      "synthicu.runner.redaction_state",
+      "synthicu.runner.results",
+      "synthicu.runner.retention",
+      "synthicu.runner.rolling",
+      "synthicu.runner.safety",
+      "synthicu.runner.trace",
+      "synthicu.schema",
+      "synthicu.selfcheck",
+      "synthicu.tasks",
+      "synthicu.tasks.allergy_text",
+      "synthicu.tasks.baselines",
+      "synthicu.tasks.common",
+      "synthicu.tasks.families",
+      "synthicu.tasks.families.allergy",
+      "synthicu.tasks.families.first_time",
+      "synthicu.tasks.families.latest_value",
+      "synthicu.tasks.families.medication",
+      "synthicu.tasks.families.pending",
+      "synthicu.tasks.families.revision",
+      "synthicu.tasks.families.score_at_time",
+      "synthicu.tasks.families.trend",
+      "synthicu.tasks.families.update",
+      "synthicu.tasks.generate",
+      "synthicu.tasks.generate_allergy",
+      "synthicu.tasks.generate_medication",
+      "synthicu.tasks.medication_text",
+      "synthicu.tasks.rolling",
+      "synthicu.tasks.rolling_baselines",
+      "synthicu.tasks.schema",
+      "synthicu.tasks.score",
+      "synthicu.tasks.source",
+      "synthicu.tasks.templates",
+      "synthicu.tools",
+      "synthicu.tools.audit",
+      "synthicu.tools.common",
+      "synthicu.tools.drug_rounds",
+      "synthicu.tools.prescriptions",
+      "synthicu.tools.rolling",
+      "synthicu.tools.schemas",
+      "synthicu.tools.server",
+      "synthicu.tools.task_source",
+      "synthicu.tools.tools",
+      "synthicu.units",
+      "synthicu.viewer",
+      "synthicu.viewer.build"
+    ],
+    "package_files": {
+      "__init__.py": "15c7d4b7d993f06dd96c96189447270b7c65d261579d267969f44f8d8b2910f3",
+      "answers/__init__.py": "33721b87dc56a5758b8ee635571d5e5cf7fced307fc862b4ad749808b57e5106",
+      "answers/ards.py": "eb119a9ccf500e6a940c2e00a1e3dfd2c3ec613484366540e382c79b8c96572c",
+      "answers/boundary.py": "2a173d64b971f2cc4d450d87ce24f6b9001f0f182a5057a8b629f1de72523e8c",
+      "answers/common.py": "163afe695a7ebf54d068bd355b3affaa749c1d0255b9907df2a3e24e3b2d835a",
+      "answers/derived.py": "1b1261ef2c5ef1d29bc6c5705c205c32157e014171b2e5c95f7248c4f1f73bd7",
+      "answers/dka.py": "9f0b1e010366d1fc21d0534ec6c72a4672ac9efc7625c00f5ce8ae8329de5329",
+      "answers/fluids.py": "ca37b0c8ed2b1441bc990d8b904fed734a84f536ecf14c62bc1d098ecc05f22b",
+      "answers/kdigo.py": "ad7540a778b53d1d76136d34ba06f1ea81765afaf80b34d9b838617be75b1201",
+      "answers/news2.py": "1618c0c0907302df528a0370840ed75e8017a90735de661a654c2f19e5b062fe",
+      "answers/registry.py": "833fa864e2661769847729b45d70e03c1cd75241a557884c656e5a05d3020b6e",
+      "answers/revision.py": "6cc9f8c5c8e6fc40d5716b3a64cc93ea68d804a6514aacc1c38a5016e73418e7",
+      "answers/sepsis.py": "d95691b910024d521b14f06abe7d3214a31805a866a82f5d56cf98811a05a42c",
+      "answers/sofa.py": "960781896503f5664198de5401b1872119d1317d329be8c82fa61436b808e955",
+      "answers/sofa2.py": "b3e47488c0c1118dfea4762c7218b67711bbe38f99ea400663fc2f2025769606",
+      "answers/vasoactive.py": "bf7125fa59a0f262057f5e6dc97fef9988e55ce3305013480c4ccdf4b37e0695",
+      "chart_comments.py": "0dca114cbff9122ccc94d12b3e19892a3bffc827e969a1c1df719ba44b36bf68",
+      "cli.py": "3e38b235999a3821746616dbed318a95de191587601997e75c7af84c88beaea6",
+      "export/__init__.py": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54",
+      "export/codes.py": "4e2b0d9cc66052df7cdbd70d5c9dcd951ec85e745b3321852863f0cc16fcfa40",
+      "export/csv.py": "a7f072757c0c3606d018547786518198c2c310cad8976be264aa1968d5817917",
+      "export/dictionary.py": "9fd6e065a1243e038718442fcfbee5385aadf06cc7ab63085fe849ab225f34e6",
+      "export/fhir.py": "b57a868e1a08d06ca1a700b4625d1ce13daf5687af857ca49afe00f4f64a7754",
+      "items.py": "143c03f6e06670e1f7f38656ae743f43637638c81888787bec3231042da4eeff",
+      "record/__init__.py": "299658cc99f42d6d8ae4d759385a6711540a486ac1aa84ceb63eb1245cfeba9b",
+      "record/store.py": "fb4b967900b0fe0b11ec9d220fdce387c9ae97ce5e85e5081ef17b3e6b0e4a58",
+      "record/view.py": "cc8a2d7978fae9e7b65e2ff798be366a02dc0d4a4ffec69f2d88bfeeab5601f8",
+      "rng.py": "373dd7c822387151d6a7a81c1a5a359524817dcb785076b45f3f2a1d0adf0b28",
+      "runner/__init__.py": "5af946569b9fca6b1140c803fe291febdf34399d7c9010af8ab44fa1ce9d6f3c",
+      "runner/adapters.py": "8dfc7e90e9d44c4e1dd91054f677eec202c944775d465163777c8ce09ba2daf0",
+      "runner/azure.py": "388f15324606fbff21e62da468734f22c0846f484f375ed968c70b3b1061cfb6",
+      "runner/bedrock.py": "a4fcdde11f96e3b02529abf8dc1710349693676dd6cf375129cf446542722da2",
+      "runner/bedrock_chat.py": "9dac9d8928ff43250ae15ff6d983c0e3ac1e1abf9ab4fc984ae663ef6c42d108",
+      "runner/cli.py": "5234f5829139b04acb30b2ed8cc3ab5814b6fd01267507c391bcedd5031a4479",
+      "runner/config.py": "c37584109b0bbe20f55e64c7d101604a04c2873bbf25af3fed17139b5acb9bac",
+      "runner/controls.py": "81ae87164ce34022e8d3f11d6427cb5161c9917cf177aa25fc41063814a1150d",
+      "runner/core.py": "28e79475d68e842ba9d99b8b5930e5655a2b05ddc52f6ef9220cab1ad0964b2d",
+      "runner/environment.py": "79fb2abf7de49786e410afdf67ca1e07917796296b864d633f8aeb16094804ec",
+      "runner/expert_episode.py": "b36218d9b113494efc89314a779460b90a422deaeed00dc4a7cebd0aa62a4d7e",
+      "runner/expert_reader.py": "4866660764d3125baba083c48b82dc4622cf076dc87adcdd1940635c7b5a6d7a",
+      "runner/gemini.py": "c88e8ca3c7ed8303fe036cbd401845000af6b1e1334e12c874dd79a43c0b58d5",
+      "runner/observations.py": "74ad90528fb5ed34c1d6be0b830e37582dfa20df1468987b5ddec431abaea1b2",
+      "runner/redaction_state.py": "0b208c74a6d4f2e4cbbfa70d5edb5f31a5806ccea7a37ee53f8bb024fcce8d15",
+      "runner/results.py": "fc58d8efb8d545e236a894ca2c44a4e4d04e5d2f7979ceb7f95a652769e2d292",
+      "runner/retention.py": "57aa079716529bc5807fea3a707ee31a60cbf6cf8e12a60c9176617622adaf0b",
+      "runner/rolling.py": "33c82f8a0a24b234dff949baa1f1bb484ef1ea809ec209588f474bc0145c0c80",
+      "runner/safety.py": "ddf1ad9a055b8655544d764a74c6f4c09fe9a82d4404850427e42781d4d20364",
+      "runner/trace.py": "0c00788a79b5fb97f09ae159f4d5be3beadaaf3dc629caf391aa1110892d7174",
+      "schema.py": "9e3aabb123317b8d45e6ab64ae95f6f34aebdf29d0a6ef732d03e2526796a27b",
+      "selfcheck.py": "9a2ede8de06986db2d6c7c98a4aa5db49dab6f28c7c388c9fbe7c20d9bea516f",
+      "tasks/__init__.py": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54",
+      "tasks/allergy_text.py": "632062322fef111691592e5675952d747bfe6a3f1400a778d87b3740061406c6",
+      "tasks/baselines.py": "0e7b51041fac9e46e7cc620e77e4d3107f3fbd52a7727e99594df1a0734a2b10",
+      "tasks/common.py": "9999229db8311d35a0bdd5491ff316902d424e38805d379d57c9b4cf5ff29824",
+      "tasks/families/__init__.py": "982f22949b02c0d6e04d6e07756cab2de9aae373cc86c7afc77c94576bb4e371",
+      "tasks/families/allergy.py": "1bda8d2a7335bd688d426d67de66a0d4034c4774b02942840463eb03139e8c73",
+      "tasks/families/first_time.py": "2a25db343f7096e30a5607af93595dc1506e3bd914fade9ff83348330497ca9d",
+      "tasks/families/latest_value.py": "85f9ed588948aa81e71a8b245f090f7a19f75cbd71487a2e9ffa53bebdcc85d9",
+      "tasks/families/medication.py": "50e2fb196d03e099ff41016d69c01cfbfce01848b1def68ab667e0d89bf17f54",
+      "tasks/families/pending.py": "c793c046f30970a4090705d24f10cdccfcde93aaccdb271c9cf32f25f6549541",
+      "tasks/families/revision.py": "8bd2f5883e5d17b44930fa734a7976d8c3d19340721b293a50e62c6028112c0d",
+      "tasks/families/score_at_time.py": "3c8b3fe96712bc7fcac0257256d8db515624bd5407ce2eeb4aa80f1d37bd7391",
+      "tasks/families/trend.py": "228432ec0b9bbd5bf1d64c30ea8d195740407d31f48bd2d061145f4242fb870d",
+      "tasks/families/update.py": "273b418eb1e21b49d3b1e93f7ecd02bb93999474088243b06e4f51ce656e5c75",
+      "tasks/generate.py": "2390f8480af3ba749ea3cbbbb30b48958d08c52776e90d195213b91172f87f74",
+      "tasks/generate_allergy.py": "b91d3fa06a5031034349d4f3fe86c03321cac8076d4f4b0a6ffebd809fa83666",
+      "tasks/generate_medication.py": "fd91d35342c305c31cd623b0f920729e24bdfe1746134e3a82b7fd3fd86dccf3",
+      "tasks/medication_text.py": "50b8c3668fb899b96e828b377b9e60d3bcf1b95d4eaf13b97b0fcc1a6da4424b",
+      "tasks/rolling.py": "bd1fb01c4e36a1b6c79693935814436c4e08fb931d99988dfcc18e8decf13b4b",
+      "tasks/rolling_baselines.py": "92b52e294677f6d1001ee626e31ddab81c980c626cc1a8b98f384c3d718638ad",
+      "tasks/schema.py": "ace830236bdc0a5ba289fd8ad630a7a04b5da1db9eee0604e9614645bd3287ad",
+      "tasks/score.py": "0bfab3d00144179f91bd642bf4506b3812f7a6f4c3a4df83e817e503b780338c",
+      "tasks/source.py": "a07b40da2cf041b1a7edce8217518463eed5f9e42133f0c0c1a59339ed1ce1e7",
+      "tasks/templates.py": "a133e4c093ab766528c781ab1ed4b1f3cf54b9a1405d0297837b9c27110c3ca6",
+      "tools/__init__.py": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54",
+      "tools/audit.py": "481db5ce2849a9408381c9a616e97db31d5a43e14c3377cc8019db64f35c8046",
+      "tools/common.py": "99748f3ba3f6950145ae5d4d86e54d1da5573e1a59460cf9faaecfdbcf65cf57",
+      "tools/drug_rounds.py": "4811f67e36a1b347724511158a5a3deb4c8931e887a9871c73f4e9ea891f79b9",
+      "tools/prescriptions.py": "64b7df5829970422daf01a26fea1de477821892359e4ccca82d6fb4a05713aeb",
+      "tools/rolling.py": "1bf28ae4fd6de96da531e2eaaa8b147df551088c9d4417156f9def70448f3eea",
+      "tools/schemas.py": "6b53c427369ad35978127641c84d295438a6faf5b780bbf5739aeaedda4bda70",
+      "tools/server.py": "13238213a52f1eb3536600c97b14ea1bd312153cdd2d1e3142e5b79a51cc87aa",
+      "tools/task_source.py": "0eaf90b38e45733881bf2c5a8505e1b22ddaebdb4b415c8f478ad34bfdae6b6b",
+      "tools/tools.py": "1cae44898b5496df1fb4d3e9056ead84840dd35b25bdf98797658aa938d36f48",
+      "units.py": "3fc3d46970b98844d2c4be4dc3b555456c843198aa40af614101600c39ab7548",
+      "viewer/__init__.py": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54",
+      "viewer/app.js": "be0b440954dd71765d7e07ce1a049735832b4a91c1779b76633d33d58184dece",
+      "viewer/asof.js": "631124f4c9e756dca5d18a3221ff86a5512824407f08d925e06840e560569821",
+      "viewer/build.py": "43a84ba60f87a5af187c587ceab3da9ef11e1908562a0cb514ca0cbd41525939",
+      "viewer/style.css": "b0dc33ad008d96def97a5a3cdc7ec0971dc9e82ca41c4d092d071b431158934d",
+      "viewer/template.html": "6920c7ed3d619b53b8ab36dedc192944f05484b95c001ba5911b69367dafb76b"
+    },
+    "status": "passed"
+  },
+  "cohort_measurement_sources": {
+    "w1-a/dev": "ee0a758a66f15cdb94482d0220c29596c59a3034",
+    "w1-a/v0": "ee0a758a66f15cdb94482d0220c29596c59a3034",
+    "w1-b/dev": "ee0a758a66f15cdb94482d0220c29596c59a3034",
+    "w1-b/v0": "ee0a758a66f15cdb94482d0220c29596c59a3034",
+    "w4-a/dev": "ee0a758a66f15cdb94482d0220c29596c59a3034",
+    "w4-a/v0": "ee0a758a66f15cdb94482d0220c29596c59a3034",
+    "w4-b/dev": "ee0a758a66f15cdb94482d0220c29596c59a3034",
+    "w4-b/v0": "ee0a758a66f15cdb94482d0220c29596c59a3034"
+  },
+  "dry_run": true,
+  "files": {
+    ".gitignore": {
+      "bytes": 149,
+      "sha256": "09438781f2e6c52641ce5776e66c61a61b2806704ac07a9280e31756eef7c493"
+    },
+    "CHANGELOG.md": {
+      "bytes": 6152,
+      "sha256": "ad1892138617a551259eaf7147111506e0743ed75fc2992ff2dfd4cea5883dd2"
+    },
+    "CITATION.cff": {
+      "bytes": 646,
+      "sha256": "8d3130264b659f2cd90ecabb6236bcb1fe5063a58ae950234a23db95cc14db7d"
+    },
+    "CONTRIBUTING.md": {
+      "bytes": 6158,
+      "sha256": "2937a8fabde85db98c94058ed759112932d66f41c0dafe6153b34e636a0a1ab9"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "LICENSE-DATA": {
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "MANIFEST.in": {
+      "bytes": 151,
+      "sha256": "7058ff476fd6a1cbfe5d0150d4a10a9b7c59490bd510ae6b28869452dcb5e45a"
+    },
+    "NOTICE": {
+      "bytes": 2506,
+      "sha256": "086a94ba6a1553c860c75802a670589f3c574e3ed426b26ee7eb79597ab195cb"
+    },
+    "README.md": {
+      "bytes": 2525,
+      "sha256": "439f1b202a8c1f02524c8abb448092cb29cbb4226d5047c81f77e919bbeb15e3"
+    },
+    "SECURITY.md": {
+      "bytes": 3389,
+      "sha256": "07283d9b24e988dacc1586be9eb09ee9f833e851398e53bb0e76e6845c25dc7a"
+    },
+    "data/dev/manifest.json": {
+      "bytes": 2883,
+      "sha256": "9b06f9f9903a85ca2a1047b184096cb93c95fcf7ee77e57f4a6ac442c853d487"
+    },
+    "data/dev/tasks.jsonl": {
+      "bytes": 585472,
+      "sha256": "a1355d953a0efc9efdbc7d6ce669524a3e46123595e254474c90a152bb703dae"
+    },
+    "data/dev/tasks.summary.json": {
+      "bytes": 1513,
+      "sha256": "8005f69323075564bf556dbbf79d7f0669121fcdd5b0bfa3c1dbe1ebdc34855d"
+    },
+    "data/dev/visible/admissions.parquet": {
+      "bytes": 6392,
+      "sha256": "c3ddcff7a4b3e9d141ef15c9f7a34a5b636d402ec813c241ae4077df563d5c58"
+    },
+    "data/dev/visible/allergies.parquet": {
+      "bytes": 8851,
+      "sha256": "7f93e2ca60db2545e60192572cf0b0f7e56a9c9bf7df686ed21b8dfa09e232ec"
+    },
+    "data/dev/visible/chart_events.parquet": {
+      "bytes": 1011713,
+      "sha256": "e02582d0d98412d7eaae9948b5d07eec5ee0eb95349b474fb763174168702356"
+    },
+    "data/dev/visible/conditions.parquet": {
+      "bytes": 12756,
+      "sha256": "e4653813830e9f68341e2e13895fc1064e6c175a2e76a670fc23eae26bb18a8d"
+    },
+    "data/dev/visible/dictionary.json": {
+      "bytes": 114725,
+      "sha256": "995ed2456f6659e0cc2ea8f348834792c4889a7b4f9e81499f4ba8d4dc4c09fd"
+    },
+    "data/dev/visible/discharges.parquet": {
+      "bytes": 5558,
+      "sha256": "c2a39ce882efd158b75f9312acc20f89887d34604859d759a7faca45035d139a"
+    },
+    "data/dev/visible/dose_omissions.parquet": {
+      "bytes": 8147,
+      "sha256": "aa4f53ed58a855a5d663460732c1f3a34ef76b0c8dc1e3f9cdba01f10ed16ef1"
+    },
+    "data/dev/visible/fluid_io.parquet": {
+      "bytes": 422781,
+      "sha256": "5c3b7d7d29e5d44516c553c689f5998affaf20c259b4ac64d9140e2a171b5a69"
+    },
+    "data/dev/visible/imaging_reports.parquet": {
+      "bytes": 19410,
+      "sha256": "433f7e63d39a253fee38ea04d7c8fb1b0120afd795c078e47cce0d02ad4da676"
+    },
+    "data/dev/visible/lab_results.parquet": {
+      "bytes": 332376,
+      "sha256": "2ad144d6d4543e3c5dbbf7b14a30c31059012a823d626b93350cb70f29d91d9a"
+    },
+    "data/dev/visible/medication_administrations.parquet": {
+      "bytes": 201666,
+      "sha256": "09dc94663a610b7e3104443b844add2e9a2de849ee857ae609a8e3d399fe5fe8"
+    },
+    "data/dev/visible/micro_results.parquet": {
+      "bytes": 10842,
+      "sha256": "d36abed63e45562b0cd6bfaad983338bc1f678fc51ed59a39a571ad7c8131cc7"
+    },
+    "data/dev/visible/notes.parquet": {
+      "bytes": 361332,
+      "sha256": "53202eada0fb4a927a4d962fe701b2ad888c242f60ab51f21552d8132cf90153"
+    },
+    "data/dev/visible/orders.parquet": {
+      "bytes": 216454,
+      "sha256": "8f20e82d5cf3bd1d089c661848a88c2d5bc533cb68d77ade05dae64e36fea10a"
+    },
+    "data/dev/visible/patients.parquet": {
+      "bytes": 9910,
+      "sha256": "950ad302017c376c42065a40b1048bfd8203b0b6fd51b57787043912ad437233"
+    },
+    "data/dev/visible/prescription_holds.parquet": {
+      "bytes": 6512,
+      "sha256": "2b9f23bc509dac7fe2c201b5d2ba22d7da3d57721da82408b881ae75ea6f2cd2"
+    },
+    "data/dev/visible/prescriptions.parquet": {
+      "bytes": 66542,
+      "sha256": "384cb08ce22e7d33ef0a9c14befb465100c0e959e33db2eda851cf684493dce3"
+    },
+    "data/dev/visible/procedures.parquet": {
+      "bytes": 18667,
+      "sha256": "83da969db840086cd575b6ce1c089262ae2e08f5e66e967c9ed82da9d102e6dc"
+    },
+    "data/dev/visible/usual_medicines.parquet": {
+      "bytes": 13469,
+      "sha256": "3554abb21cf473e37514266dac7839a5d3713efeb3bd7a359dea75385373c87d"
+    },
+    "data/v0/manifest.json": {
+      "bytes": 2902,
+      "sha256": "d2a8058e88e5a1100165173a9ed3ba9deaf72e259c1d3fc3807bb8d8863b1662"
+    },
+    "data/v0/tasks.jsonl": {
+      "bytes": 5637141,
+      "sha256": "242a56ab9e273a685f6f97f0761b4f629aa46631f279e1c5569c55c67b475f49"
+    },
+    "data/v0/tasks.summary.json": {
+      "bytes": 1574,
+      "sha256": "3c9b525271ad73799fb3feecc7a9d0f2b3e5f68ec554f1939554da7fae75185d"
+    },
+    "data/v0/visible/admissions.parquet": {
+      "bytes": 17072,
+      "sha256": "cf7750e4bf5453f17f1e99426c7344fabe6ba5dd166befbf9a162e0f3d7d5b98"
+    },
+    "data/v0/visible/allergies.parquet": {
+      "bytes": 24426,
+      "sha256": "e1e13b9eca5711f18d65202df19020c7211278d2345b543b2b38b5c601d84981"
+    },
+    "data/v0/visible/chart_events.parquet": {
+      "bytes": 7532290,
+      "sha256": "a352cc160c04f6ca2933ceefefc3c807aa2a7b8d9f91a394ace3da7c7da36c47"
+    },
+    "data/v0/visible/conditions.parquet": {
+      "bytes": 63085,
+      "sha256": "a23e0e0e5fd109cf780b2ab469e4a08e3f4c334952545d9a3b6b388f14ba435c"
+    },
+    "data/v0/visible/dictionary.json": {
+      "bytes": 114725,
+      "sha256": "995ed2456f6659e0cc2ea8f348834792c4889a7b4f9e81499f4ba8d4dc4c09fd"
+    },
+    "data/v0/visible/discharges.parquet": {
+      "bytes": 13706,
+      "sha256": "8b6bc49c83ec98678ee2dd1b9bd8f0e606bbb290c99e69eaa397c4fc24455bb9"
+    },
+    "data/v0/visible/dose_omissions.parquet": {
+      "bytes": 25731,
+      "sha256": "a09a92b6ad8798f12f64c40e82bc733fb8aed70f6a55941e3f198aa37b9f7432"
+    },
+    "data/v0/visible/fluid_io.parquet": {
+      "bytes": 3131463,
+      "sha256": "3dd6cc7beb659160ffd48c76313f5d0eaea24a2e5ec635eb62ae3827a2504111"
+    },
+    "data/v0/visible/imaging_reports.parquet": {
+      "bytes": 99102,
+      "sha256": "b422ed197247032a86dbcaa87a81dda9f3d8a249687ae39f2a0b8940258e08e9"
+    },
+    "data/v0/visible/lab_results.parquet": {
+      "bytes": 2534409,
+      "sha256": "a72f5943837c5122b5aa855199c30382a622160f531f887771da2b4df801adfc"
+    },
+    "data/v0/visible/medication_administrations.parquet": {
+      "bytes": 1694657,
+      "sha256": "2149f45fd25881ede79250a1999457bba5d005bc6733e3ebf8fe42595148d186"
+    },
+    "data/v0/visible/micro_results.parquet": {
+      "bytes": 27173,
+      "sha256": "ba687eb2c5e6a2c1e19b55b8f1f217ade5173c5f0220722314c0c309fb0e04f5"
+    },
+    "data/v0/visible/notes.parquet": {
+      "bytes": 3186780,
+      "sha256": "ba49989c876c4f24383e8388a460f6cf6e3549167bdf633449177dad295d92bb"
+    },
+    "data/v0/visible/orders.parquet": {
+      "bytes": 1769653,
+      "sha256": "178ddfad9bdbd14b5e4016db21ba403e00093a249c95764085b37a2b746cc2e3"
+    },
+    "data/v0/visible/patients.parquet": {
+      "bytes": 23056,
+      "sha256": "aad5c081c9d106086d44aef44c07057d9c48c48e6f35d5da78b9f4fb58cfa144"
+    },
+    "data/v0/visible/prescription_holds.parquet": {
+      "bytes": 7740,
+      "sha256": "8c3903a479593318c948fd2e0b81880811e4c0751a29c3f61c9c6444981aa3ec"
+    },
+    "data/v0/visible/prescriptions.parquet": {
+      "bytes": 412123,
+      "sha256": "f9b60077e38d97a1ea58c594bd1a078fda45c83b30e30bbe172ab442082fc20f"
+    },
+    "data/v0/visible/procedures.parquet": {
+      "bytes": 115608,
+      "sha256": "cdd34b4b8f2aebac054a928346e7ff518ef6478706256d0169b9c5546c7d827b"
+    },
+    "data/v0/visible/usual_medicines.parquet": {
+      "bytes": 42984,
+      "sha256": "57809e1ce9a4600d1a0b120ba1961dba4975a671ea6f019a2372683f0c6531b7"
+    },
+    "docs/DICTIONARY.md": {
+      "bytes": 24938,
+      "sha256": "7498d6ae086ea3ac41cef40fc5ffc1686dbcdc351eb24f8a2cc2a3a816f4a2ce"
+    },
+    "docs/INSTALL.md": {
+      "bytes": 8481,
+      "sha256": "67052ac724ad7757ad824aa97e8bd18dc4d714b1428673ce887d356321fa16a4"
+    },
+    "docs/QUICKSTART.md": {
+      "bytes": 6003,
+      "sha256": "dd1b389f92ba39d96f7a2f475d8f5e45865694fa2fa7da197df487bb99659a2a"
+    },
+    "docs/QUICKSTART_10MIN.md": {
+      "bytes": 10777,
+      "sha256": "1298ff5bc070217331b7fc25076f20102c9a33df5fa2e8ae1f4830db6ba2e048"
+    },
+    "docs/ROLLING.md": {
+      "bytes": 9685,
+      "sha256": "6456046331426965e25528f2399c756b7597b34f64eefba92e7a2ae35bee3e9f"
+    },
+    "docs/ROLLING_RUNNER.md": {
+      "bytes": 10113,
+      "sha256": "2d5d49f15d1c13bc9e31cd4d81a94d4f36d98f2a18c04eb6cde0eb4b63c207b3"
+    },
+    "docs/RUNNER.md": {
+      "bytes": 65524,
+      "sha256": "17ab4944662e69fd68414e8c8213c8dacf157592441d7017b110454799a6f430"
+    },
+    "docs/SERVER.md": {
+      "bytes": 33742,
+      "sha256": "e6b491eefa7d959dfa9b4a92634091706ce506473d60ece969eb4a8d4371ea68"
+    },
+    "docs/v1/CLINICIAN_RECORD_EXPLAINER.md": {
+      "bytes": 4840,
+      "sha256": "d16d3d3815ab0d203bd2c5b6a3f0ab638c50ef0a5e9d8dac9c721aa4cd229898"
+    },
+    "docs/v1/DATASHEET.md": {
+      "bytes": 13317,
+      "sha256": "a6cb1b7e7d4f4faf04eedfe445e68270b7544f86b1c0365bdf0d261e2773a913"
+    },
+    "docs/v1/FAQ.md": {
+      "bytes": 9591,
+      "sha256": "a3a6a8989a28485194e8e62b92b31129e18dfc93ba157df07f8c9f568e8f110e"
+    },
+    "docs/v1/FHIR_VALIDATION.md": {
+      "bytes": 2607,
+      "sha256": "e52829f4a9ac94bfd296132469b3b697d8473fda98ca4d8a6940a282a02505fa"
+    },
+    "docs/v1/GLOSSARY.md": {
+      "bytes": 49405,
+      "sha256": "d5758cd2b7559914a1ed0c45e9ab34666e2458be1f778ec5b80bab9656bf66c7"
+    },
+    "docs/v1/KNOWN_LIMITATIONS.md": {
+      "bytes": 13708,
+      "sha256": "0981ef0c1143519d43dbe4b9d790ade91a08847c467f4121606d6771df784042"
+    },
+    "docs/v1/LEADERBOARD_method.md": {
+      "bytes": 9410,
+      "sha256": "db046000316d397587f3721cc70bd41048bcc7e7d253a02bc51c8f7d5fed1bdc"
+    },
+    "docs/v1/OUTSIDE_EVALUATOR.md": {
+      "bytes": 4543,
+      "sha256": "64bca63764f44e7caee638d74db523ff4c1e542fdd8b799a8f07f53555526c0a"
+    },
+    "docs/v1/OVERVIEW.md": {
+      "bytes": 7657,
+      "sha256": "1c7f5206f0c5907d8d7aa82cecc7764efb20070ad13b40a01f566f5dbbad813c"
+    },
+    "docs/v1/PUBLIC_README_v1.md": {
+      "bytes": 17570,
+      "sha256": "6d91cfe92e869e6fc26640fc34bc79c630f17c93980e5d7116d4aa97ecf0188c"
+    },
+    "docs/v1/PUBLIC_REPRODUCIBILITY.md": {
+      "bytes": 19870,
+      "sha256": "e82e339bb3a93633b098be80ded6adae954262dcd6d5097da95c0d1e175bdb78"
+    },
+    "integrations/inspect/README.md": {
+      "bytes": 15888,
+      "sha256": "7751e9375c1c5f9f1580801e7b2668dad2e21b696fe8227aa59e15471af30513"
+    },
+    "integrations/inspect/requirements.txt": {
+      "bytes": 117,
+      "sha256": "79b7a8a046272c50f87c39860f13b56c223ce6d2159d89a4ce0986d8bdd5aa07"
+    },
+    "integrations/inspect/synthicu_task.py": {
+      "bytes": 17552,
+      "sha256": "2297406f66de94ff625053461a81fbeaf491eac312ff10f6381c51a6e6ba16c7"
+    },
+    "integrations/inspect/test_synthicu_task.py": {
+      "bytes": 26261,
+      "sha256": "93703558da4dcf0f84136c0c3c0d9f8a35b095f3d034f979c512966a06a7c4ec"
+    },
+    "patient-chart/chart_data.py": {
+      "bytes": 46954,
+      "sha256": "8751d86915a06fb4e3ebad9385a45584cfbc7ba1ff70b0c6860fc96ca5d528ef"
+    },
+    "patient-chart/demo_fixture.py": {
+      "bytes": 12967,
+      "sha256": "c4feab22b72957cddf02f0dbb36a33cae0c979c4a5fe5c633dd7431c250abc8f"
+    },
+    "patient-chart/descriptive_dictionary.py": {
+      "bytes": 24396,
+      "sha256": "ff7da42a5f8cd73f19d90e852672475216f48d2b88f1d3f2d1020d27018398ac"
+    },
+    "patient-chart/public/app.js": {
+      "bytes": 81456,
+      "sha256": "d3d3ea14b4c4fcb06b41e750eae1a0aa043995d11cd17b08df88e74b99702c1a"
+    },
+    "patient-chart/public/chart_helpers.js": {
+      "bytes": 9011,
+      "sha256": "1c6b02c10f664c94d7f4d59dc66bb1cdde35d8e3ff457f6d043ae6ea74d58b14"
+    },
+    "patient-chart/public/dictionary.js": {
+      "bytes": 12509,
+      "sha256": "dbb36086326d69c2b9ad07cf265acc7b2d459d38566cbc6b06ca940063365b40"
+    },
+    "patient-chart/public/document_views.css": {
+      "bytes": 24589,
+      "sha256": "d9beb809ff513cff58b852ad4f8abbf006b97df81ed139cc7dfe7dacc54218fb"
+    },
+    "patient-chart/public/document_views.js": {
+      "bytes": 57171,
+      "sha256": "b0df2022f76e2788629ff2e9bd6f59d97a3bb418c144ac23e25c50aa0b2a2920"
+    },
+    "patient-chart/public/index.html": {
+      "bytes": 1150,
+      "sha256": "a2dd233f8ba2643502326ff6d2b1f758ea003b5d1f5b6d43c46922054606d920"
+    },
+    "patient-chart/public/medication_model.js": {
+      "bytes": 7570,
+      "sha256": "d1512a115a2560cde25f545ee1442cdb5abe577406945ad5f463533e6b6879e1"
+    },
+    "patient-chart/public/medication_view.js": {
+      "bytes": 26440,
+      "sha256": "a7cb2363439482c199d7d5732a93cd560feebd33ac171ae6a842617f95de92b0"
+    },
+    "patient-chart/public/patient_model.js": {
+      "bytes": 13319,
+      "sha256": "edb6054f456c77ab5823f1c52329ca0d923ef6999d005e37fcbea805e02585d7"
+    },
+    "patient-chart/public/patient_views.css": {
+      "bytes": 10097,
+      "sha256": "8ab4b8577f0f0cbed6428ea3649770aee81934d9582e37bdd58c712ad06736ff"
+    },
+    "patient-chart/public/patient_views.js": {
+      "bytes": 26543,
+      "sha256": "8dd2369ab76d8ec4264023c10ea01ef8755d5d3768999e6f0a5d56e832af520e"
+    },
+    "patient-chart/public/review_model.js": {
+      "bytes": 19845,
+      "sha256": "c966d9552aff2f07fff3c168c5101063388d7b2e1f9c600f6dc42bff8cbb9609"
+    },
+    "patient-chart/public/review_search.js": {
+      "bytes": 7674,
+      "sha256": "0e2c12575a0e2ad8ae377db94a6e2ee39e5ce81d7bab3a63ca7571fbb6566477"
+    },
+    "patient-chart/public/review_tray.css": {
+      "bytes": 5438,
+      "sha256": "ae4a2052cfdb0a4dfedadd543fa97ea99b96ccf07d7bdc7bdfa39bf840c42d72"
+    },
+    "patient-chart/public/review_tray.js": {
+      "bytes": 9007,
+      "sha256": "e5397a4b9406cdcec772fd1f4ec22989e11f1d35a6eaf6074fb0be8534552dd6"
+    },
+    "patient-chart/public/review_workspace.css": {
+      "bytes": 15579,
+      "sha256": "a86d97eeb5a40c5de7bbfef0d4af1b73550ca139d58a1810778a5341b1555b87"
+    },
+    "patient-chart/public/review_workspace.js": {
+      "bytes": 34919,
+      "sha256": "f5a4a9643907fa935d9b3b9ac67b15f85687a047b62782a853a6cd4d225f9448"
+    },
+    "patient-chart/public/session_model.js": {
+      "bytes": 6348,
+      "sha256": "d6e001f8505e34d74a037c201e3cee842a7654afe916181af3023838fcba6a17"
+    },
+    "patient-chart/public/session_workspace.css": {
+      "bytes": 10551,
+      "sha256": "10a1e6ad5fa8cfebce08421016f336641a9d6ddf920320f7aab0f4a352c8f025"
+    },
+    "patient-chart/public/session_workspace.js": {
+      "bytes": 57709,
+      "sha256": "272edff9c48b6d5fe8cd6499d270f308cab8396d407242812e228397db81174d"
+    },
+    "patient-chart/public/styles.css": {
+      "bytes": 34138,
+      "sha256": "ff664ecc0ca3df1d96c2a0bc02b492500436382ada4606b9d026f35ff9e96d38"
+    },
+    "patient-chart/public/time_views.css": {
+      "bytes": 44740,
+      "sha256": "7cf86e3296997eaba900c9685503e516b3858ae3af2efeb8e781eaabf13dfaf4"
+    },
+    "patient-chart/public/time_views.js": {
+      "bytes": 48286,
+      "sha256": "4eecfa34e71329e14a590215757006343fb9b5fb2449ff51adc9efb097d10214"
+    },
+    "patient-chart/public/timeline_grid.js": {
+      "bytes": 36015,
+      "sha256": "4760503cb602c12d73990a50bfffbeb09c8a099c101ccedcab3e704bf0aa17a6"
+    },
+    "patient-chart/public/timeline_model.js": {
+      "bytes": 21222,
+      "sha256": "88cfca650f5ff20c4449e28a8d338157ee5d1ed6e359f41d979f3d1c5dffc17d"
+    },
+    "patient-chart/public/timeline_popovers.js": {
+      "bytes": 11033,
+      "sha256": "823edcec253662afac4eef16433f9b7313f4be6e31084b5e42ad86ddfa794af4"
+    },
+    "patient-chart/public/workspace_shell.css": {
+      "bytes": 6620,
+      "sha256": "ebdd8c6f68434b742b328140bb6997d2da49c9f06b6b050964e8bf5fc72520eb"
+    },
+    "patient-chart/requirements.txt": {
+      "bytes": 16,
+      "sha256": "c8d942b4f137ab3dedb56cfe8ed0c5d82c211d37f3237882ff65ef31328e7e3f"
+    },
+    "patient-chart/server.py": {
+      "bytes": 20365,
+      "sha256": "a2240870d4c61d2b8d699c4324d4e342c6053a8abc6229100cb136008e8f6128"
+    },
+    "patient-chart/session_store.py": {
+      "bytes": 47230,
+      "sha256": "0ee08319b92338412c403578a083ed2ea8e503cc5494b1252f85711bf2328291"
+    },
+    "patient-chart/source_snapshot.py": {
+      "bytes": 6819,
+      "sha256": "473b16038c6702725ec1e66ebc319ffee3dcbbddd1b0b1d90250f0d75a7493cc"
+    },
+    "pyproject.toml": {
+      "bytes": 1227,
+      "sha256": "24837c3b40dd00818059bad2d12aa2dc8c4fe7c88a7b678a450e4ab0f43c5fef"
+    },
+    "requirements-lock.txt": {
+      "bytes": 50492,
+      "sha256": "89858ee9ad1a79e0540aa5cefa14f06f2a35c5a59d8c4d6e2361a4b34d04bb91"
+    },
+    "src/synthicu/__init__.py": {
+      "bytes": 193,
+      "sha256": "15c7d4b7d993f06dd96c96189447270b7c65d261579d267969f44f8d8b2910f3"
+    },
+    "src/synthicu/answers/__init__.py": {
+      "bytes": 211,
+      "sha256": "33721b87dc56a5758b8ee635571d5e5cf7fced307fc862b4ad749808b57e5106"
+    },
+    "src/synthicu/answers/ards.py": {
+      "bytes": 19730,
+      "sha256": "eb119a9ccf500e6a940c2e00a1e3dfd2c3ec613484366540e382c79b8c96572c"
+    },
+    "src/synthicu/answers/boundary.py": {
+      "bytes": 9474,
+      "sha256": "2a173d64b971f2cc4d450d87ce24f6b9001f0f182a5057a8b629f1de72523e8c"
+    },
+    "src/synthicu/answers/common.py": {
+      "bytes": 49523,
+      "sha256": "163afe695a7ebf54d068bd355b3affaa749c1d0255b9907df2a3e24e3b2d835a"
+    },
+    "src/synthicu/answers/derived.py": {
+      "bytes": 21108,
+      "sha256": "1b1261ef2c5ef1d29bc6c5705c205c32157e014171b2e5c95f7248c4f1f73bd7"
+    },
+    "src/synthicu/answers/dka.py": {
+      "bytes": 10179,
+      "sha256": "9f0b1e010366d1fc21d0534ec6c72a4672ac9efc7625c00f5ce8ae8329de5329"
+    },
+    "src/synthicu/answers/fluids.py": {
+      "bytes": 3789,
+      "sha256": "ca37b0c8ed2b1441bc990d8b904fed734a84f536ecf14c62bc1d098ecc05f22b"
+    },
+    "src/synthicu/answers/kdigo.py": {
+      "bytes": 14895,
+      "sha256": "ad7540a778b53d1d76136d34ba06f1ea81765afaf80b34d9b838617be75b1201"
+    },
+    "src/synthicu/answers/news2.py": {
+      "bytes": 19660,
+      "sha256": "1618c0c0907302df528a0370840ed75e8017a90735de661a654c2f19e5b062fe"
+    },
+    "src/synthicu/answers/registry.py": {
+      "bytes": 3368,
+      "sha256": "833fa864e2661769847729b45d70e03c1cd75241a557884c656e5a05d3020b6e"
+    },
+    "src/synthicu/answers/revision.py": {
+      "bytes": 4274,
+      "sha256": "6cc9f8c5c8e6fc40d5716b3a64cc93ea68d804a6514aacc1c38a5016e73418e7"
+    },
+    "src/synthicu/answers/sepsis.py": {
+      "bytes": 42663,
+      "sha256": "d95691b910024d521b14f06abe7d3214a31805a866a82f5d56cf98811a05a42c"
+    },
+    "src/synthicu/answers/sofa.py": {
+      "bytes": 34342,
+      "sha256": "960781896503f5664198de5401b1872119d1317d329be8c82fa61436b808e955"
+    },
+    "src/synthicu/answers/sofa2.py": {
+      "bytes": 31944,
+      "sha256": "b3e47488c0c1118dfea4762c7218b67711bbe38f99ea400663fc2f2025769606"
+    },
+    "src/synthicu/answers/vasoactive.py": {
+      "bytes": 12445,
+      "sha256": "bf7125fa59a0f262057f5e6dc97fef9988e55ce3305013480c4ccdf4b37e0695"
+    },
+    "src/synthicu/chart_comments.py": {
+      "bytes": 550,
+      "sha256": "0dca114cbff9122ccc94d12b3e19892a3bffc827e969a1c1df719ba44b36bf68"
+    },
+    "src/synthicu/cli.py": {
+      "bytes": 13151,
+      "sha256": "3e38b235999a3821746616dbed318a95de191587601997e75c7af84c88beaea6"
+    },
+    "src/synthicu/export/__init__.py": {
+      "bytes": 63,
+      "sha256": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54"
+    },
+    "src/synthicu/export/codes.py": {
+      "bytes": 20334,
+      "sha256": "4e2b0d9cc66052df7cdbd70d5c9dcd951ec85e745b3321852863f0cc16fcfa40"
+    },
+    "src/synthicu/export/csv.py": {
+      "bytes": 2242,
+      "sha256": "a7f072757c0c3606d018547786518198c2c310cad8976be264aa1968d5817917"
+    },
+    "src/synthicu/export/dictionary.py": {
+      "bytes": 47325,
+      "sha256": "9fd6e065a1243e038718442fcfbee5385aadf06cc7ab63085fe849ab225f34e6"
+    },
+    "src/synthicu/export/fhir.py": {
+      "bytes": 68631,
+      "sha256": "b57a868e1a08d06ca1a700b4625d1ce13daf5687af857ca49afe00f4f64a7754"
+    },
+    "src/synthicu/items.py": {
+      "bytes": 29921,
+      "sha256": "143c03f6e06670e1f7f38656ae743f43637638c81888787bec3231042da4eeff"
+    },
+    "src/synthicu/record/__init__.py": {
+      "bytes": 167,
+      "sha256": "299658cc99f42d6d8ae4d759385a6711540a486ac1aa84ceb63eb1245cfeba9b"
+    },
+    "src/synthicu/record/store.py": {
+      "bytes": 7693,
+      "sha256": "fb4b967900b0fe0b11ec9d220fdce387c9ae97ce5e85e5081ef17b3e6b0e4a58"
+    },
+    "src/synthicu/record/view.py": {
+      "bytes": 5930,
+      "sha256": "cc8a2d7978fae9e7b65e2ff798be366a02dc0d4a4ffec69f2d88bfeeab5601f8"
+    },
+    "src/synthicu/rng.py": {
+      "bytes": 4255,
+      "sha256": "373dd7c822387151d6a7a81c1a5a359524817dcb785076b45f3f2a1d0adf0b28"
+    },
+    "src/synthicu/runner/__init__.py": {
+      "bytes": 94,
+      "sha256": "5af946569b9fca6b1140c803fe291febdf34399d7c9010af8ab44fa1ce9d6f3c"
+    },
+    "src/synthicu/runner/adapters.py": {
+      "bytes": 57271,
+      "sha256": "8dfc7e90e9d44c4e1dd91054f677eec202c944775d465163777c8ce09ba2daf0"
+    },
+    "src/synthicu/runner/azure.py": {
+      "bytes": 10375,
+      "sha256": "388f15324606fbff21e62da468734f22c0846f484f375ed968c70b3b1061cfb6"
+    },
+    "src/synthicu/runner/bedrock.py": {
+      "bytes": 15662,
+      "sha256": "a4fcdde11f96e3b02529abf8dc1710349693676dd6cf375129cf446542722da2"
+    },
+    "src/synthicu/runner/bedrock_chat.py": {
+      "bytes": 21316,
+      "sha256": "9dac9d8928ff43250ae15ff6d983c0e3ac1e1abf9ab4fc984ae663ef6c42d108"
+    },
+    "src/synthicu/runner/cli.py": {
+      "bytes": 8676,
+      "sha256": "5234f5829139b04acb30b2ed8cc3ab5814b6fd01267507c391bcedd5031a4479"
+    },
+    "src/synthicu/runner/config.py": {
+      "bytes": 44789,
+      "sha256": "c37584109b0bbe20f55e64c7d101604a04c2873bbf25af3fed17139b5acb9bac"
+    },
+    "src/synthicu/runner/controls.py": {
+      "bytes": 31077,
+      "sha256": "81ae87164ce34022e8d3f11d6427cb5161c9917cf177aa25fc41063814a1150d"
+    },
+    "src/synthicu/runner/core.py": {
+      "bytes": 64004,
+      "sha256": "28e79475d68e842ba9d99b8b5930e5655a2b05ddc52f6ef9220cab1ad0964b2d"
+    },
+    "src/synthicu/runner/environment.py": {
+      "bytes": 8490,
+      "sha256": "79fb2abf7de49786e410afdf67ca1e07917796296b864d633f8aeb16094804ec"
+    },
+    "src/synthicu/runner/expert_episode.py": {
+      "bytes": 4357,
+      "sha256": "b36218d9b113494efc89314a779460b90a422deaeed00dc4a7cebd0aa62a4d7e"
+    },
+    "src/synthicu/runner/expert_reader.py": {
+      "bytes": 49475,
+      "sha256": "4866660764d3125baba083c48b82dc4622cf076dc87adcdd1940635c7b5a6d7a"
+    },
+    "src/synthicu/runner/gemini.py": {
+      "bytes": 29005,
+      "sha256": "c88e8ca3c7ed8303fe036cbd401845000af6b1e1334e12c874dd79a43c0b58d5"
+    },
+    "src/synthicu/runner/observations.py": {
+      "bytes": 7799,
+      "sha256": "74ad90528fb5ed34c1d6be0b830e37582dfa20df1468987b5ddec431abaea1b2"
+    },
+    "src/synthicu/runner/redaction_state.py": {
+      "bytes": 7768,
+      "sha256": "0b208c74a6d4f2e4cbbfa70d5edb5f31a5806ccea7a37ee53f8bb024fcce8d15"
+    },
+    "src/synthicu/runner/results.py": {
+      "bytes": 4767,
+      "sha256": "fc58d8efb8d545e236a894ca2c44a4e4d04e5d2f7979ceb7f95a652769e2d292"
+    },
+    "src/synthicu/runner/retention.py": {
+      "bytes": 6642,
+      "sha256": "57aa079716529bc5807fea3a707ee31a60cbf6cf8e12a60c9176617622adaf0b"
+    },
+    "src/synthicu/runner/rolling.py": {
+      "bytes": 21090,
+      "sha256": "33c82f8a0a24b234dff949baa1f1bb484ef1ea809ec209588f474bc0145c0c80"
+    },
+    "src/synthicu/runner/safety.py": {
+      "bytes": 22733,
+      "sha256": "ddf1ad9a055b8655544d764a74c6f4c09fe9a82d4404850427e42781d4d20364"
+    },
+    "src/synthicu/runner/trace.py": {
+      "bytes": 17471,
+      "sha256": "0c00788a79b5fb97f09ae159f4d5be3beadaaf3dc629caf391aa1110892d7174"
+    },
+    "src/synthicu/schema.py": {
+      "bytes": 13158,
+      "sha256": "9e3aabb123317b8d45e6ab64ae95f6f34aebdf29d0a6ef732d03e2526796a27b"
+    },
+    "src/synthicu/selfcheck.py": {
+      "bytes": 6239,
+      "sha256": "9a2ede8de06986db2d6c7c98a4aa5db49dab6f28c7c388c9fbe7c20d9bea516f"
+    },
+    "src/synthicu/tasks/__init__.py": {
+      "bytes": 63,
+      "sha256": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54"
+    },
+    "src/synthicu/tasks/allergy_text.py": {
+      "bytes": 931,
+      "sha256": "632062322fef111691592e5675952d747bfe6a3f1400a778d87b3740061406c6"
+    },
+    "src/synthicu/tasks/baselines.py": {
+      "bytes": 32479,
+      "sha256": "0e7b51041fac9e46e7cc620e77e4d3107f3fbd52a7727e99594df1a0734a2b10"
+    },
+    "src/synthicu/tasks/common.py": {
+      "bytes": 14526,
+      "sha256": "9999229db8311d35a0bdd5491ff316902d424e38805d379d57c9b4cf5ff29824"
+    },
+    "src/synthicu/tasks/families/__init__.py": {
+      "bytes": 891,
+      "sha256": "982f22949b02c0d6e04d6e07756cab2de9aae373cc86c7afc77c94576bb4e371"
+    },
+    "src/synthicu/tasks/families/allergy.py": {
+      "bytes": 1104,
+      "sha256": "1bda8d2a7335bd688d426d67de66a0d4034c4774b02942840463eb03139e8c73"
+    },
+    "src/synthicu/tasks/families/first_time.py": {
+      "bytes": 6717,
+      "sha256": "2a25db343f7096e30a5607af93595dc1506e3bd914fade9ff83348330497ca9d"
+    },
+    "src/synthicu/tasks/families/latest_value.py": {
+      "bytes": 1466,
+      "sha256": "85f9ed588948aa81e71a8b245f090f7a19f75cbd71487a2e9ffa53bebdcc85d9"
+    },
+    "src/synthicu/tasks/families/medication.py": {
+      "bytes": 21238,
+      "sha256": "50e2fb196d03e099ff41016d69c01cfbfce01848b1def68ab667e0d89bf17f54"
+    },
+    "src/synthicu/tasks/families/pending.py": {
+      "bytes": 1019,
+      "sha256": "c793c046f30970a4090705d24f10cdccfcde93aaccdb271c9cf32f25f6549541"
+    },
+    "src/synthicu/tasks/families/revision.py": {
+      "bytes": 1903,
+      "sha256": "8bd2f5883e5d17b44930fa734a7976d8c3d19340721b293a50e62c6028112c0d"
+    },
+    "src/synthicu/tasks/families/score_at_time.py": {
+      "bytes": 3887,
+      "sha256": "3c8b3fe96712bc7fcac0257256d8db515624bd5407ce2eeb4aa80f1d37bd7391"
+    },
+    "src/synthicu/tasks/families/trend.py": {
+      "bytes": 1686,
+      "sha256": "228432ec0b9bbd5bf1d64c30ea8d195740407d31f48bd2d061145f4242fb870d"
+    },
+    "src/synthicu/tasks/families/update.py": {
+      "bytes": 3365,
+      "sha256": "273b418eb1e21b49d3b1e93f7ecd02bb93999474088243b06e4f51ce656e5c75"
+    },
+    "src/synthicu/tasks/generate.py": {
+      "bytes": 32969,
+      "sha256": "2390f8480af3ba749ea3cbbbb30b48958d08c52776e90d195213b91172f87f74"
+    },
+    "src/synthicu/tasks/generate_allergy.py": {
+      "bytes": 4621,
+      "sha256": "b91d3fa06a5031034349d4f3fe86c03321cac8076d4f4b0a6ffebd809fa83666"
+    },
+    "src/synthicu/tasks/generate_medication.py": {
+      "bytes": 15181,
+      "sha256": "fd91d35342c305c31cd623b0f920729e24bdfe1746134e3a82b7fd3fd86dccf3"
+    },
+    "src/synthicu/tasks/medication_text.py": {
+      "bytes": 9379,
+      "sha256": "50b8c3668fb899b96e828b377b9e60d3bcf1b95d4eaf13b97b0fcc1a6da4424b"
+    },
+    "src/synthicu/tasks/rolling.py": {
+      "bytes": 27055,
+      "sha256": "bd1fb01c4e36a1b6c79693935814436c4e08fb931d99988dfcc18e8decf13b4b"
+    },
+    "src/synthicu/tasks/rolling_baselines.py": {
+      "bytes": 12407,
+      "sha256": "92b52e294677f6d1001ee626e31ddab81c980c626cc1a8b98f384c3d718638ad"
+    },
+    "src/synthicu/tasks/schema.py": {
+      "bytes": 2031,
+      "sha256": "ace830236bdc0a5ba289fd8ad630a7a04b5da1db9eee0604e9614645bd3287ad"
+    },
+    "src/synthicu/tasks/score.py": {
+      "bytes": 21694,
+      "sha256": "0bfab3d00144179f91bd642bf4506b3812f7a6f4c3a4df83e817e503b780338c"
+    },
+    "src/synthicu/tasks/source.py": {
+      "bytes": 2978,
+      "sha256": "a07b40da2cf041b1a7edce8217518463eed5f9e42133f0c0c1a59339ed1ce1e7"
+    },
+    "src/synthicu/tasks/templates.py": {
+      "bytes": 11921,
+      "sha256": "a133e4c093ab766528c781ab1ed4b1f3cf54b9a1405d0297837b9c27110c3ca6"
+    },
+    "src/synthicu/tools/__init__.py": {
+      "bytes": 63,
+      "sha256": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54"
+    },
+    "src/synthicu/tools/audit.py": {
+      "bytes": 6852,
+      "sha256": "481db5ce2849a9408381c9a616e97db31d5a43e14c3377cc8019db64f35c8046"
+    },
+    "src/synthicu/tools/common.py": {
+      "bytes": 8887,
+      "sha256": "99748f3ba3f6950145ae5d4d86e54d1da5573e1a59460cf9faaecfdbcf65cf57"
+    },
+    "src/synthicu/tools/drug_rounds.py": {
+      "bytes": 810,
+      "sha256": "4811f67e36a1b347724511158a5a3deb4c8931e887a9871c73f4e9ea891f79b9"
+    },
+    "src/synthicu/tools/prescriptions.py": {
+      "bytes": 11805,
+      "sha256": "64b7df5829970422daf01a26fea1de477821892359e4ccca82d6fb4a05713aeb"
+    },
+    "src/synthicu/tools/rolling.py": {
+      "bytes": 21587,
+      "sha256": "1bf28ae4fd6de96da531e2eaaa8b147df551088c9d4417156f9def70448f3eea"
+    },
+    "src/synthicu/tools/schemas.py": {
+      "bytes": 26217,
+      "sha256": "6b53c427369ad35978127641c84d295438a6faf5b780bbf5739aeaedda4bda70"
+    },
+    "src/synthicu/tools/server.py": {
+      "bytes": 42504,
+      "sha256": "13238213a52f1eb3536600c97b14ea1bd312153cdd2d1e3142e5b79a51cc87aa"
+    },
+    "src/synthicu/tools/task_source.py": {
+      "bytes": 2933,
+      "sha256": "0eaf90b38e45733881bf2c5a8505e1b22ddaebdb4b415c8f478ad34bfdae6b6b"
+    },
+    "src/synthicu/tools/tools.py": {
+      "bytes": 61718,
+      "sha256": "1cae44898b5496df1fb4d3e9056ead84840dd35b25bdf98797658aa938d36f48"
+    },
+    "src/synthicu/units.py": {
+      "bytes": 1596,
+      "sha256": "3fc3d46970b98844d2c4be4dc3b555456c843198aa40af614101600c39ab7548"
+    },
+    "src/synthicu/viewer/__init__.py": {
+      "bytes": 63,
+      "sha256": "2ee48c04665372bb27ce5798d2311442349250a51c83aff12e6e448c65e23b54"
+    },
+    "src/synthicu/viewer/app.js": {
+      "bytes": 66001,
+      "sha256": "be0b440954dd71765d7e07ce1a049735832b4a91c1779b76633d33d58184dece"
+    },
+    "src/synthicu/viewer/asof.js": {
+      "bytes": 6204,
+      "sha256": "631124f4c9e756dca5d18a3221ff86a5512824407f08d925e06840e560569821"
+    },
+    "src/synthicu/viewer/build.py": {
+      "bytes": 23300,
+      "sha256": "43a84ba60f87a5af187c587ceab3da9ef11e1908562a0cb514ca0cbd41525939"
+    },
+    "src/synthicu/viewer/style.css": {
+      "bytes": 16245,
+      "sha256": "b0dc33ad008d96def97a5a3cdc7ec0971dc9e82ca41c4d092d071b431158934d"
+    },
+    "src/synthicu/viewer/template.html": {
+      "bytes": 4352,
+      "sha256": "6920c7ed3d619b53b8ab36dedc192944f05484b95c001ba5911b69367dafb76b"
+    },
+    "tests/test_public_release.py": {
+      "bytes": 3183,
+      "sha256": "6972b95c59f0c5c45f9e5c6e3c00742df8c5c1f09524827a1761d32dfa558ba6"
+    }
+  },
+  "format_version": 1,
+  "label": "Synthetic data. Clinically unreviewed.",
+  "licence": {
+    "code": "Apache-2.0",
+    "data_and_documents": "CC-BY-4.0",
+    "files": [
+      "LICENSE",
+      "LICENSE-DATA",
+      "NOTICE"
+    ],
+    "generator": "The generator is not in this repository. It is not yet published and nothing here licenses it; its licence will be decided by 31 January 2027.",
+    "statement": "This release makes the test harness and practice data open: the test harness code (runner, tools, tasks, answer engine, record view, export, chart, viewer and scorer) uses Apache-2.0, and practice data and documents use CC BY 4.0. The generator is not yet published and is not part of this release; its licence will be decided by 31 January 2027."
+  },
+  "publication_allowed": false,
+  "quickstart": {
+    "status": "passed",
+    "steps": [
+      "help",
+      "dictionary",
+      "baselines dev",
+      "public smoke tests"
+    ]
+  },
+  "rehearsal_report_sha256": "793d7968573ff5e8cde41d484df93aeab489c0f1c83ca4fad7f702d42c81d951",
+  "reproducibility": "Reused completed rehearsal evidence; no new generation or worker comparison.",
+  "review_record_sha256": "414a606cf037828b475d0b16e17fad18b8728b30c5e4eeda0c0ec043b44796b8",
+  "source": {
+    "commit": "a1df63b0b344bb92335223a4bd908fefed08be3a",
+    "tag": "v0.1.0",
+    "tag_object": "a1df63b0b344bb92335223a4bd908fefed08be3a",
+    "tree": "dd7025e43f567dac32303d14fe09581e33c30d53"
+  },
+  "tooling_sha256": {
+    "analysis_seeds.json": "7242b4a10e46cd720860fb5078b80134c9b2f57f2b093b29c443800b71e5cc92",
+    "build_archives.py": "0ace3909490539f07b3311dae881d4038f522988df1832db8d3a92d8cd6fdf6e",
+    "build_public_tree.py": "d49a58d963fe95944ff02d3c66874c201feb1801986a180c58d3828bd6146755",
+    "build_v1.py": "8da5a43bcbd91d2eb8f0796767650b5e492417f8f98ff6ef632191b99a2b5416",
+    "guest_list.py": "b73923fa74951c54f39158e8107bbb19ece069be53d1f836c7b770a5a22fde1c",
+    "licence.py": "b23dc61c668387a65d0fbe67c4e3f5edff4d5daba3a6ce4dcbc51af8fb0851a2",
+    "no_reuse_receipt.py": "fe6838861a1ead21c1b7a09f76b1b35fbfd366fa26b3f48db86b4132a52924ed",
+    "private_fingerprint.py": "28283e7a1901ce92c09d0237f70d73e3064e7b7825f643d685265c3c85e836a3",
+    "private_similarity.py": "c15903424f730c22944020707ac8382df82600db95e90cd9ae05f04a979eaed8",
+    "release_freeze.py": "7a39fd9affdeae8e9345c0802ba3de696d718c966749fa760a1759d047e701ed",
+    "scan_v1.py": "a5013c357564962a55db7a19eb5c5509b5435958f894cefaee0195a4c95a02d7",
+    "scrub_comments.py": "8e6a0c88267bdec6e13eb9f6737c0e1b35a742c85a6c583286916ba4d72d4f11",
+    "trace_rule.py": "ac2e0a25521f5d089a8f6bfef792a89d28b0bff1d5ab4e6e6575877edefc79ad"
+  }
+}

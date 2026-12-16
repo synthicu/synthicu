@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Synthetic data. Clinically unreviewed. Written by the synthicu viewer; no language model was used. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Synthetic ICU stay @@STAY@@ as it stood at any hour. @@LABEL@@">
+<title>@@TITLE@@</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<p class="banner" role="note"><span>@@LABEL@@</span></p>
+
+<main id="app" class="page" aria-live="off">
+  <header class="stay" id="stay"></header>
+  <nav class="jump" aria-label="Sections">
+    <a href="#vitals">Vitals</a><a href="#resp">Respiratory</a><a href="#drugs">Drugs</a><a href="#labs">Labs</a><a href="#gases">Gases</a><a href="#fluids">Fluids</a><a href="#micro">Micro</a><a href="#pending">Pending</a><a href="#notes">Notes</a><a href="#answers">Answers</a>
+  </nav>
+  <details class="options" id="options">
+    <summary>Display options</summary>
+    <div class="options-body">
+      <label class="check"><input type="checkbox" id="opt-invalid"> Show entered-in-error and cancelled rows</label>
+      <fieldset class="seg" id="opt-window">
+        <legend>Time charts show</legend>
+        <label><input type="radio" name="window" value="stay" checked> Whole stay</label>
+        <label><input type="radio" name="window" value="day"> 24 h to the as-of time</label>
+      </fieldset>
+      <div id="oracle-slot"></div>
+    </div>
+  </details>
+
+  <section id="vitals" class="sec" aria-labelledby="h-vitals"><h2 id="h-vitals">Vital signs</h2><div class="body"></div></section>
+  <section id="resp" class="sec" aria-labelledby="h-resp"><h2 id="h-resp">Respiratory support</h2><div class="body"></div></section>
+  <section id="drugs" class="sec" aria-labelledby="h-drugs"><h2 id="h-drugs">Noradrenaline and other drugs</h2><div class="body"></div></section>
+  <section id="labs" class="sec" aria-labelledby="h-labs"><h2 id="h-labs">Latest laboratory results</h2><div class="body"></div></section>
+  <section id="gases" class="sec" aria-labelledby="h-gases"><h2 id="h-gases">Blood gases</h2><div class="body"></div></section>
+  <section id="fluids" class="sec" aria-labelledby="h-fluids"><h2 id="h-fluids">Fluid balance</h2><div class="body"></div></section>
+  <section id="micro" class="sec" aria-labelledby="h-micro"><h2 id="h-micro">Microbiology</h2><div class="body"></div></section>
+  <section id="pending" class="sec" aria-labelledby="h-pending"><h2 id="h-pending">Pending orders</h2><div class="body"></div></section>
+  <section id="notes" class="sec" aria-labelledby="h-notes"><h2 id="h-notes">Notes and reports</h2><div class="body"></div></section>
+  <section id="answers" class="sec" aria-labelledby="h-answers"><h2 id="h-answers">Codified answers at this time</h2><div class="body"></div></section>
+  <section id="oracle" class="sec oracle-panel" hidden></section>
+
+  <footer class="foot">
+    <p><strong>@@LABEL@@</strong></p>
+    <p>This file holds the whole stay, including rows that become visible only later. The slider shows what an agent would see at each hour. Do not give this file to an agent.</p>
+  </footer>
+</main>
+
+<div class="timebar" id="timebar" role="region" aria-label="As-of time">
+  <div class="timebar-in">
+    <p class="asof"><span class="asof-label">As of</span> <output id="asof-time" for="slider">loading</output> <span id="asof-rel" class="asof-rel"></span></p>
+    <div class="scrub">
+      <button type="button" class="step" data-step="-24" aria-label="Back 24 hours">&minus;24</button>
+      <button type="button" class="step" data-step="-1" aria-label="Back 1 hour">&minus;1</button>
+      <input type="range" id="slider" min="0" max="0" step="1" value="0" aria-label="As-of hour">
+      <button type="button" class="step" data-step="1" aria-label="Forward 1 hour">+1</button>
+      <button type="button" class="step" data-step="24" aria-label="Forward 24 hours">+24</button>
+    </div>
+  </div>
+</div>
+
+<noscript><p class="noscript">This viewer needs JavaScript to draw the record.</p></noscript>
+<script id="synthicu-data" type="application/json">@@DATA@@</script>
+<script id="synthicu-asof">@@ASOF_JS@@</script>
+<script id="synthicu-app">@@APP_JS@@</script>
+<script id="synthicu-overlay">@@OVERLAY_JS@@</script>
+</body>
+</html>

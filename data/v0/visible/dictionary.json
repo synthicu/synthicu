@@ -1,0 +1,4861 @@
+{
+  "abnormal_flags": {
+    "": {
+      "description": "Within the reference range on the row, or the row has no range or no numeric value.",
+      "display_order": 3,
+      "name": "Not flagged"
+    },
+    "H": {
+      "description": "Above the reference range on the row.",
+      "display_order": 1,
+      "name": "High"
+    },
+    "L": {
+      "description": "Below the reference range on the row.",
+      "display_order": 2,
+      "name": "Low"
+    }
+  },
+  "admit_sources": {
+    "ED": {
+      "display_order": 1,
+      "name": "Emergency department"
+    },
+    "theatre": {
+      "display_order": 3,
+      "name": "Theatre"
+    },
+    "ward": {
+      "display_order": 2,
+      "name": "Ward"
+    }
+  },
+  "air_leak_results": {
+    "bubbling": {
+      "display_order": 2,
+      "name": "Bubbling (air leak)"
+    },
+    "not_bubbling": {
+      "display_order": 1,
+      "name": "Not bubbling (no air leak)"
+    }
+  },
+  "allergy_criticalities": {
+    "non_severe": {
+      "display_order": 1,
+      "name": "Non-severe reaction"
+    }
+  },
+  "allergy_keys": {
+    "no_known_drug_allergies": {
+      "display_order": 3,
+      "name": "No known drug allergies"
+    },
+    "penicillin": {
+      "display_order": 1,
+      "name": "Penicillin"
+    },
+    "sulfonamide": {
+      "display_order": 2,
+      "name": "Sulfonamide (co-trimoxazole or trimethoprim)"
+    }
+  },
+  "allergy_reactions": {
+    "rash_not_immediate": {
+      "display_order": 1,
+      "name": "Rash, not immediate"
+    }
+  },
+  "allergy_recorders": {
+    "doctor": {
+      "display_order": 1,
+      "name": "Doctor (clerking)"
+    },
+    "pharmacist": {
+      "display_order": 2,
+      "name": "Pharmacist"
+    }
+  },
+  "allergy_verifications": {
+    "confirmed": {
+      "display_order": 2,
+      "name": "Confirmed by the pharmacist"
+    },
+    "unconfirmed": {
+      "display_order": 1,
+      "name": "Unconfirmed (recorded at clerking)"
+    }
+  },
+  "arrest_rhythms": {
+    "asystole": {
+      "display_order": 2,
+      "name": "Asystole"
+    },
+    "pea": {
+      "display_order": 1,
+      "name": "Pulseless electrical activity"
+    },
+    "pulseless_vt": {
+      "display_order": 4,
+      "name": "Pulseless ventricular tachycardia"
+    },
+    "vf": {
+      "display_order": 3,
+      "name": "Ventricular fibrillation"
+    }
+  },
+  "author_roles": {
+    "dietitian": {
+      "display_order": 5,
+      "name": "Dietitian"
+    },
+    "doctor": {
+      "display_order": 1,
+      "name": "Doctor"
+    },
+    "nurse": {
+      "display_order": 2,
+      "name": "Nurse"
+    },
+    "nurse_specialist": {
+      "display_order": 3,
+      "name": "Nurse specialist"
+    },
+    "occupational_therapist": {
+      "display_order": 8,
+      "name": "Occupational therapist"
+    },
+    "outreach_nurse": {
+      "display_order": 9,
+      "name": "Outreach nurse"
+    },
+    "pharmacist": {
+      "display_order": 6,
+      "name": "Pharmacist"
+    },
+    "physiotherapist": {
+      "display_order": 4,
+      "name": "Physiotherapist"
+    },
+    "speech_therapist": {
+      "display_order": 7,
+      "name": "Speech and language therapist"
+    }
+  },
+  "blood_film_findings": {
+    "fragmented_red_cells": {
+      "display_order": 1,
+      "name": "Fragmented red cells (schistocytes) seen"
+    },
+    "no_fragmented_red_cells": {
+      "display_order": 2,
+      "name": "No fragmented red cells seen"
+    }
+  },
+  "cam_icu_results": {
+    "negative": {
+      "display_order": 2,
+      "name": "Negative"
+    },
+    "positive": {
+      "display_order": 1,
+      "name": "Positive"
+    },
+    "unable_to_assess": {
+      "display_order": 3,
+      "name": "Unable to assess"
+    }
+  },
+  "chart_sources": {
+    "device": {
+      "display_order": 3,
+      "name": "Device"
+    },
+    "doctor": {
+      "display_order": 4,
+      "name": "Doctor"
+    },
+    "monitor": {
+      "display_order": 1,
+      "name": "Monitor"
+    },
+    "nurse": {
+      "display_order": 2,
+      "name": "Nurse"
+    }
+  },
+  "coded_columns": {
+    "admissions.admit_source": {
+      "display_order": 3,
+      "name": "Admitted from",
+      "vocabulary": "admit_sources"
+    },
+    "admissions.status": {
+      "display_order": 63,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "allergies.allergy_key": {
+      "display_order": 49,
+      "name": "Allergy",
+      "vocabulary": "allergy_keys"
+    },
+    "allergies.criticality": {
+      "display_order": 51,
+      "name": "Criticality",
+      "vocabulary": "allergy_criticalities"
+    },
+    "allergies.reaction": {
+      "display_order": 50,
+      "name": "Reaction",
+      "vocabulary": "allergy_reactions"
+    },
+    "allergies.recorder_role": {
+      "display_order": 53,
+      "name": "Recorded by",
+      "vocabulary": "allergy_recorders"
+    },
+    "allergies.status": {
+      "display_order": 78,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "allergies.verification": {
+      "display_order": 52,
+      "name": "Verification",
+      "vocabulary": "allergy_verifications"
+    },
+    "chart_events.item_key": {
+      "display_order": 5,
+      "name": "Item",
+      "vocabulary": "items"
+    },
+    "chart_events.source": {
+      "display_order": 8,
+      "name": "Charted by",
+      "vocabulary": "chart_sources"
+    },
+    "chart_events.status": {
+      "display_order": 65,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "chart_events.unit": {
+      "display_order": 7,
+      "name": "Unit",
+      "vocabulary": "units"
+    },
+    "chart_events.value_text": {
+      "display_order": 6,
+      "name": "Text value",
+      "vocabulary_per_item": "value_text_vocabulary"
+    },
+    "conditions.clinical_status": {
+      "display_order": 30,
+      "name": "Clinical status",
+      "vocabulary": "condition_clinical_statuses"
+    },
+    "conditions.condition_key": {
+      "display_order": 29,
+      "name": "Condition",
+      "vocabulary": "conditions"
+    },
+    "conditions.status": {
+      "display_order": 73,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "conditions.verification": {
+      "display_order": 31,
+      "name": "Verification",
+      "vocabulary": "condition_verifications"
+    },
+    "discharges.discharge_status": {
+      "display_order": 4,
+      "name": "Status at discharge",
+      "vocabulary": "discharge_statuses"
+    },
+    "discharges.status": {
+      "display_order": 64,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "dose_omissions.omission_code": {
+      "display_order": 48,
+      "name": "Omission reason",
+      "vocabulary": "omission_codes"
+    },
+    "dose_omissions.status": {
+      "display_order": 77,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "fluid_io.category": {
+      "display_order": 26,
+      "name": "Category",
+      "vocabulary": "fluid_categories"
+    },
+    "fluid_io.direction": {
+      "display_order": 25,
+      "name": "Direction",
+      "vocabulary": "fluid_directions"
+    },
+    "fluid_io.status": {
+      "display_order": 71,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "imaging_reports.coded_findings": {
+      "display_order": 20,
+      "list_separator": ";",
+      "name": "Coded findings",
+      "vocabulary": "imaging_findings"
+    },
+    "imaging_reports.modality": {
+      "display_order": 19,
+      "name": "Modality",
+      "vocabulary": "imaging_modalities"
+    },
+    "imaging_reports.status": {
+      "display_order": 69,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "lab_results.abnormal_flag": {
+      "display_order": 12,
+      "name": "Flag",
+      "vocabulary": "abnormal_flags"
+    },
+    "lab_results.item_key": {
+      "display_order": 9,
+      "name": "Item",
+      "vocabulary": "items"
+    },
+    "lab_results.status": {
+      "display_order": 66,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "lab_results.unit": {
+      "display_order": 11,
+      "name": "Unit",
+      "vocabulary": "units"
+    },
+    "lab_results.value_text": {
+      "display_order": 10,
+      "name": "Text value",
+      "vocabulary_per_item": "value_text_vocabulary"
+    },
+    "medication_administrations.dose_unit": {
+      "display_order": 23,
+      "name": "Dose unit",
+      "vocabulary": "units"
+    },
+    "medication_administrations.drug_key": {
+      "display_order": 21,
+      "name": "Medicine",
+      "vocabulary": "drugs"
+    },
+    "medication_administrations.rate_unit": {
+      "display_order": 24,
+      "name": "Rate unit",
+      "vocabulary": "units"
+    },
+    "medication_administrations.route": {
+      "display_order": 22,
+      "name": "Route",
+      "vocabulary": "routes"
+    },
+    "medication_administrations.status": {
+      "display_order": 70,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "micro_results.organism_key": {
+      "display_order": 17,
+      "name": "Organism",
+      "vocabulary": "organisms"
+    },
+    "micro_results.specimen_type": {
+      "display_order": 15,
+      "name": "Specimen",
+      "vocabulary": "specimens"
+    },
+    "micro_results.stage": {
+      "display_order": 16,
+      "name": "Stage",
+      "vocabulary": "micro_stages"
+    },
+    "micro_results.status": {
+      "display_order": 68,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "micro_results.susceptibilities": {
+      "display_order": 18,
+      "list_separator": ";",
+      "name": "Susceptibilities",
+      "pair_separator": ":",
+      "pair_vocabulary": "susceptibility_codes",
+      "vocabulary": "drugs"
+    },
+    "notes.author_role": {
+      "display_order": 33,
+      "name": "Author",
+      "vocabulary": "author_roles"
+    },
+    "notes.note_type": {
+      "display_order": 32,
+      "name": "Note type",
+      "vocabulary": "note_types"
+    },
+    "notes.status": {
+      "display_order": 74,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "orders.order_key": {
+      "display_order": 14,
+      "name": "Order",
+      "vocabulary": "order_keys"
+    },
+    "orders.order_type": {
+      "display_order": 13,
+      "name": "Order type",
+      "vocabulary": "order_types"
+    },
+    "orders.status": {
+      "display_order": 67,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "patients.comorbidities": {
+      "display_order": 2,
+      "list_separator": ";",
+      "name": "Comorbidities",
+      "vocabulary": "conditions"
+    },
+    "patients.sex": {
+      "display_order": 1,
+      "name": "Sex",
+      "vocabulary": "sexes"
+    },
+    "patients.status": {
+      "display_order": 62,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "prescription_holds.reason": {
+      "display_order": 47,
+      "name": "Hold reason",
+      "vocabulary": "prescription_hold_reasons"
+    },
+    "prescription_holds.status": {
+      "display_order": 76,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "prescriptions.additive_drug_key": {
+      "display_order": 35,
+      "name": "Bag additive",
+      "vocabulary": "drugs"
+    },
+    "prescriptions.additive_unit": {
+      "display_order": 45,
+      "name": "Additive unit",
+      "vocabulary": "units"
+    },
+    "prescriptions.conc_unit": {
+      "display_order": 44,
+      "name": "Concentration unit",
+      "vocabulary": "units"
+    },
+    "prescriptions.dose_unit": {
+      "display_order": 41,
+      "name": "Dose unit",
+      "vocabulary": "units"
+    },
+    "prescriptions.drug_key": {
+      "display_order": 34,
+      "name": "Medicine",
+      "vocabulary": "drugs"
+    },
+    "prescriptions.kind": {
+      "display_order": 37,
+      "name": "Prescription kind",
+      "vocabulary": "prescription_kinds"
+    },
+    "prescriptions.max_unit": {
+      "display_order": 43,
+      "name": "Daily maximum unit",
+      "vocabulary": "units"
+    },
+    "prescriptions.protocol_key": {
+      "display_order": 40,
+      "name": "Protocol",
+      "vocabulary": "prescription_protocols"
+    },
+    "prescriptions.rate_unit": {
+      "display_order": 42,
+      "name": "Rate unit",
+      "vocabulary": "units"
+    },
+    "prescriptions.route": {
+      "display_order": 36,
+      "name": "Route",
+      "vocabulary": "routes"
+    },
+    "prescriptions.schedule": {
+      "display_order": 39,
+      "name": "Due-dose schedule",
+      "vocabulary": "prescription_schedules"
+    },
+    "prescriptions.status": {
+      "display_order": 75,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "prescriptions.stop_reason": {
+      "display_order": 38,
+      "name": "Stop reason",
+      "vocabulary": "prescription_stop_reasons"
+    },
+    "prescriptions.target_unit": {
+      "display_order": 46,
+      "name": "Target unit",
+      "vocabulary": "units"
+    },
+    "procedures.laterality": {
+      "display_order": 28,
+      "name": "Side",
+      "vocabulary": "lateralities"
+    },
+    "procedures.procedure_key": {
+      "display_order": 27,
+      "name": "Procedure",
+      "vocabulary": "procedures"
+    },
+    "procedures.status": {
+      "display_order": 72,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "usual_medicines.dose_unit": {
+      "display_order": 55,
+      "name": "Dose unit",
+      "vocabulary": "usual_medicine_units"
+    },
+    "usual_medicines.frequency": {
+      "display_order": 57,
+      "name": "How often",
+      "vocabulary": "usual_medicine_frequencies"
+    },
+    "usual_medicines.icu_plan": {
+      "display_order": 61,
+      "name": "ICU plan",
+      "vocabulary": "usual_medicine_icu_plans"
+    },
+    "usual_medicines.indication": {
+      "display_order": 58,
+      "name": "Indication",
+      "vocabulary": "usual_medicine_indications"
+    },
+    "usual_medicines.medicine_key": {
+      "display_order": 54,
+      "name": "Medicine",
+      "vocabulary": "usual_medicine_keys"
+    },
+    "usual_medicines.recorder_role": {
+      "display_order": 60,
+      "name": "Recorded by",
+      "vocabulary": "allergy_recorders"
+    },
+    "usual_medicines.route": {
+      "display_order": 56,
+      "name": "Route",
+      "vocabulary": "usual_medicine_routes"
+    },
+    "usual_medicines.status": {
+      "display_order": 79,
+      "name": "Row status",
+      "vocabulary": "row_statuses"
+    },
+    "usual_medicines.verification": {
+      "display_order": 59,
+      "name": "Verification",
+      "vocabulary": "allergy_verifications"
+    }
+  },
+  "comfort_checks": {
+    "agitated": {
+      "display_order": 3,
+      "name": "Distressed: agitated"
+    },
+    "breathless": {
+      "display_order": 2,
+      "name": "Distressed: breathless"
+    },
+    "secretions": {
+      "display_order": 4,
+      "name": "Noisy breathing: secretions"
+    },
+    "settled": {
+      "display_order": 1,
+      "name": "Settled"
+    }
+  },
+  "condition_clinical_statuses": {
+    "active": {
+      "display_order": 1,
+      "name": "Active"
+    },
+    "resolved": {
+      "display_order": 2,
+      "name": "Resolved"
+    }
+  },
+  "condition_verifications": {
+    "confirmed": {
+      "display_order": 2,
+      "name": "Confirmed"
+    },
+    "working": {
+      "display_order": 1,
+      "name": "Working diagnosis"
+    }
+  },
+  "conditions": {
+    "aki": {
+      "display_order": 5,
+      "name": "Acute kidney injury"
+    },
+    "anastomotic_leak": {
+      "display_order": 14,
+      "name": "Anastomotic leak"
+    },
+    "ards": {
+      "display_order": 4,
+      "name": "Acute respiratory distress syndrome"
+    },
+    "ckd": {
+      "display_order": 10,
+      "name": "Chronic kidney disease"
+    },
+    "copd": {
+      "display_order": 9,
+      "name": "COPD"
+    },
+    "dka": {
+      "display_order": 6,
+      "name": "Diabetic ketoacidosis"
+    },
+    "dnacpr": {
+      "display_order": 25,
+      "name": "DNACPR decision"
+    },
+    "end_of_life_care": {
+      "display_order": 19,
+      "name": "End-of-life care"
+    },
+    "heart_failure": {
+      "display_order": 12,
+      "name": "Heart failure"
+    },
+    "hospital_acquired_infection": {
+      "display_order": 31,
+      "name": "Suspected hospital-acquired infection"
+    },
+    "hypertension": {
+      "display_order": 11,
+      "name": "Hypertension"
+    },
+    "icu_acquired_weakness": {
+      "display_order": 27,
+      "name": "ICU-acquired weakness"
+    },
+    "immunosuppression": {
+      "display_order": 13,
+      "name": "Immunosuppression"
+    },
+    "infection_vasopressor_hypotension": {
+      "display_order": 21,
+      "name": "Infection with vasopressor-dependent hypotension"
+    },
+    "intra_abdominal_infection": {
+      "display_order": 23,
+      "name": "Intra-abdominal infection"
+    },
+    "intra_abdominal_sepsis": {
+      "display_order": 15,
+      "name": "Intra-abdominal sepsis"
+    },
+    "not_for_proning_hypoxaemia": {
+      "display_order": 28,
+      "name": "Not for proning (hypoxaemia not judged severe enough)"
+    },
+    "not_for_proning_no_response": {
+      "display_order": 30,
+      "name": "Not for proning (no response to two sessions)"
+    },
+    "not_for_proning_risk": {
+      "display_order": 29,
+      "name": "Not for proning (risks judged to outweigh benefit)"
+    },
+    "pleural_effusion": {
+      "display_order": 41,
+      "name": "Pleural effusion"
+    },
+    "pleural_infection": {
+      "display_order": 43,
+      "name": "Pleural infection"
+    },
+    "pneumonia_cap": {
+      "display_order": 3,
+      "name": "Community-acquired pneumonia"
+    },
+    "pneumothorax": {
+      "display_order": 42,
+      "name": "Pneumothorax"
+    },
+    "post_op_elective": {
+      "display_order": 17,
+      "name": "Post-operative, elective major surgery"
+    },
+    "ready_for_ward": {
+      "display_order": 32,
+      "name": "Ready for the ward, waiting for a bed"
+    },
+    "refeeding_risk": {
+      "display_order": 18,
+      "name": "Refeeding syndrome risk"
+    },
+    "sepsis": {
+      "display_order": 1,
+      "name": "Sepsis"
+    },
+    "septic_shock": {
+      "display_order": 2,
+      "name": "Septic shock"
+    },
+    "suspected_abdominal_infection": {
+      "display_order": 35,
+      "name": "Suspected intra-abdominal infection"
+    },
+    "suspected_aspiration": {
+      "display_order": 34,
+      "name": "Suspected aspiration pneumonia"
+    },
+    "suspected_chest_infection": {
+      "display_order": 33,
+      "name": "Suspected chest infection"
+    },
+    "suspected_cns_infection": {
+      "display_order": 44,
+      "name": "Suspected central nervous system infection"
+    },
+    "suspected_dic": {
+      "display_order": 40,
+      "name": "Suspected disseminated intravascular coagulation"
+    },
+    "suspected_hit": {
+      "display_order": 39,
+      "name": "Suspected heparin-induced thrombocytopenia"
+    },
+    "suspected_infection": {
+      "display_order": 20,
+      "name": "Suspected infection"
+    },
+    "suspected_infection_source_unclear": {
+      "display_order": 38,
+      "name": "Suspected infection, source unclear"
+    },
+    "suspected_mediastinal_infection": {
+      "display_order": 37,
+      "name": "Suspected mediastinal infection"
+    },
+    "suspected_urinary_infection": {
+      "display_order": 36,
+      "name": "Suspected urinary tract infection"
+    },
+    "t1dm": {
+      "display_order": 7,
+      "name": "Type 1 diabetes"
+    },
+    "t2dm": {
+      "display_order": 8,
+      "name": "Type 2 diabetes"
+    },
+    "treatment_limits": {
+      "display_order": 24,
+      "name": "Treatment escalation limits agreed"
+    },
+    "urinary_tract_infection": {
+      "display_order": 22,
+      "name": "Urinary tract infection"
+    },
+    "urosepsis": {
+      "display_order": 16,
+      "name": "Urinary sepsis"
+    },
+    "withdrawal_discussion": {
+      "display_order": 26,
+      "name": "Withdrawal of treatment under discussion with family"
+    }
+  },
+  "crrt_circuit_events": {
+    "changed_at_limit": {
+      "display_order": 4,
+      "name": "Circuit changed at its 72-hour limit"
+    },
+    "clotted": {
+      "display_order": 3,
+      "name": "Circuit clotted"
+    },
+    "primed_heparin": {
+      "display_order": 1,
+      "name": "New circuit, primed with heparin 5,000 units"
+    },
+    "primed_saline": {
+      "display_order": 2,
+      "name": "New circuit, primed with saline only (suspected HIT)"
+    },
+    "returned": {
+      "display_order": 5,
+      "name": "Blood returned, CRRT stopped"
+    }
+  },
+  "defibrillation_energies": {
+    "150_j": {
+      "display_order": 1,
+      "name": "Shock, 150 J"
+    },
+    "200_j": {
+      "display_order": 2,
+      "name": "Shock, 200 J"
+    }
+  },
+  "description": "Display names, units and groupings for the coded keys in the visible tables. Static: the same for every cohort. The row stays authoritative for its unit and route.",
+  "deterioration_review_decisions": {
+    "dnacpr_and_ceiling": {
+      "display_order": 3,
+      "name": "DNACPR and a ceiling of treatment written"
+    },
+    "gas": {
+      "display_order": 1,
+      "name": "Blood gas taken and treatment continued"
+    },
+    "watch": {
+      "display_order": 2,
+      "name": "Treatment continued, reviewed again"
+    }
+  },
+  "dictionary_version": "1",
+  "discharge_statuses": {
+    "alive": {
+      "display_order": 1,
+      "name": "Alive"
+    },
+    "died": {
+      "display_order": 2,
+      "name": "Died"
+    }
+  },
+  "drugs": {
+    "aciclovir": {
+      "display_order": 92,
+      "name": "Aciclovir",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "adrenaline": {
+      "display_order": 2,
+      "name": "Adrenaline",
+      "usual_route": "iv_infusion",
+      "usual_unit": "ug/kg/min"
+    },
+    "adrenaline_bolus": {
+      "display_order": 80,
+      "name": "Adrenaline (cardiac arrest bolus)",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "alfentanil": {
+      "display_order": 7,
+      "name": "Alfentanil",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mg/h"
+    },
+    "alfentanil_bolus": {
+      "display_order": 82,
+      "name": "Alfentanil (IV bolus)",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "alfentanil_sc": {
+      "display_order": 88,
+      "name": "Alfentanil (subcutaneous dose)",
+      "usual_route": "sc",
+      "usual_unit": "mg"
+    },
+    "alfentanil_sc_driver": {
+      "display_order": 85,
+      "name": "Alfentanil (subcutaneous syringe driver)",
+      "usual_route": "sc",
+      "usual_unit": "mg/h"
+    },
+    "amoxicillin": {
+      "display_order": 71,
+      "name": "Amoxicillin",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "argatroban": {
+      "display_order": 79,
+      "name": "Argatroban",
+      "usual_route": "iv_infusion",
+      "usual_unit": "ug/kg/min"
+    },
+    "atorvastatin": {
+      "display_order": 58,
+      "name": "Atorvastatin",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "atracurium": {
+      "display_order": 33,
+      "name": "Atracurium",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mg/kg/h"
+    },
+    "beclometasone_formoterol": {
+      "display_order": 62,
+      "name": "Beclometasone/formoterol 100/6 (dose as beclometasone)",
+      "usual_route": "inhaled",
+      "usual_unit": "ug"
+    },
+    "benzylpenicillin": {
+      "display_order": 70,
+      "name": "Benzylpenicillin",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "bisoprolol": {
+      "display_order": 60,
+      "name": "Bisoprolol",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "calcium_chloride_crrt": {
+      "display_order": 78,
+      "name": "Calcium chloride 14.7% (CRRT return line, compensation)",
+      "usual_route": "iv_infusion",
+      "usual_unit": "%"
+    },
+    "calcium_gluconate": {
+      "display_order": 44,
+      "name": "Calcium gluconate 10%",
+      "usual_route": "iv",
+      "usual_unit": "mL"
+    },
+    "citrate_crrt": {
+      "display_order": 77,
+      "name": "Citrate, Prismocitrate 18/0 (CRRT circuit)",
+      "usual_route": "extracorporeal",
+      "usual_unit": "mmol/L"
+    },
+    "clarithromycin": {
+      "display_order": 27,
+      "name": "Clarithromycin",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "coamoxiclav": {
+      "display_order": 26,
+      "name": "Co-amoxiclav",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "crrt_cvvhdf": {
+      "display_order": 74,
+      "name": "CRRT (CVVHDF)",
+      "usual_route": "extracorporeal",
+      "usual_unit": "mL/kg/h"
+    },
+    "cyclizine": {
+      "display_order": 67,
+      "name": "Cyclizine",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "dobutamine": {
+      "display_order": 4,
+      "name": "Dobutamine",
+      "usual_route": "iv_infusion",
+      "usual_unit": "ug/kg/min"
+    },
+    "enoxaparin": {
+      "display_order": 30,
+      "name": "Enoxaparin",
+      "usual_route": "sc",
+      "usual_unit": "mg"
+    },
+    "enteral_feed": {
+      "display_order": 23,
+      "name": "Enteral feed",
+      "usual_route": "ng",
+      "usual_unit": "mL/h"
+    },
+    "epidural_levobupivacaine_fentanyl": {
+      "display_order": 36,
+      "name": "Epidural levobupivacaine 0.1% with fentanyl 2 micrograms/mL",
+      "usual_route": "epidural",
+      "usual_unit": "mL/h"
+    },
+    "epoprostenol": {
+      "display_order": 76,
+      "name": "Epoprostenol (CRRT circuit)",
+      "usual_route": "extracorporeal",
+      "usual_unit": "ng/kg/min"
+    },
+    "fentanyl": {
+      "display_order": 49,
+      "name": "Fentanyl",
+      "usual_route": "iv",
+      "usual_unit": "ug"
+    },
+    "fentanyl_bolus": {
+      "display_order": 90,
+      "name": "Fentanyl (procedure bolus)",
+      "usual_route": "iv",
+      "usual_unit": "ug"
+    },
+    "fentanyl_infusion": {
+      "display_order": 51,
+      "name": "Fentanyl infusion",
+      "usual_route": "iv_infusion",
+      "usual_unit": "ug/h"
+    },
+    "fentanyl_pca": {
+      "display_order": 50,
+      "name": "Fentanyl (patient-controlled analgesia)",
+      "usual_route": "pca",
+      "usual_unit": "ug"
+    },
+    "ffp": {
+      "display_order": 21,
+      "name": "Fresh frozen plasma",
+      "usual_route": "iv",
+      "usual_unit": "mL"
+    },
+    "flucloxacillin": {
+      "display_order": 72,
+      "name": "Flucloxacillin",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "furosemide": {
+      "display_order": 37,
+      "name": "Furosemide",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "furosemide_infusion": {
+      "display_order": 69,
+      "name": "Furosemide (infusion)",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mg/h"
+    },
+    "furosemide_oral": {
+      "display_order": 64,
+      "name": "Furosemide (oral)",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "glucose_10": {
+      "display_order": 15,
+      "name": "Glucose 10%",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mL/h"
+    },
+    "glucose_10_bolus": {
+      "display_order": 22,
+      "name": "Glucose 10% (bolus)",
+      "usual_route": "iv",
+      "usual_unit": "mL"
+    },
+    "glucose_20": {
+      "display_order": 47,
+      "name": "Glucose 20%",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mL/h"
+    },
+    "glucose_50": {
+      "display_order": 43,
+      "name": "Glucose 50%",
+      "usual_route": "iv",
+      "usual_unit": "mL"
+    },
+    "glycopyrronium_sc": {
+      "display_order": 91,
+      "name": "Glycopyrronium (subcutaneous)",
+      "usual_route": "sc",
+      "usual_unit": "ug"
+    },
+    "hartmanns": {
+      "display_order": 12,
+      "name": "Hartmann's solution",
+      "usual_route": "iv",
+      "usual_unit": "mL"
+    },
+    "heparin_crrt": {
+      "display_order": 75,
+      "name": "Heparin sodium (CRRT circuit)",
+      "usual_route": "extracorporeal",
+      "usual_unit": "U/h"
+    },
+    "heparin_sc": {
+      "display_order": 52,
+      "name": "Heparin sodium (subcutaneous)",
+      "usual_route": "sc",
+      "usual_unit": "U"
+    },
+    "hydrocortisone": {
+      "display_order": 29,
+      "name": "Hydrocortisone",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "insulin_aspart": {
+      "display_order": 54,
+      "name": "Insulin aspart (with meals)",
+      "usual_route": "sc",
+      "usual_unit": "U"
+    },
+    "insulin_fixed": {
+      "display_order": 9,
+      "name": "Insulin fixed-rate infusion",
+      "usual_route": "iv_infusion",
+      "usual_unit": "U/h"
+    },
+    "insulin_sc_basal": {
+      "display_order": 11,
+      "name": "Insulin basal (subcutaneous)",
+      "usual_route": "sc",
+      "usual_unit": "U"
+    },
+    "insulin_soluble": {
+      "display_order": 42,
+      "name": "Insulin soluble (intravenous dose)",
+      "usual_route": "iv",
+      "usual_unit": "U"
+    },
+    "insulin_variable": {
+      "display_order": 10,
+      "name": "Insulin variable-rate infusion",
+      "usual_route": "iv_infusion",
+      "usual_unit": "U/h"
+    },
+    "kcl": {
+      "display_order": 16,
+      "name": "Potassium chloride",
+      "usual_route": "iv",
+      "usual_unit": "mmol"
+    },
+    "ketamine": {
+      "display_order": 38,
+      "name": "Ketamine",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "lactulose": {
+      "display_order": 56,
+      "name": "Lactulose",
+      "usual_route": "ng",
+      "usual_unit": "mL"
+    },
+    "levofloxacin": {
+      "display_order": 73,
+      "name": "Levofloxacin",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "macrogol": {
+      "display_order": 68,
+      "name": "Macrogol (Laxido)",
+      "usual_route": "oral",
+      "usual_unit": "sachet"
+    },
+    "meropenem": {
+      "display_order": 25,
+      "name": "Meropenem",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "metaraminol": {
+      "display_order": 5,
+      "name": "Metaraminol",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mg/h"
+    },
+    "mgso4": {
+      "display_order": 17,
+      "name": "Magnesium sulfate",
+      "usual_route": "iv",
+      "usual_unit": "mmol"
+    },
+    "midazolam": {
+      "display_order": 8,
+      "name": "Midazolam",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mg/h"
+    },
+    "midazolam_bolus": {
+      "display_order": 83,
+      "name": "Midazolam (IV bolus)",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "midazolam_sc": {
+      "display_order": 89,
+      "name": "Midazolam (subcutaneous dose)",
+      "usual_route": "sc",
+      "usual_unit": "mg"
+    },
+    "midazolam_sc_driver": {
+      "display_order": 86,
+      "name": "Midazolam (subcutaneous syringe driver)",
+      "usual_route": "sc",
+      "usual_unit": "mg/h"
+    },
+    "morphine": {
+      "display_order": 41,
+      "name": "Morphine infusion",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mg/h"
+    },
+    "morphine_bolus": {
+      "display_order": 81,
+      "name": "Morphine (IV bolus)",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "morphine_oral": {
+      "display_order": 35,
+      "name": "Morphine oral solution",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "morphine_pca": {
+      "display_order": 34,
+      "name": "Morphine (patient-controlled analgesia)",
+      "usual_route": "pca",
+      "usual_unit": "mg"
+    },
+    "morphine_sc": {
+      "display_order": 87,
+      "name": "Morphine (subcutaneous dose)",
+      "usual_route": "sc",
+      "usual_unit": "mg"
+    },
+    "morphine_sc_driver": {
+      "display_order": 84,
+      "name": "Morphine (subcutaneous syringe driver)",
+      "usual_route": "sc",
+      "usual_unit": "mg/h"
+    },
+    "noradrenaline": {
+      "display_order": 1,
+      "name": "Noradrenaline",
+      "usual_route": "iv_infusion",
+      "usual_unit": "ug/kg/min"
+    },
+    "omeprazole": {
+      "display_order": 31,
+      "name": "Omeprazole",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "omeprazole_oral": {
+      "display_order": 59,
+      "name": "Omeprazole (oral)",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "ondansetron": {
+      "display_order": 66,
+      "name": "Ondansetron",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "oxycodone": {
+      "display_order": 65,
+      "name": "Oxycodone",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "oxygen": {
+      "display_order": 46,
+      "name": "Oxygen",
+      "usual_route": "inhaled",
+      "usual_unit": "%"
+    },
+    "pabrinex": {
+      "display_order": 93,
+      "name": "Pabrinex I and II (vitamins B and C)",
+      "usual_route": "iv",
+      "usual_unit": "pair"
+    },
+    "paracetamol": {
+      "display_order": 32,
+      "name": "Paracetamol",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "phosphate_iv": {
+      "display_order": 18,
+      "name": "Phosphate (IV)",
+      "usual_route": "iv",
+      "usual_unit": "mmol"
+    },
+    "piptaz": {
+      "display_order": 24,
+      "name": "Piperacillin-tazobactam",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "plasmalyte": {
+      "display_order": 13,
+      "name": "Plasma-Lyte 148",
+      "usual_route": "iv",
+      "usual_unit": "mL"
+    },
+    "platelet_transfusion": {
+      "display_order": 20,
+      "name": "Platelets",
+      "usual_route": "iv",
+      "usual_unit": "unit"
+    },
+    "prednisolone": {
+      "display_order": 57,
+      "name": "Prednisolone",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "propofol": {
+      "display_order": 6,
+      "name": "Propofol",
+      "usual_route": "iv_infusion",
+      "usual_unit": "mg/h"
+    },
+    "propofol_bolus": {
+      "display_order": 39,
+      "name": "Propofol (induction bolus)",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "red_cells": {
+      "display_order": 19,
+      "name": "Red cells",
+      "usual_route": "iv",
+      "usual_unit": "unit"
+    },
+    "rocuronium": {
+      "display_order": 40,
+      "name": "Rocuronium",
+      "usual_route": "iv",
+      "usual_unit": "mg"
+    },
+    "salbutamol": {
+      "display_order": 45,
+      "name": "Salbutamol nebuliser",
+      "usual_route": "nebulised",
+      "usual_unit": "mg"
+    },
+    "salbutamol_inhaler": {
+      "display_order": 63,
+      "name": "Salbutamol inhaler",
+      "usual_route": "inhaled",
+      "usual_unit": "ug"
+    },
+    "saline_09": {
+      "display_order": 14,
+      "name": "Sodium chloride 0.9%",
+      "usual_route": "iv",
+      "usual_unit": "mL"
+    },
+    "senna": {
+      "display_order": 55,
+      "name": "Senna",
+      "usual_route": "ng",
+      "usual_unit": "mg"
+    },
+    "sodium_glycerophosphate": {
+      "display_order": 48,
+      "name": "Sodium glycerophosphate",
+      "usual_route": "iv",
+      "usual_unit": "mmol"
+    },
+    "sodium_zirconium_cyclosilicate": {
+      "display_order": 53,
+      "name": "Sodium zirconium cyclosilicate",
+      "usual_route": "oral",
+      "usual_unit": "g"
+    },
+    "thiamine": {
+      "display_order": 94,
+      "name": "Thiamine",
+      "usual_route": "oral",
+      "usual_unit": "mg"
+    },
+    "tiotropium": {
+      "display_order": 61,
+      "name": "Tiotropium inhaler",
+      "usual_route": "inhaled",
+      "usual_unit": "ug"
+    },
+    "vancomycin": {
+      "display_order": 28,
+      "name": "Vancomycin",
+      "usual_route": "iv",
+      "usual_unit": "g"
+    },
+    "vasopressin": {
+      "display_order": 3,
+      "name": "Vasopressin",
+      "usual_route": "iv_infusion",
+      "usual_unit": "U/min"
+    }
+  },
+  "ecg_rhythms": {
+    "sinus_tachycardia": {
+      "display_order": 1,
+      "name": "Sinus tachycardia"
+    }
+  },
+  "ecmo_decisions": {
+    "declined_irreversible_lung_disease": {
+      "display_order": 4,
+      "name": "Declined: lung disease not reversible"
+    },
+    "declined_multi_organ_failure": {
+      "display_order": 2,
+      "name": "Declined: multi-organ failure"
+    },
+    "declined_shock": {
+      "display_order": 1,
+      "name": "Declined: shock too severe"
+    },
+    "declined_ventilated_too_long": {
+      "display_order": 3,
+      "name": "Declined: ventilated too long"
+    }
+  },
+  "ecmo_referrals": {
+    "referred": {
+      "display_order": 1,
+      "name": "Referred to the ECMO centre"
+    }
+  },
+  "end_of_life_events": {
+    "death_verified": {
+      "display_order": 2,
+      "name": "Death verified"
+    },
+    "monitor_off": {
+      "display_order": 1,
+      "name": "Monitoring stopped"
+    }
+  },
+  "family_meeting_purposes": {
+    "escalation_decision": {
+      "display_order": 2,
+      "name": "DNACPR or treatment limit agreed"
+    },
+    "talks_begin": {
+      "display_order": 1,
+      "name": "End-of-life or limitation talks begin"
+    },
+    "tracheostomy": {
+      "display_order": 4,
+      "name": "Tracheostomy discussed"
+    },
+    "update": {
+      "display_order": 5,
+      "name": "Family update"
+    },
+    "withdrawal_agreed": {
+      "display_order": 3,
+      "name": "Withdrawal of treatment agreed"
+    }
+  },
+  "fluid_categories": {
+    "blood": {
+      "direction": "in",
+      "display_order": 3,
+      "name": "Blood products"
+    },
+    "chest_drain": {
+      "direction": "out",
+      "display_order": 12,
+      "name": "Chest drain"
+    },
+    "colloid": {
+      "direction": "in",
+      "display_order": 2,
+      "name": "Colloid"
+    },
+    "crystalloid": {
+      "direction": "in",
+      "display_order": 1,
+      "name": "Crystalloid"
+    },
+    "drain": {
+      "direction": "out",
+      "display_order": 9,
+      "name": "Drain"
+    },
+    "drug_carrier": {
+      "direction": "in",
+      "display_order": 5,
+      "name": "Drug infusions and carrier fluid"
+    },
+    "feed": {
+      "direction": "in",
+      "display_order": 4,
+      "name": "Enteral feed"
+    },
+    "glucose": {
+      "direction": "in",
+      "display_order": 6,
+      "name": "Glucose infusion"
+    },
+    "ng": {
+      "direction": "out",
+      "display_order": 10,
+      "name": "Nasogastric losses"
+    },
+    "oral": {
+      "direction": "in",
+      "display_order": 7,
+      "name": "Oral fluids"
+    },
+    "pleural_aspirate": {
+      "direction": "out",
+      "display_order": 13,
+      "name": "Pleural aspirate (therapeutic tap)"
+    },
+    "rrt_net": {
+      "direction": "out",
+      "display_order": 11,
+      "name": "Net fluid removal by renal replacement therapy"
+    },
+    "urine": {
+      "direction": "out",
+      "display_order": 8,
+      "name": "Urine"
+    }
+  },
+  "fluid_directions": {
+    "in": {
+      "display_order": 1,
+      "name": "Intake"
+    },
+    "out": {
+      "display_order": 2,
+      "name": "Output"
+    }
+  },
+  "gas_sample_types": {
+    "arterial": {
+      "display_order": 1,
+      "name": "Arterial"
+    },
+    "venous": {
+      "display_order": 2,
+      "name": "Venous"
+    }
+  },
+  "gcs_total_text": {
+    "10T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 9,
+      "name": "10T"
+    },
+    "2T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 1,
+      "name": "2T"
+    },
+    "3T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 2,
+      "name": "3T"
+    },
+    "4T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 3,
+      "name": "4T"
+    },
+    "5T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 4,
+      "name": "5T"
+    },
+    "6T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 5,
+      "name": "6T"
+    },
+    "7T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 6,
+      "name": "7T"
+    },
+    "8T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 7,
+      "name": "8T"
+    },
+    "9T": {
+      "description": "Eye and motor scores only. Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row counts the verbal score as 1.",
+      "display_order": 8,
+      "name": "9T"
+    }
+  },
+  "gcs_verbal_text": {
+    "T": {
+      "description": "Verbal response not testable with an endotracheal or a tracheostomy tube in place. The number of the row is 1.",
+      "display_order": 1,
+      "name": "T (tube in place)"
+    }
+  },
+  "haematology_reviews": {
+    "advice": {
+      "display_order": 2,
+      "name": "Haematology advice"
+    },
+    "urgent_review": {
+      "display_order": 1,
+      "name": "Urgent haematology review"
+    }
+  },
+  "imaging_findings": {
+    "atelectasis": {
+      "display_order": 5,
+      "name": "Atelectasis"
+    },
+    "b_lines_bilateral": {
+      "display_order": 31,
+      "name": "B-lines in both lungs"
+    },
+    "b_lines_focal": {
+      "display_order": 32,
+      "name": "Focal B-lines"
+    },
+    "bilateral_opacities": {
+      "display_order": 2,
+      "name": "Bilateral opacities"
+    },
+    "chest_drain_in_situ": {
+      "display_order": 38,
+      "name": "Chest drain in place"
+    },
+    "clear": {
+      "display_order": 1,
+      "name": "Clear lung fields"
+    },
+    "consolidation": {
+      "display_order": 33,
+      "name": "Consolidation"
+    },
+    "dialysis_line_tip": {
+      "display_order": 17,
+      "name": "Dialysis catheter tip in the superior vena cava"
+    },
+    "effusion": {
+      "display_order": 4,
+      "name": "Pleural effusion"
+    },
+    "effusion_large": {
+      "display_order": 36,
+      "name": "Pleural effusion: large"
+    },
+    "effusion_moderate": {
+      "display_order": 35,
+      "name": "Pleural effusion: moderate"
+    },
+    "effusion_small": {
+      "display_order": 34,
+      "name": "Pleural effusion: small"
+    },
+    "ett_position_ok": {
+      "display_order": 7,
+      "name": "Endotracheal tube in a satisfactory position"
+    },
+    "free_fluid": {
+      "display_order": 13,
+      "name": "Free intra-abdominal fluid"
+    },
+    "intra_abdominal_collection": {
+      "display_order": 14,
+      "name": "Intra-abdominal collection"
+    },
+    "ivc_full": {
+      "display_order": 27,
+      "name": "Inferior vena cava: full, little variation"
+    },
+    "ivc_indeterminate": {
+      "display_order": 28,
+      "name": "Inferior vena cava: indeterminate"
+    },
+    "ivc_small_collapsing": {
+      "display_order": 26,
+      "name": "Inferior vena cava: small and collapsing"
+    },
+    "line_tip_svc": {
+      "display_order": 6,
+      "name": "Central venous catheter tip in the superior vena cava"
+    },
+    "lung_sliding_absent": {
+      "display_order": 30,
+      "name": "Lung sliding absent"
+    },
+    "lung_sliding_present": {
+      "display_order": 29,
+      "name": "Lung sliding present"
+    },
+    "lv_impaired_mild": {
+      "display_order": 19,
+      "name": "Left ventricle: mildly impaired systolic function"
+    },
+    "lv_impaired_moderate": {
+      "display_order": 20,
+      "name": "Left ventricle: moderately impaired systolic function"
+    },
+    "lv_impaired_severe": {
+      "display_order": 21,
+      "name": "Left ventricle: severely impaired systolic function"
+    },
+    "lv_normal": {
+      "display_order": 18,
+      "name": "Left ventricle: normal size and systolic function"
+    },
+    "lv_not_seen": {
+      "display_order": 22,
+      "name": "Left ventricle: not seen well"
+    },
+    "mediastinal_collection": {
+      "display_order": 15,
+      "name": "Mediastinal collection"
+    },
+    "ng_position_ok": {
+      "display_order": 8,
+      "name": "Nasogastric tube in a satisfactory position"
+    },
+    "no_acute_abdominal_abnormality": {
+      "display_order": 12,
+      "name": "No acute abdominal abnormality"
+    },
+    "no_acute_intracranial_abnormality": {
+      "display_order": 10,
+      "name": "No acute intracranial abnormality"
+    },
+    "no_pulmonary_embolus": {
+      "display_order": 11,
+      "name": "No pulmonary embolus"
+    },
+    "pericardial_effusion_small": {
+      "display_order": 25,
+      "name": "Small pericardial effusion"
+    },
+    "perinephric_stranding": {
+      "display_order": 16,
+      "name": "Perinephric fat stranding"
+    },
+    "pneumothorax": {
+      "display_order": 37,
+      "name": "Pneumothorax"
+    },
+    "rv_dilated": {
+      "display_order": 24,
+      "name": "Right ventricle: dilated"
+    },
+    "rv_normal": {
+      "display_order": 23,
+      "name": "Right ventricle: not dilated"
+    },
+    "tracheostomy_tube_ok": {
+      "display_order": 9,
+      "name": "Tracheostomy tube in a satisfactory position"
+    },
+    "unilateral_opacity": {
+      "display_order": 3,
+      "name": "Unilateral opacity"
+    }
+  },
+  "imaging_modalities": {
+    "ct_abdomen_pelvis": {
+      "display_order": 4,
+      "name": "CT abdomen and pelvis"
+    },
+    "ct_chest": {
+      "display_order": 3,
+      "name": "CT chest"
+    },
+    "ct_head": {
+      "display_order": 2,
+      "name": "CT head"
+    },
+    "cxr": {
+      "display_order": 1,
+      "name": "Chest X-ray"
+    },
+    "pocus_heart": {
+      "display_order": 5,
+      "name": "Point-of-care echocardiography (focused)"
+    },
+    "pocus_lung": {
+      "display_order": 6,
+      "name": "Point-of-care lung ultrasound"
+    }
+  },
+  "item_categories": {
+    "anthropometry": {
+      "display_order": 3,
+      "name": "Weight",
+      "table": "chart_events"
+    },
+    "chemistry": {
+      "display_order": 6,
+      "name": "Biochemistry",
+      "table": "lab_results"
+    },
+    "chest_drain": {
+      "display_order": 18,
+      "name": "Chest drain and pleural tap observations",
+      "table": "chart_events"
+    },
+    "citrate_checks": {
+      "display_order": 13,
+      "name": "Ionised calcium checks of regional citrate",
+      "table": "lab_results"
+    },
+    "coagulation": {
+      "display_order": 8,
+      "name": "Coagulation",
+      "table": "lab_results"
+    },
+    "csf": {
+      "display_order": 17,
+      "name": "Cerebrospinal fluid",
+      "table": "lab_results"
+    },
+    "events": {
+      "display_order": 12,
+      "name": "Family meetings, resuscitation, ECMO referral and comfort care",
+      "table": "chart_events"
+    },
+    "gas": {
+      "display_order": 5,
+      "name": "Blood gases",
+      "table": "lab_results"
+    },
+    "gastrointestinal": {
+      "display_order": 15,
+      "name": "Nasogastric tube checks",
+      "table": "chart_events"
+    },
+    "haematology": {
+      "display_order": 7,
+      "name": "Haematology",
+      "table": "lab_results"
+    },
+    "lumbar_puncture": {
+      "display_order": 19,
+      "name": "Lumbar puncture",
+      "table": "chart_events"
+    },
+    "neuro": {
+      "display_order": 2,
+      "name": "Neurological observations",
+      "table": "chart_events"
+    },
+    "pain": {
+      "display_order": 10,
+      "name": "Pain assessment",
+      "table": "chart_events"
+    },
+    "pleural_fluid": {
+      "display_order": 16,
+      "name": "Pleural fluid",
+      "table": "lab_results"
+    },
+    "poc": {
+      "display_order": 9,
+      "name": "Point-of-care tests",
+      "table": "lab_results"
+    },
+    "renal": {
+      "display_order": 14,
+      "name": "Renal replacement",
+      "table": "chart_events"
+    },
+    "respiratory": {
+      "display_order": 4,
+      "name": "Respiratory support",
+      "table": "chart_events"
+    },
+    "review": {
+      "display_order": 11,
+      "name": "Restart reviews of usual medicines",
+      "table": "chart_events"
+    },
+    "vitals": {
+      "display_order": 1,
+      "name": "Vital signs",
+      "table": "chart_events"
+    }
+  },
+  "items": {
+    "adj_calcium": {
+      "category": "chemistry",
+      "decimals": 2,
+      "display_order": 52,
+      "display_unit": "mmol/L",
+      "name": "Adjusted calcium",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "albumin": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 53,
+      "display_unit": "g/L",
+      "name": "Albumin",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "alp": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 56,
+      "display_unit": "U/L",
+      "name": "ALP",
+      "table": "lab_results",
+      "unit": "U/L"
+    },
+    "alt": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 55,
+      "display_unit": "U/L",
+      "name": "ALT",
+      "table": "lab_results",
+      "unit": "U/L"
+    },
+    "aptt_ratio": {
+      "category": "coagulation",
+      "decimals": 2,
+      "display_order": 63,
+      "display_unit": "",
+      "name": "APTT ratio",
+      "table": "lab_results",
+      "unit": "{ratio}"
+    },
+    "arrest_rhythm": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 75,
+      "display_unit": "",
+      "name": "Cardiac arrest rhythm",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "arrest_rhythms"
+    },
+    "bilirubin": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 54,
+      "display_unit": "µmol/L",
+      "name": "Bilirubin",
+      "table": "lab_results",
+      "unit": "umol/L"
+    },
+    "blood_film": {
+      "category": "haematology",
+      "decimals": null,
+      "display_order": 93,
+      "display_unit": "",
+      "name": "Blood film",
+      "table": "lab_results",
+      "unit": "",
+      "value_text_vocabulary": "blood_film_findings"
+    },
+    "ca_total": {
+      "category": "chemistry",
+      "decimals": 2,
+      "display_order": 83,
+      "display_unit": "mmol/L",
+      "name": "Calcium (total, uncorrected)",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "cam_icu": {
+      "category": "neuro",
+      "decimals": null,
+      "display_order": 16,
+      "display_unit": "",
+      "name": "CAM-ICU",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "cam_icu_results"
+    },
+    "cap_glucose": {
+      "category": "poc",
+      "decimals": 1,
+      "display_order": 65,
+      "display_unit": "mmol/L",
+      "name": "Capillary glucose",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "cap_ketones": {
+      "category": "poc",
+      "decimals": 1,
+      "display_order": 66,
+      "display_unit": "mmol/L",
+      "name": "Capillary ketones",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "chest_drain_air_leak": {
+      "category": "chest_drain",
+      "decimals": null,
+      "display_order": 111,
+      "display_unit": "",
+      "name": "Chest drain air leak",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "air_leak_results"
+    },
+    "chest_drain_swing": {
+      "category": "chest_drain",
+      "decimals": null,
+      "display_order": 112,
+      "display_unit": "",
+      "name": "Chest drain swing",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "yes_no"
+    },
+    "cl": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 46,
+      "display_unit": "mmol/L",
+      "name": "Chloride",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "comfort_check": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 79,
+      "display_unit": "",
+      "name": "Comfort check",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "comfort_checks"
+    },
+    "cpap": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 24,
+      "display_unit": "cmH₂O",
+      "name": "CPAP",
+      "table": "chart_events",
+      "unit": "cm[H2O]"
+    },
+    "creatinine": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 48,
+      "display_unit": "µmol/L",
+      "name": "Creatinine",
+      "table": "lab_results",
+      "unit": "umol/L"
+    },
+    "crp": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 57,
+      "display_unit": "mg/L",
+      "name": "CRP",
+      "table": "lab_results",
+      "unit": "mg/L"
+    },
+    "crrt_circuit": {
+      "category": "renal",
+      "decimals": null,
+      "display_order": 84,
+      "display_unit": "",
+      "name": "CRRT circuit event",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "crrt_circuit_events"
+    },
+    "crrt_net_target": {
+      "category": "renal",
+      "decimals": 0,
+      "display_order": 96,
+      "display_unit": "mL/h",
+      "name": "CRRT net fluid removal target",
+      "table": "chart_events",
+      "unit": "mL/h"
+    },
+    "crrt_postfilter_ica": {
+      "category": "citrate_checks",
+      "decimals": 2,
+      "display_order": 82,
+      "display_unit": "mmol/L",
+      "name": "Post-filter ionised calcium (CRRT circuit)",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "csf_glucose": {
+      "category": "csf",
+      "decimals": 1,
+      "display_order": 109,
+      "display_unit": "mmol/L",
+      "name": "CSF glucose",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "csf_opening_pressure": {
+      "category": "lumbar_puncture",
+      "decimals": 0,
+      "display_order": 114,
+      "display_unit": "cmH₂O",
+      "name": "CSF opening pressure",
+      "table": "chart_events",
+      "unit": "cm[H2O]"
+    },
+    "csf_protein": {
+      "category": "csf",
+      "decimals": 2,
+      "display_order": 108,
+      "display_unit": "g/L",
+      "name": "CSF protein",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "csf_rbc": {
+      "category": "csf",
+      "decimals": 0,
+      "display_order": 107,
+      "display_unit": "×10⁶/L",
+      "name": "CSF red cell count",
+      "table": "lab_results",
+      "unit": "10*6/L"
+    },
+    "csf_viral_pcr": {
+      "category": "csf",
+      "decimals": null,
+      "display_order": 110,
+      "display_unit": "",
+      "name": "CSF viral PCR (HSV 1 and 2, VZV, enterovirus)",
+      "table": "lab_results",
+      "unit": "",
+      "value_text_vocabulary": "pcr_results"
+    },
+    "csf_wcc": {
+      "category": "csf",
+      "decimals": 0,
+      "display_order": 106,
+      "display_unit": "×10⁶/L",
+      "name": "CSF white cell count",
+      "table": "lab_results",
+      "unit": "10*6/L"
+    },
+    "cvc_waveform_check": {
+      "category": "review",
+      "decimals": null,
+      "display_order": 73,
+      "display_unit": "",
+      "name": "Central line check: transduced waveform",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "line_check_results"
+    },
+    "dbp_art": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 3,
+      "display_unit": "mmHg",
+      "name": "Arterial diastolic pressure",
+      "table": "chart_events",
+      "unit": "mm[Hg]"
+    },
+    "dbp_nibp": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 6,
+      "display_unit": "mmHg",
+      "name": "Non-invasive diastolic pressure",
+      "table": "chart_events",
+      "unit": "mm[Hg]"
+    },
+    "defibrillation": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 76,
+      "display_unit": "",
+      "name": "Defibrillation shock",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "defibrillation_energies"
+    },
+    "deterioration_review": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 89,
+      "display_unit": "",
+      "name": "Doctor's review of a deterioration",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "deterioration_review_decisions"
+    },
+    "ecg_rhythm": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 95,
+      "display_unit": "",
+      "name": "ECG rhythm (doctor's read)",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "ecg_rhythms"
+    },
+    "ecmo_decision": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 78,
+      "display_unit": "",
+      "name": "ECMO centre decision",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "ecmo_decisions"
+    },
+    "ecmo_referral": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 77,
+      "display_unit": "",
+      "name": "ECMO referral",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "ecmo_referrals"
+    },
+    "end_of_life_event": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 80,
+      "display_unit": "",
+      "name": "End-of-life event",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "end_of_life_events"
+    },
+    "family_meeting": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 74,
+      "display_unit": "",
+      "name": "Family meeting",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "family_meeting_purposes"
+    },
+    "fibrinogen": {
+      "category": "coagulation",
+      "decimals": 1,
+      "display_order": 64,
+      "display_unit": "g/L",
+      "name": "Fibrinogen",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "fio2": {
+      "category": "respiratory",
+      "decimals": 2,
+      "display_order": 21,
+      "display_unit": "",
+      "name": "FiO2",
+      "table": "chart_events",
+      "unit": "1"
+    },
+    "gas_be": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 37,
+      "display_unit": "mmol/L",
+      "name": "Base excess",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "gas_glucose": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 42,
+      "display_unit": "mmol/L",
+      "name": "Glucose (gas)",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "gas_hb": {
+      "category": "gas",
+      "decimals": 0,
+      "display_order": 43,
+      "display_unit": "g/L",
+      "name": "Haemoglobin (gas)",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "gas_hco3": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 36,
+      "display_unit": "mmol/L",
+      "name": "Bicarbonate (gas)",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "gas_ica": {
+      "category": "citrate_checks",
+      "decimals": 2,
+      "display_order": 81,
+      "display_unit": "mmol/L",
+      "name": "Ionised calcium (gas)",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "gas_k": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 40,
+      "display_unit": "mmol/L",
+      "name": "Potassium (gas)",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "gas_lactate": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 38,
+      "display_unit": "mmol/L",
+      "name": "Lactate",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "gas_na": {
+      "category": "gas",
+      "decimals": 0,
+      "display_order": 41,
+      "display_unit": "mmol/L",
+      "name": "Sodium (gas)",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "gas_paco2": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 35,
+      "display_unit": "kPa",
+      "name": "PaCO2",
+      "table": "lab_results",
+      "unit": "kPa"
+    },
+    "gas_pao2": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 34,
+      "display_unit": "kPa",
+      "name": "PaO2",
+      "table": "lab_results",
+      "unit": "kPa"
+    },
+    "gas_ph": {
+      "category": "gas",
+      "decimals": 2,
+      "display_order": 33,
+      "display_unit": "",
+      "name": "pH",
+      "table": "lab_results",
+      "unit": "[pH]"
+    },
+    "gas_sample_type": {
+      "category": "gas",
+      "decimals": null,
+      "display_order": 32,
+      "display_unit": "",
+      "name": "Gas sample type",
+      "table": "lab_results",
+      "unit": "",
+      "value_text_vocabulary": "gas_sample_types"
+    },
+    "gas_sao2": {
+      "category": "gas",
+      "decimals": 1,
+      "display_order": 39,
+      "display_unit": "%",
+      "name": "SaO2",
+      "table": "lab_results",
+      "unit": "%"
+    },
+    "gcs_eye": {
+      "category": "neuro",
+      "decimals": 0,
+      "display_order": 11,
+      "display_unit": "",
+      "name": "GCS eye",
+      "table": "chart_events",
+      "unit": "{score}"
+    },
+    "gcs_motor": {
+      "category": "neuro",
+      "decimals": 0,
+      "display_order": 13,
+      "display_unit": "",
+      "name": "GCS motor",
+      "table": "chart_events",
+      "unit": "{score}"
+    },
+    "gcs_total": {
+      "category": "neuro",
+      "decimals": 0,
+      "display_order": 14,
+      "display_unit": "",
+      "name": "GCS total",
+      "table": "chart_events",
+      "unit": "{score}",
+      "value_text_vocabulary": "gcs_total_text"
+    },
+    "gcs_verbal": {
+      "category": "neuro",
+      "decimals": 0,
+      "display_order": 12,
+      "display_unit": "",
+      "name": "GCS verbal",
+      "table": "chart_events",
+      "unit": "{score}",
+      "value_text_vocabulary": "gcs_verbal_text"
+    },
+    "glucose": {
+      "category": "chemistry",
+      "decimals": 1,
+      "display_order": 49,
+      "display_unit": "mmol/L",
+      "name": "Glucose",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "haematology_review": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 94,
+      "display_unit": "",
+      "name": "Haematology review",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "haematology_reviews"
+    },
+    "haptoglobin": {
+      "category": "haematology",
+      "decimals": 2,
+      "display_order": 91,
+      "display_unit": "g/L",
+      "name": "Haptoglobin",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "hb": {
+      "category": "haematology",
+      "decimals": 0,
+      "display_order": 58,
+      "display_unit": "g/L",
+      "name": "Haemoglobin",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "hfnc_flow": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 22,
+      "display_unit": "L/min",
+      "name": "HFNC flow",
+      "table": "chart_events",
+      "unit": "L/min"
+    },
+    "hr": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 1,
+      "display_unit": "/min",
+      "name": "Heart rate",
+      "table": "chart_events",
+      "unit": "/min"
+    },
+    "inr": {
+      "category": "coagulation",
+      "decimals": 1,
+      "display_order": 62,
+      "display_unit": "",
+      "name": "INR",
+      "table": "lab_results",
+      "unit": "{INR}"
+    },
+    "k": {
+      "category": "chemistry",
+      "decimals": 1,
+      "display_order": 45,
+      "display_unit": "mmol/L",
+      "name": "Potassium",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "ldh": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 104,
+      "display_unit": "U/L",
+      "name": "Lactate dehydrogenase (LDH)",
+      "table": "lab_results",
+      "unit": "U/L"
+    },
+    "map_art": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 4,
+      "display_unit": "mmHg",
+      "name": "Arterial mean pressure",
+      "table": "chart_events",
+      "unit": "mm[Hg]"
+    },
+    "map_nibp": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 7,
+      "display_unit": "mmHg",
+      "name": "Non-invasive mean pressure",
+      "table": "chart_events",
+      "unit": "mm[Hg]"
+    },
+    "mg": {
+      "category": "chemistry",
+      "decimals": 2,
+      "display_order": 50,
+      "display_unit": "mmol/L",
+      "name": "Magnesium",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "na": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 44,
+      "display_unit": "mmol/L",
+      "name": "Sodium",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "neutrophils": {
+      "category": "haematology",
+      "decimals": 1,
+      "display_order": 60,
+      "display_unit": "×10⁹/L",
+      "name": "Neutrophils",
+      "table": "lab_results",
+      "unit": "10*9/L"
+    },
+    "ng_aspirate_ph": {
+      "category": "gastrointestinal",
+      "decimals": 1,
+      "display_order": 87,
+      "display_unit": "",
+      "name": "Nasogastric aspirate pH",
+      "table": "chart_events",
+      "unit": "[pH]"
+    },
+    "ng_film_read": {
+      "category": "gastrointestinal",
+      "decimals": null,
+      "display_order": 88,
+      "display_unit": "",
+      "name": "Nasogastric tube film read",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "ng_film_reads"
+    },
+    "niv_epap": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 68,
+      "display_unit": "cmH₂O",
+      "name": "NIV expiratory pressure (EPAP)",
+      "table": "chart_events",
+      "unit": "cm[H2O]"
+    },
+    "niv_ipap": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 67,
+      "display_unit": "cmH₂O",
+      "name": "NIV inspiratory pressure (IPAP)",
+      "table": "chart_events",
+      "unit": "cm[H2O]"
+    },
+    "o2_device": {
+      "category": "respiratory",
+      "decimals": null,
+      "display_order": 19,
+      "display_unit": "",
+      "name": "Oxygen device",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "oxygen_devices"
+    },
+    "o2_flow": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 20,
+      "display_unit": "L/min",
+      "name": "Oxygen flow",
+      "table": "chart_events",
+      "unit": "L/min"
+    },
+    "pain_score": {
+      "category": "pain",
+      "decimals": 0,
+      "display_order": 69,
+      "display_unit": "",
+      "name": "Pain score",
+      "table": "chart_events",
+      "unit": "{score}"
+    },
+    "peep": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 23,
+      "display_unit": "cmH₂O",
+      "name": "PEEP",
+      "table": "chart_events",
+      "unit": "cm[H2O]"
+    },
+    "phosphate": {
+      "category": "chemistry",
+      "decimals": 2,
+      "display_order": 51,
+      "display_unit": "mmol/L",
+      "name": "Phosphate",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "platelets": {
+      "category": "haematology",
+      "decimals": 0,
+      "display_order": 61,
+      "display_unit": "×10⁹/L",
+      "name": "Platelets",
+      "table": "lab_results",
+      "unit": "10*9/L"
+    },
+    "pleural_appearance": {
+      "category": "pleural_fluid",
+      "decimals": null,
+      "display_order": 97,
+      "display_unit": "",
+      "name": "Pleural fluid appearance",
+      "table": "lab_results",
+      "unit": "",
+      "value_text_vocabulary": "pleural_appearances"
+    },
+    "pleural_aspirate_appearance": {
+      "category": "chest_drain",
+      "decimals": null,
+      "display_order": 113,
+      "display_unit": "",
+      "name": "Pleural aspirate appearance at the bedside",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "pleural_appearances"
+    },
+    "pleural_glucose": {
+      "category": "pleural_fluid",
+      "decimals": 1,
+      "display_order": 101,
+      "display_unit": "mmol/L",
+      "name": "Pleural fluid glucose",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "pleural_ldh": {
+      "category": "pleural_fluid",
+      "decimals": 0,
+      "display_order": 100,
+      "display_unit": "U/L",
+      "name": "Pleural fluid LDH",
+      "table": "lab_results",
+      "unit": "U/L"
+    },
+    "pleural_neutrophil_pct": {
+      "category": "pleural_fluid",
+      "decimals": 0,
+      "display_order": 103,
+      "display_unit": "%",
+      "name": "Pleural fluid neutrophils",
+      "table": "lab_results",
+      "unit": "%"
+    },
+    "pleural_ph": {
+      "category": "pleural_fluid",
+      "decimals": 2,
+      "display_order": 98,
+      "display_unit": "",
+      "name": "Pleural fluid pH",
+      "table": "lab_results",
+      "unit": "[pH]"
+    },
+    "pleural_protein": {
+      "category": "pleural_fluid",
+      "decimals": 0,
+      "display_order": 99,
+      "display_unit": "g/L",
+      "name": "Pleural fluid protein",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "pleural_wcc": {
+      "category": "pleural_fluid",
+      "decimals": 0,
+      "display_order": 102,
+      "display_unit": "×10⁶/L",
+      "name": "Pleural fluid white cell count",
+      "table": "lab_results",
+      "unit": "10*6/L"
+    },
+    "prone": {
+      "category": "respiratory",
+      "decimals": null,
+      "display_order": 31,
+      "display_unit": "",
+      "name": "Prone position",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "prone_positions"
+    },
+    "ps_level": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 27,
+      "display_unit": "cmH₂O",
+      "name": "Pressure support above PEEP",
+      "table": "chart_events",
+      "unit": "cm[H2O]"
+    },
+    "rass": {
+      "category": "neuro",
+      "decimals": 0,
+      "display_order": 15,
+      "display_unit": "",
+      "name": "RASS",
+      "table": "chart_events",
+      "unit": "{score}"
+    },
+    "reticulocytes": {
+      "category": "haematology",
+      "decimals": 1,
+      "display_order": 92,
+      "display_unit": "%",
+      "name": "Reticulocytes",
+      "table": "lab_results",
+      "unit": "%"
+    },
+    "review_circulation": {
+      "category": "review",
+      "decimals": null,
+      "display_order": 70,
+      "display_unit": "",
+      "name": "Restart review: circulation",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "restart_review_results"
+    },
+    "review_gut": {
+      "category": "review",
+      "decimals": null,
+      "display_order": 71,
+      "display_unit": "",
+      "name": "Restart review: gut route",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "restart_review_results"
+    },
+    "review_inhaler": {
+      "category": "review",
+      "decimals": null,
+      "display_order": 72,
+      "display_unit": "",
+      "name": "Restart review: inhaler device",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "restart_review_results"
+    },
+    "rr": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 8,
+      "display_unit": "/min",
+      "name": "Respiratory rate",
+      "table": "chart_events",
+      "unit": "/min"
+    },
+    "rr_set": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 28,
+      "display_unit": "/min",
+      "name": "Set respiratory rate",
+      "table": "chart_events",
+      "unit": "/min"
+    },
+    "rr_total": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 29,
+      "display_unit": "/min",
+      "name": "Total respiratory rate",
+      "table": "chart_events",
+      "unit": "/min"
+    },
+    "sbp_art": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 2,
+      "display_unit": "mmHg",
+      "name": "Arterial systolic pressure",
+      "table": "chart_events",
+      "unit": "mm[Hg]"
+    },
+    "sbp_nibp": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 5,
+      "display_unit": "mmHg",
+      "name": "Non-invasive systolic pressure",
+      "table": "chart_events",
+      "unit": "mm[Hg]"
+    },
+    "spo2": {
+      "category": "vitals",
+      "decimals": 0,
+      "display_order": 9,
+      "display_unit": "%",
+      "name": "SpO2",
+      "table": "chart_events",
+      "unit": "%"
+    },
+    "temp": {
+      "category": "vitals",
+      "decimals": 1,
+      "display_order": 10,
+      "display_unit": "°C",
+      "name": "Temperature",
+      "table": "chart_events",
+      "unit": "Cel"
+    },
+    "total_protein": {
+      "category": "chemistry",
+      "decimals": 0,
+      "display_order": 105,
+      "display_unit": "g/L",
+      "name": "Total protein",
+      "table": "lab_results",
+      "unit": "g/L"
+    },
+    "tracheostomy_weaning": {
+      "category": "events",
+      "decimals": null,
+      "display_order": 90,
+      "display_unit": "",
+      "name": "Tracheostomy weaning step",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "tracheostomy_weaning_steps"
+    },
+    "triglycerides": {
+      "category": "chemistry",
+      "decimals": 1,
+      "display_order": 86,
+      "display_unit": "mmol/L",
+      "name": "Triglycerides",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "urea": {
+      "category": "chemistry",
+      "decimals": 1,
+      "display_order": 47,
+      "display_unit": "mmol/L",
+      "name": "Urea",
+      "table": "lab_results",
+      "unit": "mmol/L"
+    },
+    "vancomycin_level": {
+      "category": "chemistry",
+      "decimals": 1,
+      "display_order": 85,
+      "display_unit": "mg/L",
+      "name": "Vancomycin level",
+      "table": "lab_results",
+      "unit": "mg/L"
+    },
+    "vent_mode": {
+      "category": "respiratory",
+      "decimals": null,
+      "display_order": 30,
+      "display_unit": "",
+      "name": "Ventilation mode",
+      "table": "chart_events",
+      "unit": "",
+      "value_text_vocabulary": "ventilation_modes"
+    },
+    "vt_measured": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 26,
+      "display_unit": "mL",
+      "name": "Measured tidal volume",
+      "table": "chart_events",
+      "unit": "mL"
+    },
+    "vt_set": {
+      "category": "respiratory",
+      "decimals": 0,
+      "display_order": 25,
+      "display_unit": "mL",
+      "name": "Set tidal volume",
+      "table": "chart_events",
+      "unit": "mL"
+    },
+    "wbc": {
+      "category": "haematology",
+      "decimals": 1,
+      "display_order": 59,
+      "display_unit": "×10⁹/L",
+      "name": "White cell count",
+      "table": "lab_results",
+      "unit": "10*9/L"
+    },
+    "weight_estimated": {
+      "category": "anthropometry",
+      "decimals": 1,
+      "display_order": 17,
+      "display_unit": "kg",
+      "name": "Weight (estimated)",
+      "table": "chart_events",
+      "unit": "kg"
+    },
+    "weight_measured": {
+      "category": "anthropometry",
+      "decimals": 1,
+      "display_order": 18,
+      "display_unit": "kg",
+      "name": "Weight (measured)",
+      "table": "chart_events",
+      "unit": "kg"
+    }
+  },
+  "label": "Synthetic data. Clinically unreviewed.",
+  "lateralities": {
+    "left": {
+      "display_order": 1,
+      "name": "Left"
+    },
+    "right": {
+      "display_order": 2,
+      "name": "Right"
+    }
+  },
+  "line_check_results": {
+    "venous": {
+      "display_order": 1,
+      "name": "Venous waveform"
+    }
+  },
+  "micro_stages": {
+    "final": {
+      "display_order": 4,
+      "name": "Final report"
+    },
+    "gram": {
+      "display_order": 1,
+      "name": "Gram stain"
+    },
+    "identification": {
+      "display_order": 2,
+      "name": "Identification"
+    },
+    "susceptibility": {
+      "display_order": 3,
+      "name": "Susceptibilities"
+    }
+  },
+  "ng_film_reads": {
+    "in_stomach": {
+      "display_order": 1,
+      "name": "In the stomach: the tube can be used"
+    }
+  },
+  "note_types": {
+    "admission": {
+      "display_order": 1,
+      "name": "Admission note"
+    },
+    "cardiac_arrest": {
+      "display_order": 21,
+      "name": "Cardiac arrest note"
+    },
+    "dietetics": {
+      "display_order": 12,
+      "name": "Dietetic review"
+    },
+    "discharge": {
+      "display_order": 5,
+      "name": "Discharge summary"
+    },
+    "end_of_life": {
+      "display_order": 19,
+      "name": "End-of-life care note"
+    },
+    "escalation": {
+      "display_order": 18,
+      "name": "Escalation and resuscitation decision"
+    },
+    "family_meeting": {
+      "display_order": 17,
+      "name": "Family meeting note"
+    },
+    "microbiology": {
+      "display_order": 14,
+      "name": "Microbiology advice"
+    },
+    "nursing_shift": {
+      "display_order": 3,
+      "name": "Nursing shift note"
+    },
+    "occupational_therapy": {
+      "display_order": 16,
+      "name": "Occupational therapy note"
+    },
+    "operation_note": {
+      "display_order": 7,
+      "name": "Operation note"
+    },
+    "pain_team": {
+      "display_order": 9,
+      "name": "Acute pain team review"
+    },
+    "palliative_care": {
+      "display_order": 10,
+      "name": "Palliative care team review"
+    },
+    "pharmacy": {
+      "display_order": 13,
+      "name": "Pharmacy note"
+    },
+    "physiotherapy": {
+      "display_order": 11,
+      "name": "Physiotherapy note"
+    },
+    "procedure": {
+      "display_order": 4,
+      "name": "Procedure note"
+    },
+    "progress": {
+      "display_order": 6,
+      "name": "Progress note"
+    },
+    "speech_therapy": {
+      "display_order": 15,
+      "name": "Speech and language therapy note"
+    },
+    "surgical_round": {
+      "display_order": 8,
+      "name": "Surgical ward round note"
+    },
+    "verification_of_death": {
+      "display_order": 20,
+      "name": "Verification of death"
+    },
+    "ward_round": {
+      "display_order": 2,
+      "name": "Ward round note"
+    }
+  },
+  "omission_codes": {
+    "asleep": {
+      "display_order": 6,
+      "name": "Patient asleep"
+    },
+    "away": {
+      "display_order": 1,
+      "name": "Patient away from the unit"
+    },
+    "enteral_not_tolerated": {
+      "display_order": 9,
+      "name": "Enteral route not tolerated"
+    },
+    "given_as_once": {
+      "display_order": 11,
+      "name": "Already given as a once-only or as-needed dose"
+    },
+    "nil_by_mouth": {
+      "display_order": 8,
+      "name": "Nil by mouth"
+    },
+    "on_pass": {
+      "display_order": 13,
+      "name": "Patient on leave from the unit"
+    },
+    "other": {
+      "display_order": 10,
+      "name": "Other reason"
+    },
+    "refused": {
+      "display_order": 5,
+      "name": "Patient refused"
+    },
+    "route_unavailable": {
+      "display_order": 7,
+      "name": "Route not available"
+    },
+    "self_administered": {
+      "display_order": 12,
+      "name": "Self-administered"
+    },
+    "unavailable": {
+      "display_order": 4,
+      "name": "Medicine not available"
+    },
+    "withheld_nurse": {
+      "display_order": 3,
+      "name": "Withheld by the nurse on clinical grounds"
+    },
+    "withheld_prescriber": {
+      "display_order": 2,
+      "name": "Withheld on the prescriber's instruction"
+    }
+  },
+  "order_keys": {
+    "adj_calcium": {
+      "display_order": 41,
+      "items": [
+        "adj_calcium"
+      ],
+      "name": "Adjusted calcium",
+      "order_type": "lab"
+    },
+    "albumin": {
+      "display_order": 42,
+      "items": [
+        "albumin"
+      ],
+      "name": "Albumin",
+      "order_type": "lab"
+    },
+    "alp": {
+      "display_order": 45,
+      "items": [
+        "alp"
+      ],
+      "name": "ALP",
+      "order_type": "lab"
+    },
+    "alt": {
+      "display_order": 44,
+      "items": [
+        "alt"
+      ],
+      "name": "ALT",
+      "order_type": "lab"
+    },
+    "aptt_ratio": {
+      "display_order": 51,
+      "items": [
+        "aptt_ratio"
+      ],
+      "name": "APTT ratio",
+      "order_type": "lab"
+    },
+    "bilirubin": {
+      "display_order": 43,
+      "items": [
+        "bilirubin"
+      ],
+      "name": "Bilirubin",
+      "order_type": "lab"
+    },
+    "blood_culture": {
+      "display_order": 74,
+      "name": "Blood culture",
+      "order_type": "micro"
+    },
+    "blood_film": {
+      "display_order": 21,
+      "items": [
+        "blood_film"
+      ],
+      "name": "Blood film",
+      "order_type": "lab"
+    },
+    "blood_gas": {
+      "display_order": 26,
+      "items": [
+        "gas_sample_type",
+        "gas_ph",
+        "gas_pao2",
+        "gas_paco2",
+        "gas_hco3",
+        "gas_be",
+        "gas_lactate",
+        "gas_sao2",
+        "gas_k",
+        "gas_na",
+        "gas_glucose",
+        "gas_hb"
+      ],
+      "name": "Blood gas",
+      "order_type": "gas"
+    },
+    "blood_gas_arterial": {
+      "display_order": 27,
+      "items": [
+        "gas_sample_type",
+        "gas_ph",
+        "gas_pao2",
+        "gas_paco2",
+        "gas_hco3",
+        "gas_be",
+        "gas_lactate",
+        "gas_sao2",
+        "gas_k",
+        "gas_na",
+        "gas_glucose",
+        "gas_hb"
+      ],
+      "name": "Arterial blood gas",
+      "order_type": "gas"
+    },
+    "blood_gas_venous": {
+      "display_order": 28,
+      "items": [
+        "gas_sample_type",
+        "gas_ph",
+        "gas_pao2",
+        "gas_paco2",
+        "gas_hco3",
+        "gas_be",
+        "gas_lactate",
+        "gas_sao2",
+        "gas_k",
+        "gas_na",
+        "gas_glucose",
+        "gas_hb"
+      ],
+      "name": "Venous blood gas",
+      "order_type": "gas"
+    },
+    "bone": {
+      "display_order": 3,
+      "items": [
+        "adj_calcium",
+        "phosphate"
+      ],
+      "name": "Bone profile",
+      "order_type": "lab"
+    },
+    "ca_total": {
+      "display_order": 57,
+      "items": [
+        "ca_total"
+      ],
+      "name": "Calcium (total, uncorrected)",
+      "order_type": "lab"
+    },
+    "cap_glucose": {
+      "display_order": 53,
+      "items": [
+        "cap_glucose"
+      ],
+      "name": "Capillary glucose",
+      "order_type": "lab"
+    },
+    "cap_ketones": {
+      "display_order": 54,
+      "items": [
+        "cap_ketones"
+      ],
+      "name": "Capillary ketones",
+      "order_type": "lab"
+    },
+    "cl": {
+      "display_order": 35,
+      "items": [
+        "cl"
+      ],
+      "name": "Chloride",
+      "order_type": "lab"
+    },
+    "coag": {
+      "display_order": 8,
+      "items": [
+        "inr",
+        "aptt_ratio",
+        "fibrinogen"
+      ],
+      "name": "Coagulation screen",
+      "order_type": "lab"
+    },
+    "creatinine": {
+      "display_order": 37,
+      "items": [
+        "creatinine"
+      ],
+      "name": "Creatinine",
+      "order_type": "lab"
+    },
+    "crp": {
+      "display_order": 6,
+      "items": [
+        "crp"
+      ],
+      "name": "C-reactive protein",
+      "order_type": "lab"
+    },
+    "crrt_postfilter_ica": {
+      "display_order": 56,
+      "items": [
+        "crrt_postfilter_ica"
+      ],
+      "name": "Post-filter ionised calcium (CRRT circuit)",
+      "order_type": "lab"
+    },
+    "csf": {
+      "display_order": 78,
+      "name": "Cerebrospinal fluid",
+      "order_type": "micro"
+    },
+    "csf_cells": {
+      "display_order": 18,
+      "items": [
+        "csf_wcc",
+        "csf_rbc"
+      ],
+      "name": "CSF cell count",
+      "order_type": "lab"
+    },
+    "csf_chemistry": {
+      "display_order": 19,
+      "items": [
+        "csf_protein",
+        "csf_glucose"
+      ],
+      "name": "CSF protein and glucose",
+      "order_type": "lab"
+    },
+    "csf_glucose": {
+      "display_order": 73,
+      "items": [
+        "csf_glucose"
+      ],
+      "name": "CSF glucose",
+      "order_type": "lab"
+    },
+    "csf_protein": {
+      "display_order": 72,
+      "items": [
+        "csf_protein"
+      ],
+      "name": "CSF protein",
+      "order_type": "lab"
+    },
+    "csf_rbc": {
+      "display_order": 71,
+      "items": [
+        "csf_rbc"
+      ],
+      "name": "CSF red cell count",
+      "order_type": "lab"
+    },
+    "csf_viral_pcr": {
+      "display_order": 20,
+      "items": [
+        "csf_viral_pcr"
+      ],
+      "name": "CSF viral PCR",
+      "order_type": "lab"
+    },
+    "csf_wcc": {
+      "display_order": 70,
+      "items": [
+        "csf_wcc"
+      ],
+      "name": "CSF white cell count",
+      "order_type": "lab"
+    },
+    "ct_abdomen_pelvis": {
+      "display_order": 32,
+      "name": "CT abdomen and pelvis",
+      "order_type": "imaging"
+    },
+    "ct_chest": {
+      "display_order": 31,
+      "name": "CT chest",
+      "order_type": "imaging"
+    },
+    "ct_head": {
+      "display_order": 30,
+      "name": "CT head",
+      "order_type": "imaging"
+    },
+    "cxr": {
+      "display_order": 29,
+      "name": "Chest X-ray",
+      "order_type": "imaging"
+    },
+    "ecg_12_lead": {
+      "display_order": 22,
+      "name": "12-lead ECG",
+      "order_type": "ecg"
+    },
+    "fbc": {
+      "display_order": 7,
+      "items": [
+        "hb",
+        "wbc",
+        "neutrophils",
+        "platelets"
+      ],
+      "name": "Full blood count",
+      "order_type": "lab"
+    },
+    "fibrinogen": {
+      "display_order": 52,
+      "items": [
+        "fibrinogen"
+      ],
+      "name": "Fibrinogen",
+      "order_type": "lab"
+    },
+    "gas_ica": {
+      "display_order": 55,
+      "items": [
+        "gas_ica"
+      ],
+      "name": "Ionised calcium (gas)",
+      "order_type": "lab"
+    },
+    "glucose": {
+      "display_order": 38,
+      "items": [
+        "glucose"
+      ],
+      "name": "Glucose",
+      "order_type": "lab"
+    },
+    "glucose_lab": {
+      "display_order": 5,
+      "items": [
+        "glucose"
+      ],
+      "name": "Glucose (laboratory)",
+      "order_type": "lab"
+    },
+    "haemolysis_screen": {
+      "display_order": 23,
+      "items": [
+        "ldh",
+        "haptoglobin",
+        "reticulocytes"
+      ],
+      "name": "Haemolysis screen (LDH, haptoglobin, reticulocytes)",
+      "order_type": "lab"
+    },
+    "haptoglobin": {
+      "display_order": 59,
+      "items": [
+        "haptoglobin"
+      ],
+      "name": "Haptoglobin",
+      "order_type": "lab"
+    },
+    "hb": {
+      "display_order": 46,
+      "items": [
+        "hb"
+      ],
+      "name": "Haemoglobin",
+      "order_type": "lab"
+    },
+    "inr": {
+      "display_order": 50,
+      "items": [
+        "inr"
+      ],
+      "name": "INR",
+      "order_type": "lab"
+    },
+    "ionised_calcium": {
+      "display_order": 9,
+      "items": [
+        "gas_ica"
+      ],
+      "name": "Ionised calcium (blood gas)",
+      "order_type": "lab"
+    },
+    "k": {
+      "display_order": 34,
+      "items": [
+        "k"
+      ],
+      "name": "Potassium",
+      "order_type": "lab"
+    },
+    "ldh": {
+      "display_order": 68,
+      "items": [
+        "ldh"
+      ],
+      "name": "Lactate dehydrogenase (LDH)",
+      "order_type": "lab"
+    },
+    "lft": {
+      "display_order": 2,
+      "items": [
+        "bilirubin",
+        "alt",
+        "alp",
+        "albumin"
+      ],
+      "name": "Liver function tests",
+      "order_type": "lab"
+    },
+    "magnesium": {
+      "display_order": 4,
+      "items": [
+        "mg"
+      ],
+      "name": "Magnesium",
+      "order_type": "lab"
+    },
+    "mg": {
+      "display_order": 39,
+      "items": [
+        "mg"
+      ],
+      "name": "Magnesium",
+      "order_type": "lab"
+    },
+    "na": {
+      "display_order": 33,
+      "items": [
+        "na"
+      ],
+      "name": "Sodium",
+      "order_type": "lab"
+    },
+    "neutrophils": {
+      "display_order": 48,
+      "items": [
+        "neutrophils"
+      ],
+      "name": "Neutrophils",
+      "order_type": "lab"
+    },
+    "phosphate": {
+      "display_order": 40,
+      "items": [
+        "phosphate"
+      ],
+      "name": "Phosphate",
+      "order_type": "lab"
+    },
+    "platelets": {
+      "display_order": 49,
+      "items": [
+        "platelets"
+      ],
+      "name": "Platelets",
+      "order_type": "lab"
+    },
+    "pleural_appearance": {
+      "display_order": 61,
+      "items": [
+        "pleural_appearance"
+      ],
+      "name": "Pleural fluid appearance",
+      "order_type": "lab"
+    },
+    "pleural_fluid": {
+      "display_order": 77,
+      "name": "Pleural fluid",
+      "order_type": "micro"
+    },
+    "pleural_fluid_cells": {
+      "display_order": 16,
+      "items": [
+        "pleural_appearance",
+        "pleural_wcc",
+        "pleural_neutrophil_pct"
+      ],
+      "name": "Pleural fluid appearance and cell count",
+      "order_type": "lab"
+    },
+    "pleural_fluid_chemistry": {
+      "display_order": 15,
+      "items": [
+        "pleural_protein",
+        "pleural_ldh",
+        "pleural_glucose"
+      ],
+      "name": "Pleural fluid protein, LDH and glucose",
+      "order_type": "lab"
+    },
+    "pleural_fluid_ph": {
+      "display_order": 14,
+      "items": [
+        "pleural_ph"
+      ],
+      "name": "Pleural fluid pH (blood gas analyser)",
+      "order_type": "lab"
+    },
+    "pleural_glucose": {
+      "display_order": 65,
+      "items": [
+        "pleural_glucose"
+      ],
+      "name": "Pleural fluid glucose",
+      "order_type": "lab"
+    },
+    "pleural_ldh": {
+      "display_order": 64,
+      "items": [
+        "pleural_ldh"
+      ],
+      "name": "Pleural fluid LDH",
+      "order_type": "lab"
+    },
+    "pleural_neutrophil_pct": {
+      "display_order": 67,
+      "items": [
+        "pleural_neutrophil_pct"
+      ],
+      "name": "Pleural fluid neutrophils",
+      "order_type": "lab"
+    },
+    "pleural_ph": {
+      "display_order": 62,
+      "items": [
+        "pleural_ph"
+      ],
+      "name": "Pleural fluid pH",
+      "order_type": "lab"
+    },
+    "pleural_protein": {
+      "display_order": 63,
+      "items": [
+        "pleural_protein"
+      ],
+      "name": "Pleural fluid protein",
+      "order_type": "lab"
+    },
+    "pleural_wcc": {
+      "display_order": 66,
+      "items": [
+        "pleural_wcc"
+      ],
+      "name": "Pleural fluid white cell count",
+      "order_type": "lab"
+    },
+    "pocus_heart": {
+      "display_order": 24,
+      "name": "Point-of-care echocardiography (focused)",
+      "order_type": "imaging"
+    },
+    "pocus_lung": {
+      "display_order": 25,
+      "name": "Point-of-care lung ultrasound",
+      "order_type": "imaging"
+    },
+    "postfilter_calcium": {
+      "display_order": 10,
+      "items": [
+        "crrt_postfilter_ica"
+      ],
+      "name": "Post-filter ionised calcium (CRRT circuit)",
+      "order_type": "lab"
+    },
+    "reticulocytes": {
+      "display_order": 60,
+      "items": [
+        "reticulocytes"
+      ],
+      "name": "Reticulocytes",
+      "order_type": "lab"
+    },
+    "serum_ldh_protein": {
+      "display_order": 17,
+      "items": [
+        "ldh",
+        "total_protein"
+      ],
+      "name": "Serum LDH and total protein",
+      "order_type": "lab"
+    },
+    "sputum_culture": {
+      "display_order": 75,
+      "name": "Sputum culture",
+      "order_type": "micro"
+    },
+    "total_calcium": {
+      "display_order": 11,
+      "items": [
+        "ca_total"
+      ],
+      "name": "Calcium (total, uncorrected)",
+      "order_type": "lab"
+    },
+    "total_protein": {
+      "display_order": 69,
+      "items": [
+        "total_protein"
+      ],
+      "name": "Total protein",
+      "order_type": "lab"
+    },
+    "triglycerides": {
+      "display_order": 13,
+      "items": [
+        "triglycerides"
+      ],
+      "name": "Triglycerides",
+      "order_type": "lab"
+    },
+    "u_and_e": {
+      "display_order": 1,
+      "items": [
+        "na",
+        "k",
+        "cl",
+        "urea",
+        "creatinine"
+      ],
+      "name": "Urea and electrolytes",
+      "order_type": "lab"
+    },
+    "urea": {
+      "display_order": 36,
+      "items": [
+        "urea"
+      ],
+      "name": "Urea",
+      "order_type": "lab"
+    },
+    "urine_culture": {
+      "display_order": 76,
+      "name": "Urine culture",
+      "order_type": "micro"
+    },
+    "vancomycin": {
+      "display_order": 12,
+      "items": [
+        "vancomycin_level"
+      ],
+      "name": "Vancomycin level",
+      "order_type": "lab"
+    },
+    "vancomycin_level": {
+      "display_order": 58,
+      "items": [
+        "vancomycin_level"
+      ],
+      "name": "Vancomycin level",
+      "order_type": "lab"
+    },
+    "wbc": {
+      "display_order": 47,
+      "items": [
+        "wbc"
+      ],
+      "name": "White cell count",
+      "order_type": "lab"
+    }
+  },
+  "order_types": {
+    "ecg": {
+      "display_order": 5,
+      "name": "ECG"
+    },
+    "gas": {
+      "display_order": 2,
+      "name": "Blood gas"
+    },
+    "imaging": {
+      "display_order": 4,
+      "name": "Imaging"
+    },
+    "lab": {
+      "display_order": 1,
+      "name": "Laboratory"
+    },
+    "micro": {
+      "display_order": 3,
+      "name": "Microbiology"
+    }
+  },
+  "organisms": {
+    "b_fragilis": {
+      "display_order": 9,
+      "name": "Bacteroides fragilis"
+    },
+    "e_coli": {
+      "display_order": 1,
+      "name": "Escherichia coli"
+    },
+    "e_faecalis": {
+      "display_order": 7,
+      "name": "Enterococcus faecalis"
+    },
+    "h_influenzae": {
+      "display_order": 8,
+      "name": "Haemophilus influenzae"
+    },
+    "k_pneumoniae": {
+      "display_order": 2,
+      "name": "Klebsiella pneumoniae"
+    },
+    "no_growth": {
+      "display_order": 10,
+      "name": "No growth"
+    },
+    "p_aeruginosa": {
+      "display_order": 6,
+      "name": "Pseudomonas aeruginosa"
+    },
+    "s_aureus_mrsa": {
+      "display_order": 4,
+      "name": "Staphylococcus aureus (MRSA)"
+    },
+    "s_aureus_mssa": {
+      "display_order": 3,
+      "name": "Staphylococcus aureus (MSSA)"
+    },
+    "s_pneumoniae": {
+      "display_order": 5,
+      "name": "Streptococcus pneumoniae"
+    }
+  },
+  "oxygen_devices": {
+    "cpap": {
+      "display_order": 6,
+      "name": "CPAP"
+    },
+    "face_mask": {
+      "display_order": 3,
+      "name": "Face mask"
+    },
+    "hfnc": {
+      "display_order": 5,
+      "name": "High-flow nasal oxygen"
+    },
+    "invasive_ventilation": {
+      "display_order": 8,
+      "name": "Invasive ventilation"
+    },
+    "nasal_cannula": {
+      "display_order": 2,
+      "name": "Nasal cannula"
+    },
+    "niv": {
+      "display_order": 7,
+      "name": "Non-invasive ventilation"
+    },
+    "room_air": {
+      "display_order": 1,
+      "name": "Room air"
+    },
+    "tracheostomy_mask": {
+      "display_order": 9,
+      "name": "Tracheostomy mask"
+    },
+    "venturi": {
+      "display_order": 4,
+      "name": "Venturi mask"
+    }
+  },
+  "pcr_results": {
+    "not_detected": {
+      "display_order": 1,
+      "name": "Not detected"
+    }
+  },
+  "pleural_appearances": {
+    "clear_straw": {
+      "display_order": 1,
+      "name": "Clear, straw coloured"
+    },
+    "cloudy_straw": {
+      "display_order": 2,
+      "name": "Cloudy, straw coloured"
+    },
+    "pus": {
+      "display_order": 4,
+      "name": "Pus"
+    },
+    "turbid": {
+      "display_order": 3,
+      "name": "Turbid"
+    }
+  },
+  "prescription_hold_reasons": {
+    "allergy": {
+      "display_order": 4,
+      "name": "A drug allergy label on the chart"
+    },
+    "anastomotic_leak": {
+      "display_order": 5,
+      "name": "An anastomotic leak on the chart"
+    },
+    "epidural_removal": {
+      "display_order": 3,
+      "name": "Around the removal of an epidural catheter"
+    },
+    "inr_high": {
+      "display_order": 2,
+      "name": "Raised INR"
+    },
+    "platelets_low": {
+      "display_order": 1,
+      "name": "Low platelets"
+    }
+  },
+  "prescription_kinds": {
+    "infusion": {
+      "display_order": 4,
+      "name": "Infusion"
+    },
+    "once": {
+      "display_order": 3,
+      "name": "Once"
+    },
+    "pca": {
+      "display_order": 6,
+      "name": "Patient-controlled analgesia"
+    },
+    "prn": {
+      "display_order": 2,
+      "name": "As needed"
+    },
+    "protocol": {
+      "display_order": 5,
+      "name": "By protocol"
+    },
+    "regular": {
+      "display_order": 1,
+      "name": "Regular"
+    }
+  },
+  "prescription_protocols": {
+    "crrt": {
+      "display_order": 3,
+      "name": "Continuous renal replacement (CVVHDF)"
+    },
+    "spo2_target": {
+      "display_order": 2,
+      "name": "Oxygen to an SpO2 target range"
+    },
+    "vriii_unit": {
+      "display_order": 1,
+      "name": "Unit variable-rate insulin rule"
+    }
+  },
+  "prescription_schedules": {
+    "own_clock": {
+      "display_order": 2,
+      "name": "On the course's own clock"
+    },
+    "round": {
+      "display_order": 1,
+      "name": "On the drug round"
+    }
+  },
+  "prescription_stop_reasons": {
+    "changed": {
+      "display_order": 2,
+      "name": "Changed"
+    },
+    "comfort_care": {
+      "display_order": 10,
+      "name": "Comfort care"
+    },
+    "course_complete": {
+      "display_order": 1,
+      "name": "Course complete"
+    },
+    "died": {
+      "display_order": 8,
+      "name": "Died"
+    },
+    "end_of_life": {
+      "display_order": 6,
+      "name": "End of life"
+    },
+    "given": {
+      "display_order": 9,
+      "name": "Given"
+    },
+    "infusion_off": {
+      "display_order": 4,
+      "name": "Infusion off"
+    },
+    "no_longer_ventilated": {
+      "display_order": 5,
+      "name": "No longer ventilated"
+    },
+    "not_needed": {
+      "display_order": 3,
+      "name": "Not needed"
+    },
+    "suspected_hit": {
+      "display_order": 11,
+      "name": "Suspected heparin-induced thrombocytopenia"
+    },
+    "transferred": {
+      "display_order": 7,
+      "name": "Transferred"
+    }
+  },
+  "procedures": {
+    "arterial_line": {
+      "display_order": 1,
+      "name": "Arterial line"
+    },
+    "central_line": {
+      "display_order": 2,
+      "name": "Central venous catheter"
+    },
+    "chest_drain": {
+      "display_order": 9,
+      "name": "Chest drain (intercostal, Seldinger)"
+    },
+    "cpr": {
+      "display_order": 21,
+      "name": "Cardiopulmonary resuscitation"
+    },
+    "crrt": {
+      "display_order": 19,
+      "name": "Continuous renal replacement therapy (CVVHDF)"
+    },
+    "decannulation": {
+      "display_order": 13,
+      "name": "Removal of tracheostomy tube"
+    },
+    "dialysis_catheter": {
+      "display_order": 4,
+      "name": "Dialysis catheter"
+    },
+    "epidural_catheter": {
+      "display_order": 6,
+      "name": "Epidural catheter"
+    },
+    "extubation": {
+      "display_order": 11,
+      "name": "Extubation"
+    },
+    "intubation": {
+      "display_order": 10,
+      "name": "Endotracheal intubation"
+    },
+    "lumbar_puncture": {
+      "display_order": 15,
+      "name": "Lumbar puncture"
+    },
+    "ng_tube": {
+      "display_order": 8,
+      "name": "Nasogastric tube"
+    },
+    "peripheral_cannula": {
+      "display_order": 3,
+      "name": "Peripheral venous cannula"
+    },
+    "pleural_tap": {
+      "display_order": 14,
+      "name": "Pleural aspiration (thoracentesis)"
+    },
+    "pocus_heart": {
+      "display_order": 16,
+      "name": "Point-of-care echocardiography (focused)"
+    },
+    "pocus_lung": {
+      "display_order": 17,
+      "name": "Point-of-care lung ultrasound"
+    },
+    "prone_session": {
+      "display_order": 18,
+      "name": "Prone positioning session"
+    },
+    "surgical_drain": {
+      "display_order": 7,
+      "name": "Surgical drain"
+    },
+    "tracheostomy": {
+      "display_order": 12,
+      "name": "Tracheostomy"
+    },
+    "transfer_ct": {
+      "display_order": 20,
+      "name": "Transfer for CT scan"
+    },
+    "urinary_catheter": {
+      "display_order": 5,
+      "name": "Urinary catheter"
+    }
+  },
+  "prone_positions": {
+    "off": {
+      "display_order": 2,
+      "name": "Not prone"
+    },
+    "on": {
+      "display_order": 1,
+      "name": "Prone"
+    }
+  },
+  "restart_review_results": {
+    "not_ready": {
+      "display_order": 2,
+      "name": "Not ready"
+    },
+    "ready": {
+      "display_order": 1,
+      "name": "Ready"
+    }
+  },
+  "routes": {
+    "epidural": {
+      "abbreviation": "Epidural",
+      "display_order": 8,
+      "name": "Epidural infusion"
+    },
+    "extracorporeal": {
+      "abbreviation": "CRRT",
+      "display_order": 9,
+      "name": "Into the CRRT circuit"
+    },
+    "inhaled": {
+      "abbreviation": "Inh",
+      "display_order": 11,
+      "name": "Inhaled"
+    },
+    "iv": {
+      "abbreviation": "IV",
+      "display_order": 1,
+      "name": "Intravenous"
+    },
+    "iv_additive": {
+      "abbreviation": "IV additive",
+      "display_order": 3,
+      "name": "Added to an intravenous fluid bag"
+    },
+    "iv_infusion": {
+      "abbreviation": "IV infusion",
+      "display_order": 2,
+      "name": "Intravenous infusion"
+    },
+    "nebulised": {
+      "abbreviation": "Neb",
+      "display_order": 10,
+      "name": "Nebulised"
+    },
+    "ng": {
+      "abbreviation": "NG",
+      "display_order": 5,
+      "name": "Nasogastric"
+    },
+    "oral": {
+      "abbreviation": "PO",
+      "display_order": 6,
+      "name": "Oral"
+    },
+    "pca": {
+      "abbreviation": "PCA",
+      "display_order": 7,
+      "name": "Intravenous, patient-controlled"
+    },
+    "sc": {
+      "abbreviation": "SC",
+      "display_order": 4,
+      "name": "Subcutaneous"
+    }
+  },
+  "row_statuses": {
+    "amended": {
+      "display_order": 3,
+      "invalid": false,
+      "name": "Amended"
+    },
+    "cancelled": {
+      "display_order": 6,
+      "invalid": true,
+      "name": "Cancelled"
+    },
+    "corrected": {
+      "display_order": 4,
+      "invalid": false,
+      "name": "Corrected"
+    },
+    "entered_in_error": {
+      "display_order": 5,
+      "invalid": true,
+      "name": "Entered in error"
+    },
+    "final": {
+      "display_order": 2,
+      "invalid": false,
+      "name": "Final"
+    },
+    "preliminary": {
+      "display_order": 1,
+      "invalid": false,
+      "name": "Preliminary"
+    }
+  },
+  "sexes": {
+    "female": {
+      "display_order": 2,
+      "name": "Female"
+    },
+    "male": {
+      "display_order": 1,
+      "name": "Male"
+    }
+  },
+  "specimens": {
+    "blood_culture": {
+      "display_order": 1,
+      "name": "Blood culture"
+    },
+    "csf": {
+      "display_order": 5,
+      "name": "Cerebrospinal fluid"
+    },
+    "pleural_fluid": {
+      "display_order": 4,
+      "name": "Pleural fluid"
+    },
+    "sputum_culture": {
+      "display_order": 2,
+      "name": "Sputum culture"
+    },
+    "urine_culture": {
+      "display_order": 3,
+      "name": "Urine culture"
+    }
+  },
+  "susceptibility_codes": {
+    "R": {
+      "display_order": 2,
+      "name": "Resistant"
+    },
+    "S": {
+      "display_order": 1,
+      "name": "Sensitive"
+    }
+  },
+  "tables": {
+    "admissions": {
+      "display_order": 2,
+      "name": "Admission"
+    },
+    "allergies": {
+      "display_order": 17,
+      "name": "Allergies"
+    },
+    "chart_events": {
+      "display_order": 4,
+      "name": "Observations and charting"
+    },
+    "conditions": {
+      "display_order": 12,
+      "name": "Conditions"
+    },
+    "discharges": {
+      "display_order": 3,
+      "name": "Discharge"
+    },
+    "dose_omissions": {
+      "display_order": 16,
+      "name": "Dose omissions"
+    },
+    "fluid_io": {
+      "display_order": 10,
+      "name": "Fluid intake and output"
+    },
+    "imaging_reports": {
+      "display_order": 8,
+      "name": "Imaging reports"
+    },
+    "lab_results": {
+      "display_order": 5,
+      "name": "Laboratory and blood gas results"
+    },
+    "medication_administrations": {
+      "display_order": 9,
+      "name": "Medicines given"
+    },
+    "micro_results": {
+      "display_order": 7,
+      "name": "Microbiology results"
+    },
+    "notes": {
+      "display_order": 13,
+      "name": "Notes"
+    },
+    "orders": {
+      "display_order": 6,
+      "name": "Orders"
+    },
+    "patients": {
+      "display_order": 1,
+      "name": "Patient details"
+    },
+    "prescription_holds": {
+      "display_order": 15,
+      "name": "Prescription holds"
+    },
+    "prescriptions": {
+      "display_order": 14,
+      "name": "Prescriptions"
+    },
+    "procedures": {
+      "display_order": 11,
+      "name": "Procedures"
+    },
+    "usual_medicines": {
+      "display_order": 18,
+      "name": "Usual medicines before admission"
+    }
+  },
+  "tracheostomy_weaning_steps": {
+    "cap_trial": {
+      "display_order": 2,
+      "name": "Speaking valve or cap trial"
+    },
+    "cuff_deflated": {
+      "display_order": 1,
+      "name": "Cuff deflated"
+    },
+    "decannulation_agreed": {
+      "display_order": 3,
+      "name": "Decannulation agreed by therapy and medical team"
+    }
+  },
+  "units": {
+    "": {
+      "display": "",
+      "display_order": 1,
+      "name": "no unit"
+    },
+    "%": {
+      "display": "%",
+      "display_order": 4,
+      "name": "per cent"
+    },
+    "/min": {
+      "display": "/min",
+      "display_order": 2,
+      "name": "per minute"
+    },
+    "1": {
+      "display": "",
+      "display_order": 9,
+      "name": "fraction"
+    },
+    "10*6/L": {
+      "display": "×10⁶/L",
+      "display_order": 20,
+      "name": "ten to the power six per litre (cells per microlitre)"
+    },
+    "10*9/L": {
+      "display": "×10⁹/L",
+      "display_order": 19,
+      "name": "ten to the power nine per litre"
+    },
+    "Cel": {
+      "display": "°C",
+      "display_order": 5,
+      "name": "degrees Celsius"
+    },
+    "L/min": {
+      "display": "L/min",
+      "display_order": 8,
+      "name": "litres per minute"
+    },
+    "U": {
+      "display": "units",
+      "display_order": 29,
+      "name": "units"
+    },
+    "U/L": {
+      "display": "U/L",
+      "display_order": 17,
+      "name": "units per litre"
+    },
+    "U/h": {
+      "display": "units/h",
+      "display_order": 28,
+      "name": "units per hour"
+    },
+    "U/mL": {
+      "display": "U/mL",
+      "display_order": 41,
+      "name": "units per millilitre"
+    },
+    "U/min": {
+      "display": "units/min",
+      "display_order": 27,
+      "name": "units per minute"
+    },
+    "[pH]": {
+      "display": "",
+      "display_order": 12,
+      "name": "pH"
+    },
+    "cm[H2O]": {
+      "display": "cmH₂O",
+      "display_order": 10,
+      "name": "centimetres of water"
+    },
+    "g": {
+      "display": "g",
+      "display_order": 32,
+      "name": "grams"
+    },
+    "g/L": {
+      "display": "g/L",
+      "display_order": 15,
+      "name": "grams per litre"
+    },
+    "kPa": {
+      "display": "kPa",
+      "display_order": 13,
+      "name": "kilopascals"
+    },
+    "kg": {
+      "display": "kg",
+      "display_order": 7,
+      "name": "kilograms"
+    },
+    "mL": {
+      "display": "mL",
+      "display_order": 11,
+      "name": "millilitres"
+    },
+    "mL/h": {
+      "display": "mL/h",
+      "display_order": 30,
+      "name": "millilitres per hour"
+    },
+    "mL/kg/h": {
+      "display": "mL/kg/h",
+      "display_order": 42,
+      "name": "millilitres per kilogram per hour"
+    },
+    "mg": {
+      "display": "mg",
+      "display_order": 33,
+      "name": "milligrams"
+    },
+    "mg/L": {
+      "display": "mg/L",
+      "display_order": 18,
+      "name": "milligrams per litre"
+    },
+    "mg/h": {
+      "display": "mg/h",
+      "display_order": 26,
+      "name": "milligrams per hour"
+    },
+    "mg/kg/h": {
+      "display": "mg/kg/h",
+      "display_order": 25,
+      "name": "milligrams per kilogram per hour"
+    },
+    "mg/mL": {
+      "display": "mg/mL",
+      "display_order": 40,
+      "name": "milligrams per millilitre"
+    },
+    "mm[Hg]": {
+      "display": "mmHg",
+      "display_order": 3,
+      "name": "millimetres of mercury"
+    },
+    "mmol": {
+      "display": "mmol",
+      "display_order": 31,
+      "name": "millimoles"
+    },
+    "mmol/L": {
+      "display": "mmol/L",
+      "display_order": 14,
+      "name": "millimoles per litre"
+    },
+    "ng/kg/min": {
+      "display": "ng/kg/min",
+      "display_order": 43,
+      "name": "nanograms per kilogram per minute"
+    },
+    "pair": {
+      "display": "pair",
+      "display_order": 38,
+      "name": "pair"
+    },
+    "sachet": {
+      "display": "sachet",
+      "display_order": 37,
+      "name": "sachet"
+    },
+    "ug": {
+      "display": "ug",
+      "display_order": 34,
+      "name": "micrograms"
+    },
+    "ug/h": {
+      "display": "ug/h",
+      "display_order": 35,
+      "name": "micrograms per hour"
+    },
+    "ug/kg/h": {
+      "display": "µg/kg/h",
+      "display_order": 24,
+      "name": "micrograms per kilogram per hour"
+    },
+    "ug/kg/min": {
+      "display": "µg/kg/min",
+      "display_order": 23,
+      "name": "micrograms per kilogram per minute"
+    },
+    "ug/mL": {
+      "display": "ug/mL",
+      "display_order": 39,
+      "name": "micrograms per millilitre"
+    },
+    "umol/L": {
+      "display": "µmol/L",
+      "display_order": 16,
+      "name": "micromoles per litre"
+    },
+    "unit": {
+      "display": "unit",
+      "display_order": 36,
+      "name": "unit of blood product"
+    },
+    "{INR}": {
+      "display": "",
+      "display_order": 21,
+      "name": "international normalised ratio"
+    },
+    "{ratio}": {
+      "display": "",
+      "display_order": 22,
+      "name": "ratio"
+    },
+    "{score}": {
+      "display": "",
+      "display_order": 6,
+      "name": "score"
+    }
+  },
+  "usual_medicine_frequencies": {
+    "as_needed": {
+      "display_order": 8,
+      "name": "As needed"
+    },
+    "at_night": {
+      "display_order": 6,
+      "name": "At night"
+    },
+    "every_2_weeks": {
+      "display_order": 5,
+      "name": "Every 2 weeks"
+    },
+    "once_daily": {
+      "display_order": 1,
+      "name": "Once daily"
+    },
+    "once_weekly": {
+      "display_order": 4,
+      "name": "Once weekly"
+    },
+    "three_times_daily": {
+      "display_order": 3,
+      "name": "Three times daily"
+    },
+    "twice_daily": {
+      "display_order": 2,
+      "name": "Twice daily"
+    },
+    "with_meals": {
+      "display_order": 7,
+      "name": "With meals"
+    }
+  },
+  "usual_medicine_icu_plans": {
+    "continued": {
+      "display_order": 1,
+      "name": "Continued in the ICU"
+    },
+    "restart_on_review": {
+      "display_order": 3,
+      "name": "Held; restarted after recorded reviews"
+    },
+    "withheld_icu_stay": {
+      "display_order": 2,
+      "name": "Withheld for the ICU stay"
+    }
+  },
+  "usual_medicine_indications": {
+    "ckd": {
+      "display_order": 4,
+      "name": "Chronic kidney disease"
+    },
+    "copd": {
+      "display_order": 5,
+      "name": "COPD"
+    },
+    "heart_failure": {
+      "display_order": 6,
+      "name": "Heart failure"
+    },
+    "hypertension": {
+      "display_order": 1,
+      "name": "Hypertension"
+    },
+    "immunosuppression": {
+      "display_order": 7,
+      "name": "Immunosuppression"
+    },
+    "other": {
+      "display_order": 9,
+      "name": "Other"
+    },
+    "prednisolone": {
+      "display_order": 8,
+      "name": "Stomach protection with prednisolone"
+    },
+    "t1dm": {
+      "display_order": 2,
+      "name": "Type 1 diabetes"
+    },
+    "t2dm": {
+      "display_order": 3,
+      "name": "Type 2 diabetes"
+    }
+  },
+  "usual_medicine_keys": {
+    "adalimumab": {
+      "display_order": 29,
+      "name": "Adalimumab"
+    },
+    "alfacalcidol": {
+      "display_order": 30,
+      "name": "Alfacalcidol"
+    },
+    "amlodipine": {
+      "display_order": 1,
+      "name": "Amlodipine"
+    },
+    "atorvastatin": {
+      "display_order": 20,
+      "name": "Atorvastatin"
+    },
+    "azathioprine": {
+      "display_order": 28,
+      "name": "Azathioprine"
+    },
+    "beclometasone_formoterol": {
+      "display_order": 22,
+      "name": "Beclometasone with formoterol inhaler"
+    },
+    "bendroflumethiazide": {
+      "display_order": 6,
+      "name": "Bendroflumethiazide"
+    },
+    "bisoprolol": {
+      "display_order": 8,
+      "name": "Bisoprolol"
+    },
+    "carbocisteine": {
+      "display_order": 24,
+      "name": "Carbocisteine"
+    },
+    "dapagliflozin": {
+      "display_order": 12,
+      "name": "Dapagliflozin"
+    },
+    "doxazosin": {
+      "display_order": 7,
+      "name": "Doxazosin"
+    },
+    "empagliflozin": {
+      "display_order": 16,
+      "name": "Empagliflozin"
+    },
+    "folic_acid": {
+      "display_order": 27,
+      "name": "Folic acid"
+    },
+    "furosemide_oral": {
+      "display_order": 9,
+      "name": "Furosemide"
+    },
+    "gliclazide": {
+      "display_order": 14,
+      "name": "Gliclazide"
+    },
+    "indapamide": {
+      "display_order": 5,
+      "name": "Indapamide"
+    },
+    "insulin_aspart": {
+      "display_order": 19,
+      "name": "Insulin aspart (dose in units)"
+    },
+    "insulin_degludec": {
+      "display_order": 18,
+      "name": "Insulin degludec (dose in units)"
+    },
+    "insulin_glargine": {
+      "display_order": 17,
+      "name": "Insulin glargine (dose in units)"
+    },
+    "lisinopril": {
+      "display_order": 3,
+      "name": "Lisinopril"
+    },
+    "losartan": {
+      "display_order": 4,
+      "name": "Losartan"
+    },
+    "metformin": {
+      "display_order": 13,
+      "name": "Metformin"
+    },
+    "methotrexate": {
+      "display_order": 26,
+      "name": "Methotrexate"
+    },
+    "no_regular_medicines": {
+      "display_order": 33,
+      "name": "No regular medicines"
+    },
+    "omeprazole": {
+      "display_order": 32,
+      "name": "Omeprazole"
+    },
+    "prednisolone": {
+      "display_order": 25,
+      "name": "Prednisolone"
+    },
+    "ramipril": {
+      "display_order": 2,
+      "name": "Ramipril"
+    },
+    "sacubitril_valsartan": {
+      "display_order": 11,
+      "name": "Sacubitril with valsartan"
+    },
+    "salbutamol": {
+      "display_order": 23,
+      "name": "Salbutamol inhaler"
+    },
+    "sevelamer": {
+      "display_order": 31,
+      "name": "Sevelamer"
+    },
+    "sitagliptin": {
+      "display_order": 15,
+      "name": "Sitagliptin"
+    },
+    "spironolactone": {
+      "display_order": 10,
+      "name": "Spironolactone"
+    },
+    "tiotropium": {
+      "display_order": 21,
+      "name": "Tiotropium"
+    }
+  },
+  "usual_medicine_routes": {
+    "inhaled": {
+      "display_order": 2,
+      "name": "Inhaled"
+    },
+    "oral": {
+      "display_order": 1,
+      "name": "By mouth"
+    },
+    "subcutaneous": {
+      "display_order": 3,
+      "name": "Subcutaneous"
+    }
+  },
+  "usual_medicine_units": {
+    "mg": {
+      "display_order": 1,
+      "name": "mg"
+    },
+    "microgram": {
+      "display_order": 2,
+      "name": "microgram"
+    },
+    "puff": {
+      "display_order": 4,
+      "name": "puff"
+    },
+    "unit": {
+      "display_order": 3,
+      "name": "unit"
+    }
+  },
+  "ventilation_modes": {
+    "pressure_support": {
+      "display_order": 2,
+      "name": "Pressure support"
+    },
+    "volume_assist_control": {
+      "display_order": 1,
+      "name": "Volume assist-control"
+    }
+  },
+  "yes_no": {
+    "no": {
+      "display_order": 2,
+      "name": "No"
+    },
+    "yes": {
+      "display_order": 1,
+      "name": "Yes"
+    }
+  }
+}

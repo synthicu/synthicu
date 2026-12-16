@@ -1,0 +1,12 @@
+# Synthetic data. Clinically unreviewed.
+cff-version: 1.2.0
+message: "If you use this suite, please cite it as below."
+title: "SynthICU: synthetic ICU records and a scoring harness for testing clinical AI agents"
+type: software
+authors:
+  - family-names: Nagendran
+    given-names: Myura
+version: "0.1.0"
+license: Apache-2.0
+abstract: "Rule-built synthetic records of adult general ICU stays, readable as they stood at any moment, with code-computed answers for testing how AI agents read charts. The code, and the practice data and documents, carry different licences; NOTICE gives each."
+repository-code: "https://github.com/synthicu/synthicu"

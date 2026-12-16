@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+data/quickstart/
+data/pytest-public/
+data/*
+!data/dev/
+!data/v0/
+patient-chart/.runtime/

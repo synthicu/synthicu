@@ -1,0 +1,4 @@
+include src/synthicu/viewer/app.js
+include src/synthicu/viewer/asof.js
+include src/synthicu/viewer/style.css
+include src/synthicu/viewer/template.html

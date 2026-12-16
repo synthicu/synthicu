@@ -1,0 +1,21 @@
+Copyright 2026 Myura Nagendran
+
+Synthetic data. Clinically unreviewed.
+
+Code: Apache License, Version 2.0 (Apache-2.0); full text in LICENSE.
+It covers the test harness code in this repository (runner, tools, tasks, answer engine, record view, export, chart, viewer and practice-data scorer): every file under src/, patient-chart/, tests/ and integrations/inspect/ that is not a Markdown file, and pyproject.toml, requirements-lock.txt and .gitignore. It does not cover src/synthicu/config.py or any file under src/synthicu/generator/ or src/synthicu/oracle/.
+
+Data and documents: Creative Commons Attribution 4.0 International (CC-BY-4.0); full text in LICENSE-DATA.
+It covers the practice data released with this test harness, and the documents in this repository: every Markdown (.md) file and the text of the citation file. The license key in the citation file describes the code.
+
+Third-party code systems. This repository includes LOINC, RxNorm and ICD-10-CM codes with display text, mainly in its export code, and UCUM unit codes. This project's licences do not cover those codes, or any display text taken from those systems. Each system keeps its own terms, and the codes and text here may not be the most current.
+
+This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+
+This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
+
+ICD-10-CM is available free of charge from the U.S. Centers for Disease Control and Prevention (CDC), National Center for Health Statistics. CDC does not endorse this project.
+
+The generator is not in this repository. It is not yet published and nothing here licenses it; its licence will be decided by 31 January 2027.
+
+This release makes the test harness and practice data open: the test harness code (runner, tools, tasks, answer engine, record view, export, chart, viewer and scorer) uses Apache-2.0, and practice data and documents use CC BY 4.0. The generator is not yet published and is not part of this release; its licence will be decided by 31 January 2027.

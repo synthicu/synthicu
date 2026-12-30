@@ -1,7 +1,7 @@
 """One redaction boundary for every persisted value, including raw model arguments.
 
-Redactor.describe() is the sole supported inspection API: counts and lengths
-only. Never print internal values, patterns, containers or debugger locals.
+Redactor.describe() is the sole supported inspection API.
+Never print internal values, patterns, containers or debugger locals.
 Safe text forms prevent accidental disclosure, not deliberate Python access.
 """
 
@@ -17,6 +17,8 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from functools import wraps
 from urllib.parse import quote
+
+from synthicu.json_depth import exceeds_json_depth
 
 
 MASK = "[REDACTED]"
@@ -131,7 +133,7 @@ class _NoExport:
 
 
 class _SecretHolder(_NoExport):
-    """No container protocol or inspectable raw storage attribute.
+    """No inspectable raw storage attribute.
 
     A closure keeps ordinary member inspection safe as well as vars/JSON. Its
     contents remain accessible to deliberate Python code, like a compiled
@@ -512,26 +514,71 @@ class Redactor(_NoExport):
         value = BEARER.sub("Bearer " + MASK, value)
         return SECRET_ASSIGNMENT.sub(lambda m: m[1] + '"' + MASK + '"', value)
 
+    def _clean_string(self, value: str) -> str:
+        cleaned = self.text(value)
+        # JSON arguments remain byte-for-byte intact unless redaction is needed.
+        if exceeds_json_depth(cleaned):
+            return cleaned
+        try:
+            parsed = json.loads(cleaned)
+        except (ValueError, RecursionError):
+            return cleaned
+        if isinstance(parsed, (dict, list)):
+            safe = self._clean_container(parsed)
+            if safe != parsed:
+                return json.dumps(safe, ensure_ascii=False)
+        return cleaned
+
+    def _clean_container(self, root):
+        out = {} if isinstance(root, dict) else []
+        stack = [(root, out)]
+        while stack:
+            src, dst = stack.pop()
+            if isinstance(src, dict):
+                for k, v in src.items():
+                    key_text = str(k)
+                    clean_key = self.text(key_text)
+                    if SECRET_FIELD.fullmatch(key_text):
+                        dst[clean_key] = MASK
+                    elif isinstance(v, dict):
+                        child = {}
+                        dst[clean_key] = child
+                        stack.append((v, child))
+                    elif isinstance(v, (list, tuple)):
+                        child = []
+                        dst[clean_key] = child
+                        stack.append((v, child))
+                    elif type(v) is int and v in self._numbers:
+                        dst[clean_key] = MASK
+                    elif isinstance(v, str):
+                        dst[clean_key] = self._clean_string(v)
+                    else:
+                        dst[clean_key] = v
+            else:
+                for v in src:
+                    if isinstance(v, dict):
+                        child = {}
+                        dst.append(child)
+                        stack.append((v, child))
+                    elif isinstance(v, (list, tuple)):
+                        child = []
+                        dst.append(child)
+                        stack.append((v, child))
+                    elif type(v) is int and v in self._numbers:
+                        dst.append(MASK)
+                    elif isinstance(v, str):
+                        dst.append(self._clean_string(v))
+                    else:
+                        dst.append(v)
+        return out
+
     def clean(self, value):
         if type(value) is int and value in self._numbers:
             return MASK
         if isinstance(value, str):
-            cleaned = self.text(value)
-            # JSON arguments remain byte-for-byte intact unless redaction is needed.
-            try:
-                parsed = json.loads(cleaned)
-            except (ValueError, RecursionError):
-                return cleaned
-            if isinstance(parsed, (dict, list)):
-                safe = self.clean(parsed)
-                if safe != parsed:
-                    return json.dumps(safe, ensure_ascii=False)
-            return cleaned
-        if isinstance(value, dict):
-            return {self.text(str(k)): MASK if SECRET_FIELD.fullmatch(str(k)) else self.clean(v)
-                    for k, v in value.items()}
-        if isinstance(value, (list, tuple)):
-            return [self.clean(v) for v in value]
+            return self._clean_string(value)
+        if isinstance(value, (dict, list, tuple)):
+            return self._clean_container(value)
         return value
 
 
@@ -542,8 +589,10 @@ def credential(name: str, redactor: Redactor) -> str:
         value = ""
     if not value:
         # Do not echo an arbitrary user-supplied environment name in an error.
-        raise ValueError("required credential environment variable is empty; see docs/RUNNER.md")
-    redactor.add(value)
+        raise ValueError("required credential environment variable is empty; set SYNTHICU_SCORER_TOKEN to any "
+                         "word and put a model's key in the variable that --api-key-env names")
+    if len(value) >= ENVIRONMENT_SECRET_MIN_LENGTH:  # a short word also stands in charts and questions
+        redactor.add(value)
     return value
 
 

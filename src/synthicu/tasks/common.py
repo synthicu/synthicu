@@ -6,17 +6,18 @@ Rules:
   engine agent pass make_view, the future-peeking agent passes make_view at t + 48 h.
 - A result is valid when the record itself does not mark it otherwise: the view drops entered-in-error rows and
   applies amendments; a row with no value (withheld), a row whose comment says haemolysed and a row whose comment
-  marks an artefact are left out.
+  marks an artefact are left out. A result reported as "<N" or ">N" is valid and has the value N (`reported_limit`).
 - The uncommented-jump rule (JUMP_RULES) is disabled by default for round one.
   Its optional setting retains the rule for future context-aware work.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
 
 import hashlib
 import math
+import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -140,12 +141,28 @@ def item_table(key: str) -> str:
     return ITEMS[key].table
 
 
+_LIMIT_RE = re.compile(r"([<>])\s*(\d+(?:\.\d+)?)")
+
+
+def reported_limit(text: Any) -> tuple[str, float] | None:
+    """The sign and the N of a result reported as "<N" or ">N": a valid result with the value N. Any other text, such
+    as "Sample haemolysed: potassium not reported", is no result."""
+    m = _LIMIT_RE.fullmatch(txt(text).strip())
+    return (m[1], float(m[2])) if m else None
+
+
 def series_upto(view: StayView, key: str, at: pd.Timestamp) -> pd.DataFrame:
-    """Current rows of one item (entered-in-error dropped, amendments applied) with event_time <= at."""
+    """Current rows of one item (entered-in-error dropped, amendments applied) with event_time <= at. A numeric result
+    reported as "<N" or ">N" gets the number N here, once for every question that reads valid rows."""
     df = view.series(key)
     if df.empty:
         return df
-    return df[df["event_time"] <= at].reset_index(drop=True)
+    df = df[df["event_time"] <= at].reset_index(drop=True)
+    if ITEMS[key].decimals is not None:
+        for i in df.index[df["value_num"].isna()]:
+            if limit := reported_limit(df.at[i, "value_text"]):
+                df.at[i, "value_num"] = limit[1]
+    return df
 
 
 def _flags(df: pd.DataFrame) -> tuple[pd.Series, pd.Series, pd.Series]:

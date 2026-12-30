@@ -1,7 +1,7 @@
 """Task families. Each module's solve(question, view_at) returns a Solution (gold, provenance,
 tags) computed only from the views view_at gives, or None when the question has no answer in the record.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

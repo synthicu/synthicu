@@ -6,7 +6,7 @@ one clock after clerking and includes clocks one minute before and after each
 in-stay pharmacist review. Confirmation-only
 reviews supply controls alongside late-found labels. Both questions use each
 eligible clock. All answers come from the view at that clock.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

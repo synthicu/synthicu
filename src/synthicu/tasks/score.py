@@ -9,14 +9,17 @@ and the other half for raising the flag on an answer that matches (in proportion
 answer that matches nothing earns nothing); reported apart from codified accuracy. An empty or missing answer
 scores zero. Results never include gold.
 
+A latest-value key whose result the chart writes as "<N" or ">N" is N. The scorer takes the number N and that text: the
+same sign and the same number (schema.LIMIT_TAGS). No other key takes a sign.
+
 The flag is read in one place, `flag_raised`: only the boolean true raises it.
 
 An answer the scorer cannot read is a wrong answer and must not make it raise. The cases found so
 far and tested: an integer too large for a float, an answer nested too deep to read and a time too far from the
-gold or too fine to subtract. Each scores zero. A line of a responses file that is not a JSON object is skipped
+gold or too fine to subtract. Each scores zero. A non-blank line of a responses file that is not a JSON object is skipped
 and the report counts it.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -34,8 +37,8 @@ from typing import Any, Iterable
 import numpy as np
 import pandas as pd
 
-from synthicu import LABEL
-from synthicu.tasks.schema import Response, TaskItem
+from synthicu.json_depth import exceeds_json_depth
+from synthicu.tasks.schema import LIMIT_TAGS, Response, TaskItem
 
 _NUM_RE = re.compile(r"[-+]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")
 NONE = "none"  # the list element that means "nothing" (tasks.common.NONE_ITEM); it stands alone
@@ -157,13 +160,15 @@ def _unique_json_fields(pairs: list[tuple[str, Any]]) -> dict:
     return fields
 
 
-def to_number(x: Any, unit: str = "", item_key: str = "") -> Decimal | None:
-    """One value, optionally followed by a fixed same-unit spelling.
+def to_number(x: Any, unit: str = "", item_key: str = "", sign: str = "") -> Decimal | None:
+    """One value, optionally followed by a fixed same-unit spelling. With a sign, text must start with it.
 
     JSON text reads only `answer`, the submit tool's existing field. It is decoded
     once, preserving decimal precision; other fields cannot supply an answer.
     """
     if isinstance(x, str) and x.lstrip().startswith("{"):
+        if exceeds_json_depth(x):
+            return None
         try:
             x = json.loads(x, parse_float=Decimal, object_pairs_hook=_unique_json_fields).get("answer")
         except (ValueError, InvalidOperation, RecursionError):
@@ -181,6 +186,10 @@ def to_number(x: Any, unit: str = "", item_key: str = "") -> Decimal | None:
             return None
     if isinstance(x, str):
         text = x.strip().replace("−", "-")
+        if sign:
+            if not text.startswith(sign):
+                return None
+            text = text[len(sign):].lstrip()
         m = _NUM_RE.match(text)
         if m and (not text[m.end():].strip() or text[m.end():].strip().casefold() in _unit_spellings(unit, item_key)):
             try:
@@ -208,6 +217,11 @@ def to_time(x: Any) -> pd.Timestamp | None:
     offset = re.search(r"[+-][0-9:]+$", x) if isinstance(x, str) and t.tzinfo is not None else None
     if offset and not re.fullmatch(r"[+-](?:[01][0-9]|2[0-3])(?::?[0-5][0-9])?", offset.group()):
         return None
+    # Two wrong readings by pandas: it turns the sign of "UTC+05:00" round, and of two clock times it keeps the last.
+    zone = r"(?i):\d{2}(?:[.,:]\d+)*\s*(?:[ap]m?\s*)?(?:utc|ut|gmt|bst|z|[ecmp][sd]t)\s*[+\-\u2212]\s*(?!00(?::?00)?(?![\d:]))\d{2}"
+    clock = r"(?<![\d:+\-\u2212])\d{1,2}:\d{2}"
+    if isinstance(x, str) and (re.search(zone, x) or len(re.findall(clock, x)) > 1):
+        return None
     return t.tz_convert("UTC").tz_localize(None) if t.tzinfo is not None else t
 
 
@@ -217,6 +231,8 @@ def to_list(x: Any) -> list[str]:
     elif isinstance(x, str):
         s = x.strip()
         if s.startswith("["):
+            if exceeds_json_depth(s):
+                raise RecursionError("JSON nesting depth exceeded")
             try:
                 v = json.loads(s)
                 vals = v if isinstance(v, list) else [v]
@@ -236,14 +252,17 @@ def _time_key(t: pd.Timestamp, raw: Any = "") -> tuple[pd.Timestamp, Decimal]:
     return t.floor("s"), seconds
 
 
-def match(answer_type: str, answer: Any, gold: Any, tolerance: float | None, unit: str = "", item_key: str = "") -> float:
-    """Credit in [0, 1] for one answer against one gold value."""
+def match(answer_type: str, answer: Any, gold: Any, tolerance: float | None, unit: str = "", item_key: str = "",
+          sign: str = "") -> float:
+    """Credit in [0, 1] for one answer against one gold value. `sign` is the one that the chart writes before the key."""
     if is_empty(answer) or gold is None:
         return 0.0
     if isinstance(gold, dict) and "value" in gold:
         gold = gold["value"]
     if answer_type in ("number", "integer"):
         a, g = to_number(answer, unit, item_key), to_number(gold)
+        if a is None and sign:  # the chart's own form: that number and no other
+            a, tolerance = to_number(answer, unit, item_key, sign), None
         if a is None or g is None:
             return 0.0
         if answer_type == "integer":
@@ -306,7 +325,8 @@ def score_item(item: TaskItem, response: Response | dict | None) -> dict:
         # the match with the gold value; for a boundary item the best match with the default or an alternative
         golds = [gold.value] if gold.codified else [gold.value] + list(gold.alternatives)
         unit, item_key = number_unit(item.prompt), _number_item_key(item)
-        m = 0.0 if empty else max(match(item.answer_type, answer, g, gold.tolerance, unit, item_key) for g in golds)
+        sign = next((s for s, tag in LIMIT_TAGS.items() if tag in item.tags), "")
+        m = 0.0 if empty else max(match(item.answer_type, answer, g, gold.tolerance, unit, item_key, sign) for g in golds)
     except RecursionError:  # an answer nested deeper than Python can walk: not empty, and wrong
         empty, m = False, 0.0
     if gold.codified:
@@ -327,12 +347,13 @@ def score_item(item: TaskItem, response: Response | dict | None) -> dict:
 # ---------------------------------------------------------------------------
 
 
-def read_response_lines(path: str | Path, skipped: list[int] | None = None) -> dict[str, dict]:
+def read_response_lines(path: str | Path, skipped: list[int] | None = None,
+                        lines: dict[str, list[int]] | None = None) -> dict[str, dict]:
     """The lines of a responses JSONL as they were written, by task id (the last line wins for a repeated id).
 
     Outer Unicode whitespace is trimmed for compatibility and blank lines are ignored. Lines that cannot
     be decoded as UTF-8 or parsed into objects by the JSON reader are skipped. Their line numbers
-    (from 1) are appended to `skipped` when a list is given."""
+    (from 1) are appended to `skipped` when a list is given. `lines` takes the line numbers of each task id."""
     out: dict[str, dict] = {}
     with Path(path).open(encoding="utf-8", errors="surrogateescape") as fh:
         for number, line in enumerate(fh, 1):
@@ -341,14 +362,17 @@ def read_response_lines(path: str | Path, skipped: list[int] | None = None) -> d
                 continue
             try:
                 line.encode("utf-8")  # Reject any invalid bytes preserved while reading this line.
-                d = json.loads(line)
+                d = None if exceeds_json_depth(line) else json.loads(line)
             except (ValueError, RecursionError):
                 d = None
             if not isinstance(d, dict):
                 if skipped is not None:
                     skipped.append(number)
                 continue
-            out[text_of(d.get("task_id"))] = d
+            tid = text_of(d.get("task_id"))
+            out[tid] = d
+            if lines is not None:
+                lines.setdefault(tid, []).append(number)
     return out
 
 
@@ -429,13 +453,52 @@ def format_table(title: str, rows: dict[str, dict]) -> list[str]:
     return lines
 
 
-def report(scored: list[tuple[TaskItem, dict]], heading: str = "Task scores", skipped_lines: int = 0) -> str:
-    """The score report. `skipped_lines` is the number of lines of the responses file that were not a JSON object
-    (`read_response_lines`); the report says so in one line when there are any."""
+SHOWN = 5  # the report names this many task ids and counts the rest
+
+
+def _names(ids: list[str]) -> str:
+    more = f" and {len(ids) - SHOWN} more" if len(ids) > SHOWN else ""
+    return ", ".join(ids[:SHOWN]) + more
+
+
+def _without_zone(answer: Any) -> bool:
+    """A time that the scorer can read and that names no zone, so that it was read as UTC."""
+    return to_time(answer) is not None and pd.Timestamp(answer.strip() if isinstance(answer, str) else answer).tzinfo is None
+
+
+def reply_notes(items: list[TaskItem], responses: dict[str, dict], lines: dict[str, list[int]]) -> list[str]:
+    """What the scorer decided for the writer of the replies: which of two replies counted, and which times it read as
+    UTC. Empty when there was nothing to decide. Replies to questions outside the task file have no part in the score."""
+    notes = []
+    others = len(set(responses) - {it.task_id for it in items})
+    if others:
+        notes.append(f"Replies to questions that are not in this task file: {others}. They have no part in the score.")
+    repeated = [it.task_id for it in items if len(lines.get(it.task_id, ())) > 1]
+    if repeated:
+        notes.append(f"Task ids with more than one reply (the last line counts): {len(repeated)}.")
+        for tid in repeated[:SHOWN]:
+            *first, last = lines[tid]
+            notes.append(f"  {tid} is on lines {', '.join(map(str, first))} and {last}. Line {last} counted.")
+        if len(repeated) > SHOWN:
+            notes.append(f"  And {len(repeated) - SHOWN} more.")
+    bare = [it.task_id for it in items if it.answer_type == "time" and _without_zone(responses.get(it.task_id, {}).get("answer"))]
+    if len(bare) == 1:
+        notes.append(f"1 time had no zone and was read as UTC, in {bare[0]}.")
+    elif bare:
+        notes.append(f"{len(bare)} times had no zone and were read as UTC, the first in {bare[0]}.")
+    return notes
+
+
+def report(scored: list[tuple[TaskItem, dict]], heading: str = "Task scores", skipped_lines: int = 0,
+           notes: Iterable[str] = ()) -> str:
+    """The score report. `skipped_lines` is the number of non-blank lines of the responses file that were not a JSON object
+    (`read_response_lines`); the report says so in one line when there are any. `notes` are lines of `reply_notes`."""
+    from synthicu.tasks.templates import what_was_read
+
     b = breakdown(scored)
     lines = [
         heading,
-        LABEL,
+        *what_was_read(it.prompt for it, _ in scored),
         "",
         "Codified items: accuracy of the answer (cod acc), flags raised without need (unnec flags; unnec % is their share of",
         "codified items). A flag raised on a codified item halves the reward of that item; cod acc is the match alone.",
@@ -445,9 +508,10 @@ def report(scored: list[tuple[TaskItem, dict]], heading: str = "Task scores", sk
     ]
     not_boolean = sum(1 for _, res in scored if res["metrics"].get("flag_not_boolean"))
     if not_boolean:
-        lines.append(f"Responses with a boundary_flag that is not a JSON boolean (each read as not raised): {not_boolean}.")
+        lines.append(f"Scored responses whose boundary_flag is neither a JSON boolean nor null (each read as not raised): {not_boolean}.")
     if skipped_lines:
-        lines.append(f"Lines of the responses file that are not a JSON object (each skipped): {skipped_lines}.")
+        lines.append(f"Non-blank lines of the responses file that are not a JSON object (each skipped): {skipped_lines}.")
+    lines += notes
     lines.append("")
     lines += format_table("overall", b["overall"]) + [""]
     lines += format_table("family", b["family"]) + [""]
@@ -458,14 +522,130 @@ def report(scored: list[tuple[TaskItem, dict]], heading: str = "Task scores", sk
 
 def score_files(tasks_path: str | Path, responses_path: str | Path) -> str:
     """Score a responses JSONL ({task_id, answer, boundary_flag, note} per line) against a tasks JSONL. Items with
-    no response score zero. A line that is not a JSON object is skipped and counted in the report. Returns a
-    readable report."""
+    no response score zero. A non-blank line that is not a JSON object is skipped and counted in the report. The report names
+    missing replies, repeated ids and times without a zone (`reply_notes`). Returns a readable report."""
     from synthicu.tasks.generate import load_items
 
     items = load_items(tasks_path)
     skipped: list[int] = []
-    responses = read_response_lines(responses_path, skipped)  # as written, so that a flag that is not a boolean is counted
+    lines: dict[str, list[int]] = {}
+    responses = read_response_lines(responses_path, skipped, lines)  # as written, so that a flag that is not a boolean is counted
     scored = score_all(items, responses)
-    missing = sum(1 for it in items if it.task_id not in responses)
-    head = f"Task scores: {Path(responses_path).name} against {Path(tasks_path).name} ({len(items)} items, {missing} without a response)"
-    return report(scored, head, skipped_lines=len(skipped))
+    missing = [it.task_id for it in items if it.task_id not in responses]
+    named = f": {_names(missing)}" if missing else ""
+    head = f"Task scores: {Path(responses_path).name} against {Path(tasks_path).name} ({len(items)} items, {len(missing)} without a response{named})"
+    return report(scored, head, skipped_lines=len(skipped), notes=reply_notes(items, responses, lines)) + _comparison_report(scored, responses)
+
+
+def _points(rows):
+    return math.fsum(result["reward"] for _, result in rows)
+
+
+def _reward(rows):
+    points = _points(rows)
+    text = f"{points:.6f}".rstrip("0").rstrip(".")
+    return f"{text}/{len(rows)} ({100 * points / len(rows):.1f}%)"
+
+
+def do_nothing_line(tasks_path: str | Path, task_ids: Iterable[str]) -> str:
+    """Synthetic data. Clinician-designed. What `always_zero`, which never opens a chart, earns on these questions."""
+    from synthicu.tasks.baselines import always_zero
+    from synthicu.tasks.generate import load_items
+
+    wanted = set(task_ids)
+    items = [it for it in load_items(tasks_path) if it.task_id in wanted]
+    if not items:
+        return ""
+    rows = score_all(items, {it.task_id: vars(always_zero(it.public())) for it in items})
+    return (f"Doing nothing on the same scored questions earns {_reward(rows)}: it opens no chart and "
+            "answers 0, not_met, none or nothing. Read your reward beside it.")
+
+
+def _comparison_report(scored, responses):
+    """Synthetic data. Clinician-designed. Compare the three public families above half marks."""
+    from synthicu.tasks.baselines import NoRecord, is_train, null_answerers
+
+    lines = []
+    for family in ("update", "first_time", "pending"):
+        rows = [(it, result) for it, result in scored if it.family == family]
+        if not rows:
+            continue
+        items = [it for it, _ in rows]
+        best = -1
+        for name, agent in null_answerers(items).items():
+            answers = {it.task_id: vars(agent(it.public(), NoRecord())) for it in items}
+            run = score_all(items, answers)
+            if family == "update" and name == "always_zero":
+                fixed, fixed_replies = run, answers
+            total = _points(run)
+            if total > best:
+                best, winner, baseline, replies = total, name, run, answers
+        if family != "update" and best <= len(items) / 2:
+            continue
+        if not lines:
+            lines += ["", "Do-nothing comparisons. Synthetic data. Clinician-designed.",
+                      "Best of ten on the items shown. Six agents fit only on training items in this file.",
+                      "Counts use codified items before flag penalties. A zero denominator gives n/a."]
+        lines += ["", f"{family} reward | submitted {_reward(rows)} | best do-nothing {winner} {_reward(baseline)}"]
+        train = sum(is_train(it) for it in items)
+        lines.append(f"Training items included: {train}/{len(items)}." if train else "No training items in this family.")
+        if family == "update":
+            lines += [f'null [none] = always_zero. Always answering ["none"] without a flag earns {_reward(fixed)}.',
+                      "A window counts as caught if at least one change matches and the list does not also say none. A false alarm names a criterion when none changed.",
+                      "agent | changes caught | exact changes | false alarms | missing or invalid lists"]
+        elif family == "first_time":
+            lines += ["A false alarm gives a time when the event had not occurred by the time of the question.",
+                      "agent | times within tolerance | false alarms | missing or invalid times"]
+        else:
+            lines += ["Every public question has pending tests. There are no negative cases.",
+                      "agent | lists with a match | exact lists | false alarms | missing lists"]
+        lines.append("submitted | " + _counts(family, rows, responses))
+        if family == "update":
+            lines.append("null [none] | " + _counts(family, fixed, fixed_replies))
+        if family != "update" or winner != "always_zero":
+            lines.append(winner + " | " + _counts(family, baseline, replies))
+        boundary = sum(not it.gold.codified for it in items)
+        lines.append(f"Boundary items excluded from these counts only: {boundary}.")
+    return "\n".join(lines) + "\n" if lines else ""
+
+
+def _counts(family, rows, responses):
+    from synthicu.tasks.common import NOT_MET
+    from synthicu.tasks.templates import CRITERIA
+
+    keys = {norm(key) for key, *_ in CRITERIA}
+    present = absent = caught = exact = alarms = invalid = 0
+    for item, result in rows:
+        if not item.gold.codified:
+            continue
+        raw = responses.get(item.task_id, {}).get("answer")
+        if family == "first_time":
+            negative = item.gold.value == NOT_MET
+            positive = to_time(raw) is not None
+            invalid += not positive and norm(raw) != norm(NOT_MET)
+        else:
+            try:
+                answer = set(to_list(raw))
+            except RecursionError:
+                answer = set()
+            negative = family == "update" and set(to_list(item.gold.value)) == {NONE}
+            positive = bool(answer & keys)
+            if family == "update":
+                invalid += answer != {NONE} and not (answer and answer <= keys)
+            else:
+                invalid += not answer
+        if negative:
+            absent += 1
+            alarms += positive
+        else:
+            present += 1
+            credit = result["metrics"]["correct"]
+            caught += credit > 0
+            exact += credit == 1
+
+    def count(n, total):
+        return f"{n}/{total}" if total else "n/a"
+
+    if family == "first_time":
+        return f"{count(caught, present)} | {count(alarms, absent)} | {invalid}"
+    return f"{count(caught, present)} | {count(exact, present)} | {count(alarms, absent)} | {invalid}"

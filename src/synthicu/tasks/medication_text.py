@@ -4,7 +4,7 @@ candidates. `templates.render` and `templates.parse` call these for family "medi
 A prompt names a drug by its display name and key, the kind of prescription where a drug has more than one,
 and for one template the due time of a dose. It names no other value read from the record.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

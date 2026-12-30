@@ -11,7 +11,7 @@
   the answers module's `kdigo_rules(ctx, at)` (kdigo()'s value and components["alternative_rules"], built on the
   same evaluation as kdigo()) with one shared Ctx.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -138,7 +138,9 @@ def _differs(a: str, b: str) -> bool:
 def _dedupe_times(alts: list[str], default: str) -> list[str]:
     out: list[str] = []
     for a in sorted(alts, key=lambda x: (x == NOT_MET, x)):
-        if _differs(a, default) and all(_differs(a, b) for b in out):
+        # Overlapping windows can have different endpoints. Only identical
+        # alternatives cover exactly the same answers.
+        if _differs(a, default) and a not in out:
             out.append(a)
     return out
 

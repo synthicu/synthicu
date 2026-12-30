@@ -7,7 +7,7 @@ documentation, so they state the time rules and defaults plainly.
 TOOL_SCHEMAS uses Synthetic Hospital's ToolDefinition shape ({name, description, parameters});
 `function_schemas` wraps them in the OpenAI function-calling shape used by /env/reset.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -109,7 +109,8 @@ TOOL_SCHEMAS: list[dict] = [
         "name": "get_vitals",
         "description": (
             "Charted vital signs and observations: heart rate, invasive and non-invasive blood pressure, respiratory "
-            "rate, SpO2, temperature, GCS (verbal 'T' when intubated), RASS, CAM-ICU, the pain score, weights, the pH of a "
+            "rate, SpO2, temperature, GCS (verbal 'T' with a tube: value_num of the total "
+            "then counts 1 for speech, and value_text shows the T), RASS, CAM-ICU, the pain score, weights, the pH of a "
             "nasogastric aspirate and CRRT circuit events (a new circuit's prime, a clot, the 72-hour change, the end). Urine output is in "
             "get_fluid_balance; ventilator and oxygen settings are in get_respiratory_support. Grouped by item, "
             "oldest first, with source (monitor, nurse, device, doctor), status and comments. " + TIME_RULES
@@ -165,9 +166,10 @@ TOOL_SCHEMAS: list[dict] = [
     {
         "name": "get_respiratory_support",
         "description": (
-            "Charted respiratory support: oxygen device, oxygen flow, FiO2 (a fraction), HFNC flow, PEEP, CPAP, set "
-            "tidal volume, set and total respiratory rate, ventilation mode and prone position. Grouped by item, "
-            "oldest first. " + TIME_RULES
+            "Charted respiratory support: oxygen device, oxygen flow, FiO2 (a fraction), HFNC flow, PEEP, CPAP, NIV "
+            "pressures, pressure support (ps_level), set and measured tidal volume (vt_set, vt_measured), set and total "
+            "respiratory rate, ventilation mode and prone position. All items come back, grouped by item, oldest first: "
+            "on a long stay pass a start time. " + TIME_RULES
         ),
         "parameters": _obj(
             {
@@ -191,7 +193,8 @@ TOOL_SCHEMAS: list[dict] = [
             "It also has due_times: when its course's doses fell due in the 24 h before as_of while it was "
             "active (started, not stopped, planned end not reached), whether or not they were given or charted "
             "as missed; and, on the prescription active or on hold at as_of, next_due_time: the first due time after as_of (null before the "
-            "course's first dose). Intended start, planned end and next due time may be after as_of; actual "
+            "course's first dose, if the dose would fall at or after the planned end or if none falls in the 48 h after as_of). "
+            "An oxygen prescription has its SpO2 target range in the text of target. Intended start, planned end and next due time may be after as_of; actual "
             "stops, stop reasons and hold ends remain hidden until they happen. Ordered active, on_hold, stopped, completed, not_started, then by "
             "drug display name. Windows select authoring event_time or available_time; they do not "
             "move the state clock. " + TIME_RULES
@@ -209,8 +212,9 @@ TOOL_SCHEMAS: list[dict] = [
             "Continuous infusions (vasopressors, inotropes, sedation, insulin, glucose 10%, enteral feed, and any fluid "
             "run at a rate without a set volume) as constant-rate segments with rate, rate unit and the weight used for "
             "per-kg rates and the public prescription_id. A rate change ends one "
-            "segment and starts the next. end_time is null while a segment is still running at as_of. The window "
-            "selects segments that overlap it. " + TIME_RULES
+            "segment and starts the next. end_time is null while a segment is still running at as_of. An event-time "
+            "window selects segments that overlap it. With filter_on=available_time, the window selects when the row "
+            "became visible. " + TIME_RULES
         ),
         "parameters": _obj(
             {
@@ -257,9 +261,9 @@ TOOL_SCHEMAS: list[dict] = [
     {
         "name": "get_fluid_balance",
         "description": (
-            "Fluid intake and output entries (crystalloid, colloid, blood, feed, drug carriers and glucose in; urine, "
-            "drains, nasogastric and RRT net ultrafiltration out), each with its period, and the plain totals of "
-            "the current entries in the window: total in, total out, in minus out, and totals by category. An entry "
+            "Fluid intake and output entries (crystalloid, colloid, blood, feed, oral, drug carriers and glucose in; urine, "
+            "drains, chest drains, pleural aspirate, nasogastric and RRT net ultrafiltration out), each with its period, "
+            "and the plain totals of the current, valid entries in the window: total in, total out, in minus out, and totals by category. An entry "
             "belongs to the window when its period end (event_time) is after start and at or before end; with "
             "filter_on=available_time, when it became visible in that window. An entry whose period began before "
             "start is counted whole and marked straddles_window_start. Entries charted late or corrected later "
@@ -272,7 +276,7 @@ TOOL_SCHEMAS: list[dict] = [
                 "filter_on": _FILTER_ON,
                 "include_history": _HISTORY,
                 "include_entries": {"type": "boolean", "description": "Return the entries as well as the totals. Default true."},
-                "max_entries": _max(DEFAULT_MAX_ENTRIES, "entries (the totals always cover every entry in the window)",
+                "max_entries": _max(DEFAULT_MAX_ENTRIES, "entries (the totals cover every current, valid entry in the window, shown or not)",
                                     "n_entries and entries_truncated (with include_entries)"),
             }
         ),
@@ -280,16 +284,17 @@ TOOL_SCHEMAS: list[dict] = [
     {
         "name": "get_microbiology",
         "description": (
-            "Microbiology specimens (blood, sputum and urine cultures) with the order and every result stage visible "
+            "Microbiology specimens (blood, sputum, urine, pleural fluid and CSF) with the order and every result stage visible "
             "so far: Gram stain, identification, susceptibilities and final report. A specimen with no stages yet is "
-            "still awaiting a result. The window applies to the collection time. " + TIME_RULES
+            "still awaiting a result. The window applies to the collection time, or to the order time of a specimen not yet "
+            "collected. With filter_on=available_time, it selects a specimen whose order or any stage became visible in it. " + TIME_RULES
         ),
         "parameters": _obj({"start": _START, "end": _END, "filter_on": _FILTER_ON, "include_history": _HISTORY}),
     },
     {
         "name": "get_imaging_reports",
         "description": (
-            "Imaging reports (chest X-rays and CT scans): modality, time performed (event_time), time reported (available_time), "
+            "Imaging reports (chest X-rays, CT scans and bedside heart and lung ultrasound): modality, time performed (event_time), time reported (available_time), "
             "report text and coded findings. " + TIME_RULES
         ),
         "parameters": _obj({"start": _START, "end": _END, "filter_on": _FILTER_ON, "include_history": _HISTORY}),
@@ -297,7 +302,8 @@ TOOL_SCHEMAS: list[dict] = [
     {
         "name": "get_notes",
         "description": (
-            "Clinical notes: admission, ward round, nursing shift, procedure and discharge notes. event_time is the "
+            "Clinical notes: admission, ward round, nursing shift, procedure, discharge and the other kinds that note_types "
+            "lists. event_time is the "
             "time the note describes and available_time when it was signed. Oldest first. " + TIME_RULES
         ),
         "parameters": _obj(
@@ -318,16 +324,17 @@ TOOL_SCHEMAS: list[dict] = [
     {
         "name": "get_orders",
         "description": (
-            "Orders for laboratory tests, blood gases, microbiology and imaging, each with its state at as_of: "
+            "Orders for laboratory tests, blood gases, microbiology, imaging and ECGs, each with its state at as_of: "
             "pending (no result and not cancelled), resulted or cancelled; an order marked entered in error is left out. "
             "Collection, result and cancellation times "
-            "are shown only once they have happened. The window applies to the order time. " + TIME_RULES
+            "are shown only once they have happened. The window applies to the order time or, with filter_on=available_time, "
+            "to when the order became visible. " + TIME_RULES
         ),
         "parameters": _obj(
             {
                 "order_types": {
                     "type": "array",
-                    "items": {"type": "string", "enum": ["lab", "gas", "micro", "imaging"]},
+                    "items": {"type": "string", "enum": ["lab", "gas", "micro", "imaging", "ecg"]},
                     "description": "Order types to return. Default: all.",
                 },
                 "status": {
@@ -352,7 +359,7 @@ TOOL_SCHEMAS: list[dict] = [
             {
                 "order_types": {
                     "type": "array",
-                    "items": {"type": "string", "enum": ["lab", "gas", "micro", "imaging"]},
+                    "items": {"type": "string", "enum": ["lab", "gas", "micro", "imaging", "ecg"]},
                     "description": "Order types to return. Default: all.",
                 }
             }

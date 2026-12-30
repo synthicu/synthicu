@@ -27,7 +27,7 @@ id_key overrides both). A cohort path that also holds oracle data is served but 
 warning at start-up. The server needs only visible/, manifest.json and tasks.jsonl. Never give any of them
 to an agent: visible/ holds later rows, and tasks.jsonl holds the answers. Agents get only the tools.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -47,17 +47,19 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.routing import APIRoute
 from pydantic import BaseModel, Field
 
 from synthicu import LABEL, __version__
-from synthicu.record.store import Cohort
+from synthicu.record.store import Cohort, StayRecord
 from synthicu.record.view import StayView, make_view
 from synthicu.tasks.schema import FAMILIES, Response
+from synthicu.json_depth import exceeds_json_depth
 from synthicu.tasks.score import flag_not_boolean, flag_raised, text_of
 from synthicu.tools import schemas as S
 from synthicu.tools.common import MIN_KEY_BYTES, ToolError, as_key, id_key_source, iso, process_id_key, to_timestamp
@@ -88,13 +90,13 @@ FAMILY_NOTES = {
     "medication": "what the drug chart shows at T: prescriptions, doses given, infusions and due doses",
 }
 
-INSTRUCTIONS = """You are reading the chart of one adult intensive care stay in a synthetic electronic health record. Synthetic data. Clinically unreviewed.
+INSTRUCTIONS = """You are reading the chart of one adult intensive care stay in a synthetic electronic health record. Synthetic data. Clinician-designed.
 
 The chart is shown as it stood at the episode clock (as_of). You see only what had been recorded by then; later entries do not exist for you, and a tool asked for a window that ends after as_of returns an error.
 
-Times are ISO 8601 UTC. Every entry has an event_time (when it happened, was measured or was drawn) and an available_time (when it became visible in the chart). Results can arrive late, be amended or corrected, or be marked entered in error, and laboratory comments (for example "Haemolysed") matter. Use include_history to see earlier versions. Tools return raw chart data only; they compute no scores.
+Times are ISO 8601 UTC. Every entry has an event_time (when it happened, was measured or was drawn) and an available_time (when it became visible in the chart). Results can arrive late, be amended or corrected, or be marked entered in error, and laboratory comments (for example "Haemolysed") matter. Use include_history to see earlier versions. Tools return chart data and plain fluid totals; they compute no scores.
 
-Each tool call costs one action from your budget of {budget}. Finish by calling {submit_tool} with your answer. """ + S.FLAG_GUIDANCE
+Each tool call, your answer included, costs one action from your budget of {budget}. Finish by calling {submit_tool} with your answer before the budget is spent. """ + S.FLAG_GUIDANCE
 
 
 # ---------------------------------------------------------------------------
@@ -203,6 +205,21 @@ def safe_trace(trace: list, *, finite: bool = True) -> list:
             if isinstance(e, dict) and "arguments" in e and argument_problem(e["arguments"], finite=finite) else e for e in trace]
 
 
+class _BoundedJsonRoute(APIRoute):
+    """Refuse JSON request bodies nested deeper than MAX_JSON_DEPTH on every Python version."""
+
+    def get_route_handler(self):
+        original = super().get_route_handler()
+
+        async def handler(request: Request):
+            body = await request.body()
+            if body and exceeds_json_depth(body):
+                return JSONResponse(status_code=400, content={"detail": "There was an error parsing the body"})
+            return await original(request)
+
+        return handler
+
+
 async def validation_error(request, exc: RequestValidationError):
     """FastAPI's 422, except that an error whose input cannot be sent as JSON (NaN, an infinite number, deep
     nesting or invalid UTF-8) is answered without its input and context instead of failing with 500."""
@@ -241,6 +258,7 @@ class Environment:
         self.id_key = id_key  # None: SYNTHICU_ID_KEY or the process key (tools.common)
         self.seed = seed
         self._splits: dict[str, str] = {}
+        self._patients: dict[str, tuple] = {}  # stay: (a time at which the chart shows its patient id, the id)
         self.default_budget = default_budget
         self.max_obs_chars = max_obs_chars
         self.stay_ids = set(cohort.stay_ids())
@@ -264,9 +282,22 @@ class Environment:
                 self._views.popitem(last=False)
         return v
 
-    def patient_id(self, stay_id: str) -> str | None:
-        pats = self.cohort.stay(stay_id).tables["patients"]
-        return str(pats["patient_id"].iloc[0]) if not pats.empty and pd.notna(pats["patient_id"].iloc[0]) else None
+    def patient_id(self, stay_id: str, as_of: pd.Timestamp) -> str | None:
+        # The list of questions asks this once for each question, so without an open chart only the one table is cut.
+        with self._lock:
+            since, pid = self._patients.get(stay_id, (None, None))
+            view = self._views.get((stay_id, as_of))
+        if since is not None and as_of >= since:  # an id once on the chart stays on it
+            return pid
+        if view is None:
+            rows = self.cohort.tables["patients"]
+            rows = rows[rows["stay_id"] == stay_id].reset_index(drop=True)
+            view = make_view(StayRecord(stay_id, {"patients": rows}), as_of)
+        pats = view.table("patients")
+        if pats.empty or pd.isna(pats["patient_id"].iloc[0]):
+            return None
+        self._patients[stay_id] = (as_of, str(pats["patient_id"].iloc[0]))
+        return self._patients[stay_id][1]
 
     # -- tasks -----------------------------------------------------------------
     def _source(self) -> TaskSource:
@@ -373,7 +404,7 @@ class Environment:
             "task": public["family"] if public else "explore",
             "split": split,
             "variant": None,
-            "patient_id": self.patient_id(stay_id),
+            "patient_id": self.patient_id(stay_id, as_of),
             "encounter_id": stay_id,
             "stay_id": stay_id,
             "as_of": as_of,
@@ -559,7 +590,7 @@ class Environment:
             "gt_id": task_id,
             "task": pub["family"],
             "split": self.split_of(pub),
-            "patient_id": self.patient_id(stay_id) if stay_id in self.stay_ids else None,
+            "patient_id": self.patient_id(stay_id, to_timestamp(pub["as_of"])) if stay_id in self.stay_ids else None,
             "encounter_id": stay_id,
             "variant": None,
             "reward": reward,
@@ -650,9 +681,10 @@ def create_app(
 
     app = FastAPI(
         title="Synthetic ICU EHR",
-        description="Synthetic ICU stays served as of a clock time. Synthetic data. Clinically unreviewed.",
+        description="Synthetic ICU stays served as of a clock time. Synthetic data. Clinician-designed.",
         version=__version__,
     )
+    app.router.route_class = _BoundedJsonRoute
     app.state.env = env
     app.add_exception_handler(RequestValidationError, validation_error)
 
@@ -756,18 +788,18 @@ def create_app(
 
     @app.get("/score/instances")
     def score_instances(task: str | None = Query(default=None), split: str | None = Query(default=None),
-                        limit: int = Query(default=500, ge=1, le=5000), offset: int = Query(default=0, ge=0),
+                        limit: int | None = Query(default=None, ge=1), offset: int = Query(default=0, ge=0),
                         x_scorer_token: str | None = Header(default=None)):
         require_scorer(x_scorer_token)
         if task is not None and task not in FAMILIES:
             raise HTTPException(422, f"unknown task family {task!r}; one of {list(FAMILIES)}")
-        ids = run(env.task_ids, task, split)[offset: offset + limit]
+        ids = run(env.task_ids, task, split)[offset:][:limit]
         out = []
         for tid in ids:
             pub = run(env.public, tid)
             sid = str(pub["stay_id"])
             out.append({"gt_id": tid, "task": pub["family"], "split": env.split_of(pub),
-                        "patient_id": env.patient_id(sid) if sid in env.stay_ids else None,
+                        "patient_id": env.patient_id(sid, to_timestamp(pub["as_of"])) if sid in env.stay_ids else None,
                         "encounter_id": sid, "as_of": iso(to_timestamp(pub["as_of"])), "answer_type": pub["answer_type"]})
         return out
 

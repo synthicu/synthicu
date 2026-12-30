@@ -1,5 +1,5 @@
 """Comment patterns that mark a chart, gas or laboratory row as unscored. Part of synthicu. Synthetic data.
-Clinically unreviewed.
+Clinician-designed.
 
 The answers engine (answers/common.py) and the task code (tasks/common.py) both read these. They live here, outside
 the answers engine, so the task, scoring and serving code import nothing from it.

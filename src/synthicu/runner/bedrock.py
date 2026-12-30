@@ -14,9 +14,7 @@ from synthicu.runner.safety import credential
 
 
 ANTHROPIC_VERSION = "bedrock-2023-05-31"
-# These are configuration labels, not AWS model IDs or a claim of regional availability.
-ROSTER_MODEL_IDS = {"claude-opus-5-5": "PENDING", "claude-haiku-5-5": "PENDING",
-                    "claude-fable-5-2": "PENDING", "claude-sonnet-5-5": "PENDING"}
+# What a run says when its settings do not allow a call.
 PENDING_LINE = "Bedrock live use is disabled until model IDs, prices and billing are confirmed."
 SOURCE_LINE = "Bedrock requires an explicit environment credential source and two distinct variable names."
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")

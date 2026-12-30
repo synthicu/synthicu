@@ -14,7 +14,7 @@ Left out on purpose: ItemDef.low and high (plausibility bounds), reference range
 (each result row carries its own), drug classes, terminology codes (they stay in the FHIR export)
 and anything about how a stay was generated.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ DESCRIPTION = ("Display names, units and groupings for the coded keys in the vis
 # ----------------------------------------------------------------------------- names
 # Source had display names only for items, drugs, procedures, conditions, specimens, organisms,
 # order panels, oxygen devices and note types. Every other name below was written for this file:
-# short plain clinical names, UK usage, clinically unreviewed.
+# short plain clinical names, UK usage.
 
 TABLE_NAMES = {
     "patients": "Patient details",

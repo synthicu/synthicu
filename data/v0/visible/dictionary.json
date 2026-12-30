@@ -2974,7 +2974,7 @@
       "unit": "kg"
     }
   },
-  "label": "Synthetic data. Clinically unreviewed.",
+  "label": "Synthetic data. Clinician-designed.",
   "lateralities": {
     "left": {
       "display_order": 1,

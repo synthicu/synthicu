@@ -35,7 +35,7 @@ UNCERTAIN_IN_A_ROW = 30
 UNCERTAIN_TOTAL = 200
 UNCERTAIN_SHARE_PERCENT = 20
 # A reply whose true cost passes its reservation
-# breaks the premise of the hard bound. The arm stops at the first such reply.
+# breaks the premise of the hard bound.
 RESERVATION_EXCEEDED = "reservation_exceeded"
 
 
@@ -51,11 +51,11 @@ def smoke_expected_ratio(highest_share, default=SPEND_EXPECTED_RATIO):
 
 
 class RunStopped(RunLimit):
-    """The run stopped dispatching, for the reason in its text (spend_limit or service_tier_mismatch)."""
+    """The run stopped dispatching, for the reason in its text."""
 
 
 def _price_multiplier(config, incoming):
-    """Haiku 5.5's whole-request tier, verified 21 October 2026 in docs/RUNNER.md.
+    """Haiku 5.5's whole-request tier, verified 21 October 2026.
 
     Incoming includes cache reads and writes. Supplied rates are the base tier;
     custom direct endpoints and other model IDs retain their supplied rates.
@@ -290,15 +290,15 @@ def _reservation_ceiling(cap, overshoot):
 class SpendGuard:
     """Reserve before dispatch with two ledgers. Uncertain requests keep their full reservation.
 
-    Each request reserves F, a true upper bound on what it can cost (a
+    Each request reserves F, an estimate of the most it can cost (a
     conservative text size estimate at the highest input rate, plus the whole
     output cap; not a vendor tokenizer). charged is the hard ledger: settled true
     cost plus F for every request in flight or held uncertain. The expected
     ledger counts those at r x F instead. A request is dispatched only if, with
     its own F, the expected ledger stays at or under the cap and the hard ledger
-    at or under the cap plus the overshoot allowance X. So the true bill can never
-    pass the cap by more than X. Provider account limits remain necessary. The
-    trace ledger survives resume; a resumed base counts in full in both ledgers.
+    at or under the cap plus the overshoot allowance X. The true bill stays
+    within that only if no request costs more than its F. Provider account limits
+    remain necessary. The trace ledger survives resume; a resumed base counts in full in both ledgers.
     """
 
     def __init__(self, config, charged=0.0, *, hard_ceiling_usd=None):
@@ -307,7 +307,7 @@ class SpendGuard:
         # that declares neither gets the single full-reservation ledger (r 1, X 0).
         self.ratio = getattr(config, "spend_expected_ratio", 1.0)
         self._overshoot = getattr(config, "spend_overshoot_usd", 0.0)
-        # A round's remaining allowance: the hard ledger never passes it.
+        # A round's remaining allowance.
         self._hard_ceiling = hard_ceiling_usd
         self.held = 0.0  # uncertain_held_usd: full reservations of uncertain outcomes, never released in-run
         self.reservation_excess = 0.0  # reservation_excess_usd: true cost above F, summed over replies
@@ -337,7 +337,7 @@ class SpendGuard:
 
     @property
     def overshoot_allowance(self):
-        """X, the most the true bill may pass the cap; None without a cap."""
+        """X, the allowance above the cap; None without a cap."""
         cap = self.config.max_cost_usd
         if cap is None:
             return None
@@ -346,7 +346,7 @@ class SpendGuard:
             # is whole; no float subtraction may shave it. The round's ceiling is the
             # float at or below the exact cap + X, which can sit one step below the
             # float sum; that ceiling still covers X whole. _fits keeps its own
-            # ceiling check, so the hard ledger never passes the exact reservation.
+            # ceiling check.
             return self._overshoot
         return max(0.0, min(self._overshoot, self._hard_ceiling - cap))
 
@@ -620,7 +620,7 @@ class SpendGuard:
         ledger. It is never released in a run. No await between the durable
         response event and this update.
 
-        A known true cost above F stops the arm (reservation_exceeded) and adds
+        A known true cost above F, rounding aside, stops the arm (reservation_exceeded) and adds
         the excess to reservation_excess_usd. A reply whose usage was estimated
         is skipped: it settles at max(F, estimate) on purpose.
         """

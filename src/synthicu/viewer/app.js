@@ -1,4 +1,4 @@
-/* synthicu viewer page. Synthetic data. Clinically unreviewed.
+/* synthicu viewer page. Synthetic data. Clinician-designed.
    Every row the page shows comes from SynthAsof.makeView at the slider time (asof.js), so the page
    shows the record exactly as an agent would see it at that time. Codified answers are precomputed
    in Python for every slider hour. */
@@ -217,6 +217,8 @@
     if (pts.length) d += "H" + r1(f.X(tEnd));
     return d;
   }
+  /* The time at which the patient left, or now while the patient is here. */
+  function here() { var d = tab("discharges")[0]; return d ? Math.min(now(), d.event_time) : now(); }
   function inDom(f, t) { return t >= f.dom[0] && t <= f.dom[1]; }
   function cross(x, y) { return "M" + (x - 3) + " " + (y - 3) + "L" + (x + 3) + " " + (y + 3) + "M" + (x - 3) + " " + (y + 3) + "L" + (x + 3) + " " + (y - 3); }
 
@@ -230,7 +232,7 @@
       if (se.kind === "step") {
         var prior = se.pts.filter(function (p) { return p[0] < f.dom[0]; });
         if (prior.length) pts.unshift([f.dom[0], prior[prior.length - 1][1]]);
-        if (pts.length) s += '<path class="step" d="' + stepPath(f, pts, Math.min(o.t, f.dom[1])) + '"/>';
+        if (pts.length) s += '<path class="step" d="' + stepPath(f, pts, Math.min(o.t, here(), f.dom[1])) + '"/>';
         return;
       }
       if (se.kind === "hollow") {
@@ -464,7 +466,7 @@
     if (!dev.length) band += '<text x="' + (f.m.l + 6) + '" y="17">No oxygen device charted</text>';
     for (var i = 0; i < dev.length; i++) {
       var a = Math.max(dev[i].event_time, dom[0]);
-      var b = Math.min(i + 1 < dev.length ? dev[i + 1].event_time : t, t, dom[1]);
+      var b = Math.min(i + 1 < dev.length ? dev[i + 1].event_time : t, here(), dom[1]);
       if (b <= a) continue;
       var x0 = r1(f.X(a)), x1 = r1(f.X(b)), lv = DEVICE_LEVEL[dev[i].value_text];
       lv = isNull(lv) ? 2 : lv;
@@ -955,14 +957,20 @@
   }
   function renderAnswers() {
     var a = P.answers;
+    if (a && a.error === "not computed for this file") {
+      document.getElementById("answers").hidden = document.querySelector('a[href="#answers"]').hidden = true;
+      return;
+    }
     if (!a || !a.available) {
       setHtml(body("answers"), '<p class="empty">Codified answers are not available in this file.' + (a && a.error ? '</p><p class="lede">' + esc(a.error) : "") + "</p>");
       return;
     }
     if (!a.specs.length) { setHtml(body("answers"), '<p class="empty">The answer registry is empty.</p>'); return; }
-    var s = '<p class="lede">Computed by the answers engine from the record as it stood at this hour. A codified answer is the same under every reasonable rule. A boundary answer lists the alternatives the published rules allow.</p>';
+    var k = state.i;
+    while (k > 0 && P.hours[k - 1] >= here()) k--;
+    var s = '<p class="lede">Computed by the answers engine from the record as it stood at ' + (k < state.i ? esc(when(P.hours[k])) + ", when the patient had just left" : "this hour") + '. A codified answer is the same under every reasonable rule. A boundary answer lists the alternatives the published rules allow.</p>';
     a.specs.forEach(function (sp) {
-      var idx = (a.grid[sp.key] || [])[state.i];
+      var idx = (a.grid[sp.key] || [])[k];
       var key = "a:" + sp.key;
       if (isNull(idx) || idx < 0) {
         s += '<div class="ans"><div class="ans-head"><span class="ans-name">' + esc(prettyAnswerName(sp.name)) + '</span><span class="badge na">Not available</span></div>' +
@@ -1001,7 +1009,7 @@
     var t = now(), last = P.hours.length - 1;
     document.getElementById("asof-time").textContent = full(t);
     var h = hours(P.admit, t);
-    document.getElementById("asof-rel").textContent = dur(Math.max(0, h)) + " after admission" + (state.i === last ? ", end of record" : "");
+    document.getElementById("asof-rel").textContent = dur(Math.max(0, h)) + " after admission" + (state.i === last ? ", the last note" : "");
     var sl = document.getElementById("slider");
     if (+sl.value !== state.i) sl.value = state.i;
     sl.setAttribute("aria-valuetext", full(t));

@@ -11,7 +11,7 @@ Rules:
 - The oxygen prescription is left out of the prescription lists and
   states.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cache
 from importlib import metadata
 from pathlib import Path
 import platform
 import re
+import subprocess
 import sys
 from typing import TextIO
 
@@ -18,6 +20,18 @@ _VERSION = r"[0-9]+(?:\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\.post[0-9]+)?(?:\.dev[0
 _PIN = re.compile(rf"({_NAME})==({_VERSION})((?:\s+--hash=sha256:[0-9a-f]{{64}})+)")
 _METADATA = ("python-implementation", "python-version", "platform-system", "platform-machine")
 _HEADER = "# synthicu-lock-"
+# What the commands need: each package that synthicu asks pip for, then the modules behind the commands themselves.
+_LOAD = """
+import fastapi, fhir.resources, httpx, numpy, pandas, pyarrow.parquet, pydantic, uvicorn
+import synthicu.export.fhir, synthicu.runner.core, synthicu.tasks.baselines, synthicu.tools.server, synthicu.viewer.build
+"""
+# The last line of the report, by exit code.
+_SNAPSHOT = {
+    0: "It is also the recorded snapshot. Exit code 0 says so.",
+    1: ("It is not the recorded snapshot: the differences are listed above. That matters if you want to repeat the "
+        "release byte for byte or if something goes wrong. Exit code 1 says this and nothing about the install."),
+    2: "The snapshot could not be compared: the reason stands above. Exit code 2 says this and nothing about the install.",
+}
 
 
 class LockError(ValueError):
@@ -89,13 +103,39 @@ def _shown_version(version: str) -> str:
     return version if re.fullmatch(_VERSION, version) else "<invalid version>"
 
 
-def check_environment(path: Path, *, stream: TextIO | None = None) -> int:
-    """Return 0 for agreement, 1 for differences or 2 for an unreadable/invalid lock.
+@cache
+def load_fault() -> str | None:
+    """None when the main parts of the package and what they need load, or what is wrong, without a path or a text of theirs.
 
-    Only interpreter/platform identifiers and distribution names/versions are read.
-    The source checkout is installed separately and is deliberately not attested here.
+    They load in a Python process of their own: a broken package can stop Python, and this process stays as it is.
+    """
+    flags = [flag for flag, on in (("-S", sys.flags.no_site), ("-B", sys.dont_write_bytecode)) if on]
+    child = subprocess.run([sys.executable, "-P", *flags, "-c", _LOAD], capture_output=True, text=True, check=False)
+    if child.returncode == 0:
+        return None
+    missing = re.search(rf"^ModuleNotFoundError: No module named '({_NAME})'", child.stderr, re.M)
+    return f"{missing[1]} is missing" if missing else "one of its packages does not load"
+
+
+def check_environment(path: Path, *, stream: TextIO | None = None) -> int:
+    """Print the comparison with the lock, then in two lines whether the install works and whether it is the snapshot.
+
+    Return 0 for agreement, 1 for differences or 2 for an unreadable/invalid lock. A fault of the install itself is
+    said in words and does not change the code, because scripts read the code as the answer about the lock.
     """
     stream = sys.stdout if stream is None else stream
+    status = _compare(path, stream)
+    fault = load_fault()
+    print("The install works: the main parts of synthicu and the packages that they need load in this Python." if fault is None else
+          f"The install does not work: {fault}. Run the install command again.", file=stream)
+    print(_SNAPSHOT[status], file=stream)
+    return status
+
+
+def _compare(path: Path, stream: TextIO) -> int:
+    """Only interpreter/platform identifiers and distribution names/versions are read.
+    The source checkout is installed separately and is deliberately not attested here.
+    """
     print(LABEL, file=stream)
     try:
         lock = read_lock(path)

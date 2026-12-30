@@ -1,8 +1,8 @@
-"""Family 6, trend: the latest valid value at or before T minus the first valid value charted after the window
+"""Family 6, trend: the latest valid value at or before T minus the first valid value taken after the window
 start (T minus the window hours). Validity as for latest values; an implausible latest value (the uncommented-jump rule) makes it
 a boundary item whose alternative uses the valid value before it.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

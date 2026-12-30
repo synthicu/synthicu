@@ -33,7 +33,6 @@ DEFAULT_EFFORTS = {"grok": "high", "kimi": "max", "glm": "max"}
 # Grok stays an explicit declaration.
 REQUIRED_OUTPUT_WEIGHTS = {"kimi": 10, "glm": 10}
 FLEX_MODELS = frozenset(MODELS)
-ROSTER_MODEL_IDS = {"grok-4.7": "PENDING", "kimi-k3": "PENDING", "glm-5.3": "PENDING"}
 STOP_LINES = {reason: f"Bedrock Chat arm stopped: {reason}." for reason in (
     "bedrock-chat-authentication", "bedrock-chat-permission", "bedrock-chat-model-unavailable",
     "bedrock-chat-unclassified", "bedrock-chat-rate-exhausted", "bedrock-chat-validation-repeat",
@@ -67,7 +66,7 @@ def default_effort(model):
 
 
 def validate_config(config):
-    """Validate a non-secret preview without activating a PENDING model."""
+    """Validate a preview that holds no secret. It does not switch on a model whose id is not set yet."""
     if config.provider != PROVIDER:
         raise ValueError("Bedrock Chat settings require the Bedrock Chat provider.")
     endpoint(config.base_url, config.bedrock_region)

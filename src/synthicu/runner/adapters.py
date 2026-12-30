@@ -51,9 +51,9 @@ class Reply:
 
 
 # --- Reasoning summaries begin: the readable reasoning summary each route asks for when an adapter is made with
-# reasoning_summary=True (the red-team path does this for every request of a run). One fixed value per route, so every
-# question and every model of a provider is asked the same way. Not checked against a real provider: no adapter has
-# been run for real. Chat Completions has no summary setting, so it is never asked for one.
+# reasoning_summary=True. One fixed value per route, so every
+# question and every model of a provider is asked the same way.
+# Chat Completions has no summary setting, so it is never asked for one.
 OPENAI_SUMMARY = "auto"  # Responses API: reasoning.summary
 ANTHROPIC_THINKING = {"type": "adaptive", "display": "summarized"}  # Messages API: thinking
 GEMINI_THINKING = {"includeThoughts": True}  # generateContent: generationConfig.thinkingConfig
@@ -894,7 +894,7 @@ def anthropic_messages(messages: list[dict]) -> list[dict]:
 
 def summary_route(config) -> str | None:
     """The route whose readable reasoning summary this adapter can ask for, or None (Chat Completions, the
-    mock and the routes that the red-team round's runner, not in this release, does not run)."""
+    mock and the other routes)."""
     if config.provider == "openai" and config.openai_api == "responses":
         return "openai-responses"
     if config.provider in ("anthropic", "google-gemini"):
@@ -922,7 +922,6 @@ class APIModel:
         if config.provider == "google-gemini":
             from synthicu.runner.gemini import GeminiModel
 
-            # _redteam is the red-team round runner's Gemini admission (gemini.admit_redteam; that runner is not in this release); None elsewhere.
             self._gemini = GeminiModel(config, redactor, transport=transport, _paid_round=_paid_round,
                                        _redteam=_redteam, include_thoughts=reasoning_summary)
             return
@@ -1152,9 +1151,13 @@ class APIModel:
                 detail = usage.get("prompt_tokens_details") or {}
                 completion = usage.get("completion_tokens_details") or {}
                 backend = data.get("system_fingerprint")
+                incoming, outgoing = _usage(usage.get("prompt_tokens")), _usage(usage.get("completion_tokens"))
+                total = _usage(usage.get("total_tokens"))
+                if None not in (incoming, outgoing, total):  # some makers count reasoning in the total alone
+                    outgoing = max(outgoing, total - incoming)
                 return self._served(Reply(
-                             native.get("content") or "", calls, _usage(usage.get("prompt_tokens")),
-                             _usage(usage.get("completion_tokens")), native, choice.get("finish_reason"),
+                             native.get("content") or "", calls, incoming,
+                             outgoing, native, choice.get("finish_reason"),
                              model_id=model_id,
                              system_fingerprint=backend if isinstance(backend, str) else None,
                              service_tier=_reported(data.get("service_tier")),

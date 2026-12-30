@@ -102,8 +102,6 @@ export function observationGroup(key, metadata = {}) {
   return "Other recorded observations";
 }
 // The chart's on-screen name is one setting: <meta name="chart-brand"> in index.html.
-// Nothing else names the chart, so a study build changes that one line (and the static
-// <title>). It is never read from the address.
 export const CHART_BRAND_META = "chart-brand";
 export function chartBrand(doc) {
   const meta = doc?.querySelector?.(`meta[name="${CHART_BRAND_META}"]`);
@@ -125,7 +123,6 @@ export function brandChrome(brand) {
   };
 }
 // The shipped brand shows the server's disclaimer in the header bar.
-// A study build that renames the chart shows no disclaimer on screen; the server's /api/config reply still carries it.
 export const SHIPPED_CHART_BRAND = "SynthICU";
 export function headerDisclaimer(brand, disclaimer) {
   const text = String(disclaimer ?? "").trim();

@@ -1,7 +1,7 @@
 """The record as it stood at time T.
 
 Rules:
-- a row is visible at T if available_time <= T;
+- check filing and actual event clocks before resolving visible replacements;
 - a visible row is superseded at T if another visible row names it in supersedes_row_id;
   `current` holds only rows not superseded at T, `visible` holds every visible version;
 - datetime columns listed in schema.FUTURE_MASK are set to NaT where they fall after T
@@ -64,24 +64,49 @@ class StayView:
         return pd.Timestamp(adm["admit_time"].iloc[0]) if not adm.empty else pd.NaT
 
 
+def project(df: pd.DataFrame, table: str | None, as_of: pd.Timestamp) -> pd.DataFrame:
+    """Apply the schema's as-of rules to history before resolving replacement links."""
+    return project_rows(df, table, as_of.to_datetime64())
+
+
+def _clock(column: pd.Series):
+    """A time column to compare with T. A hand-made chart can hold an empty one as None, which has no date type."""
+    return (column if column.dtype.kind == "M" else pd.to_datetime(column)).to_numpy()
+
+
+def project_rows(df: pd.DataFrame, table: str | None, t) -> pd.DataFrame:
+    """Project at a scalar UTC clock, or one datetime64 per input row for a batch of cuts."""
+    keep = df["available_time"].to_numpy() <= t
+    starts = schema.ACTUAL_STARTS.get(table, ()) if table else ("start_time",)
+    for field in ("event_time", *starts):
+        if field in df:
+            keep &= ~(_clock(df[field]) > t)
+    vis = df[keep].copy()
+    if t.ndim:
+        t = t[keep]
+    clocks = schema.FUTURE_MASK.get(table, ()) if table else (
+        c for c in vis.select_dtypes(include=["datetime", "datetimetz"]) if c not in ("event_time", "available_time")
+    )
+    for clock in clocks:
+        times = _clock(vis[clock])
+        late = times > t
+        rule = schema.DEPENDENCIES.get(table, {}).get(clock)
+        if rule:
+            hidden = ~(times <= t) if rule.get("require_time") else late
+            if hidden.any():
+                field = rule["field"]
+                if "match" in rule:
+                    hidden = hidden & (vis[field] == rule["match"])
+                vis.loc[hidden, field] = rule.get("replacement", pd.NA)
+        if late.any():
+            vis.loc[late, clock] = pd.NaT
+    return vis
+
+
 def _at(df: pd.DataFrame, table: str, as_of: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame]:
-    vis = df[df["available_time"] <= as_of].copy()
+    vis = project(df, table, as_of)
     superseding = set(vis["supersedes_row_id"].dropna().tolist())
     vis["superseded"] = vis["row_id"].isin(superseding)
-    if table == "orders":
-        # A cancellation that has not happened by T must not show through the status.
-        future_cancel = (vis["cancelled_time"] > as_of) & (vis["status"] == "cancelled")
-        vis.loc[future_cancel, "status"] = "final"
-    if table == "medication_administrations":
-        # On a running infusion the total dose would reveal the masked end time. So would the dose of
-        # a bag's additive, which is cut to the share that ran when the bag stops early; its end time is masked
-        # with the other future columns.
-        running = (vis["end_time"] > as_of) & (vis["rate"].notna() | (vis["route"] == "iv_additive"))
-        vis.loc[running, "dose"] = float("nan")
-    if table == "prescriptions":
-        vis.loc[vis["stop_time"] > as_of, "stop_reason"] = pd.NA
-    for col in schema.FUTURE_MASK.get(table, []):
-        vis.loc[vis[col] > as_of, col] = pd.NaT
     cur = vis[~vis["superseded"]].drop(columns="superseded")
     return cur.reset_index(drop=True), vis.reset_index(drop=True)
 

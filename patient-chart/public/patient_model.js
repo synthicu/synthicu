@@ -1,4 +1,4 @@
-/** Read-only projections of current visible rows. Synthetic data. Clinically unreviewed. */
+/** Read-only projections of current visible rows. Synthetic data. Clinician-designed. */
 import { compareTimes, timeDifferenceMicros, observationCandidates, availableSourceRows, documentedFluidBalance } from './review_model.js';
 import { visibleRows, cultureSamples, gasGroups } from './timeline_model.js';
 import { isNumber } from './chart_helpers.js';

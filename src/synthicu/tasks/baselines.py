@@ -22,7 +22,7 @@ NoRecord, which raises on any use. They show what an agent scores without readin
 - prompt_mode_flag_majority: prompt_mode with the flag raised only on questions where more than half of the train
   items are boundary items. With the cost of an unnecessary flag (it halves a codified item's reward) that is
   where an agent that knows only the base rate of a question should flag, for an answer that matches either way.
-- prompt_best: the constant that scores best on the train split per prompt. It differs from the most common value
+- prompt_best: the best constant found on the train split per prompt. It differs from the most common value
   where a tolerance is wide enough for one number to pass for several gold values, or where a list earns part
   credit.
 - prompt_best_flag: prompt_best with the flag raised on every item.
@@ -30,7 +30,7 @@ The last six learn from the train split only; judge them on the test split, or c
 (run_null_agents_cross_fitted), where every item is out of sample. A flag on a codified item halves the
 reward of that item, so the two agents that flag every item show what that costs.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -46,14 +46,13 @@ from typing import Any, Callable, Iterable
 
 import pandas as pd
 
-from synthicu import LABEL
-from synthicu.record.store import Cohort
+from synthicu.record.store import Cohort, check_same_set
 from synthicu.tasks.common import FUTURE_SHIFT, NONE_ITEM, NOT_MET, iso, ts
 from synthicu.tasks.families import solve
 from synthicu.tasks.generate import Views, load_items
 from synthicu.tasks.schema import FAMILIES, Response, TaskItem
 from synthicu.tasks.score import breakdown, format_table, score_item
-from synthicu.tasks.templates import parse
+from synthicu.tasks.templates import parse, what_was_read
 
 AGENTS = ("engine", "last_value", "future")
 
@@ -173,6 +172,7 @@ def run_agents(cohort_path: str | Path, tasks_path: str | Path, agents: tuple[st
     import os
 
     items = items if items is not None else load_items(tasks_path)
+    check_same_set(cohort_path, items, tasks_path)  # here and not in a worker, which would be started again without end
     by_stay: dict[str, list[TaskItem]] = defaultdict(list)
     for it in items:
         by_stay[it.stay_id].append(it)
@@ -466,7 +466,7 @@ def base_rates(items: Iterable[TaskItem]) -> dict[str, dict]:
 
 
 def best_rates(items: Iterable[TaskItem]) -> dict[str, dict]:
-    """Per question, in the order of base_rates: the constant that scores best on its items, unflagged (fit_best),
+    """Per question, in the order of base_rates: the best constant found on its items, unflagged (fit_best),
     and its reward %. This is the most a constant answer can earn on the question without the flag."""
     out: dict[str, dict] = {}
     for label, its in _by_question(items).items():
@@ -560,21 +560,22 @@ def run_baselines(cohort_path: str | Path, tasks_path: str | Path) -> str:
     cross = run_null_agents_cross_fitted(items)
     n = len(items)
     n_test = sum(1 for it in items if not is_train(it))
-    lines = [f"Baselines on {cohort_path} ({n} items from {Path(tasks_path).name})", LABEL, ""]
+    lines = [f"Baselines on {cohort_path} ({n} items from {Path(tasks_path).name})",
+             *what_was_read((it.prompt for it in items), cohort_path), ""]
     for agent in AGENTS:
         r = res[agent]
         lines += [f"Agent: {agent} ({r['seconds']} s)"]
         lines += format_table("family", family_rows(r["scored"])) + [""]
     lines += [
         "Do-nothing baselines: each answers from the public item alone and never opens the record.",
-        'no_answer: nothing. always_flag: a filler answer, flag raised. always_zero: 0, not_met or ["none"], no flag.',
+        'no_answer: nothing. always_flag: a filler answer, flag raised. always_zero: 0, not_met, ["none"] or, where none fits, nothing; no flag.',
         "first_option: the first option the prompt lists. family_mode, prompt_mode: the most common gold value of the",
-        "train split per family and answer type, or per prompt. prompt_best: the constant that scores best on the train",
+        "train split per family and answer type, or per prompt. prompt_best: the best constant found on the train",
         "split per prompt. prompt_mode_flag, prompt_best_flag: the same with the flag raised on every item.",
         "prompt_mode_flag_majority: prompt_mode with the flag raised only on questions where more than half of the items",
         "it learns from are boundary items.",
         "A flag raised on a codified item halves the reward of that item (cod acc is the match alone), so an agent that",
-        "flags every item scores less than the same answers without the flag when most of what it gets right is codified.",
+        "flags every item scores less than the same answers without the flag when most of its match credit is on codified items.",
         "The last six are fitted on the train split, so their all-items figures are in-sample: judge them on the test",
         f"split or on the {FOLDS}-fold figures, where each stay is answered by agents fitted on the other folds of stays.",
         "",
@@ -584,13 +585,17 @@ def run_baselines(cohort_path: str | Path, tasks_path: str | Path) -> str:
         lines += format_table("family", family_rows(null[agent]["scored"])) + [""]
     both = {**{a: res[a] for a in AGENTS}, **null}
     cols = FAMILIES + ("all",)
+    lines += ["Warning: the last six agents can look better in this table than they are, because they have seen most of these answers.",
+              "Judge those six by the two tables below it."]
     lines += format_matrix(f"reward %, all items ({n})", reward_matrix(both), cols) + [""]
+    lines += ["Only stays whose answers those six have not seen:"]
     lines += format_matrix(f"reward %, test split ({n_test})", reward_matrix(both, test_only=True), cols) + [""]
+    lines += ["All stays, each answered by agents that learned from other stays only:"]
     lines += format_matrix(f"reward %, {FOLDS}-fold, do-nothing agents ({n})", reward_matrix(cross), cols) + [""]
     lines += [
         "Base rates, all items: per question, the most common gold value, the share of items with exactly that value",
-        "(exact %), the reward for answering it on every item without the flag (reward %) and the reward of the constant",
-        "that scores best, also without the flag (best %).",
+        "(exact %), the reward for answering it on every item without the flag (reward %) and the reward of the best",
+        "constant found, also without the flag (best %).",
     ]
     lines += format_base_rates(base_rates(items), best_rates(items)) + [""]
     lines += [

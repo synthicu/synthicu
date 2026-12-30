@@ -11,7 +11,7 @@ Stops: the scorer closes with a reason. After a model stop
 the stopped checkpoint and every later scheduled one is scored as skipped. After
 a technical fault the fault checkpoint and every later one is left unscored.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ from synthicu.tools.tools import call_tool
 
 SUBMIT = "submit_checkpoint"
 INSTRUCTIONS = """Read one synthetic adult ICU stay at successive four-hour checkpoints.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 
 All tools read only the current as_of view. event_time is when an event happened;
 available_time is when it reached the chart. A later result or correction may

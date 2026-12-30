@@ -10,7 +10,7 @@
   reproducible), otherwise random per process. Ids are stable within a process. `id_key_scope`
   and the `key` arguments choose another key for one call (the server and the FHIR export).
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -210,7 +210,8 @@ def split_list(v: Any) -> list[str]:
 def is_infusion(drug_key: Any, rate: Any, dose: Any = None, dose_unit: Any = None) -> bool:
     """Continuous infusion (shown by get_infusions) or intermittent dose (get_medications).
 
-    - a drug whose usual unit in items.DRUGS is a rate (it contains '/', for example ug/kg/min or
+    - a giving with a dose unit and no rate is a dose, including circuit heparin boluses;
+    - otherwise a drug whose usual unit in items.DRUGS is a rate (it contains '/', for example ug/kg/min or
       mL/h) is an infusion;
     - otherwise a row with a rate and neither an amount nor a dose unit is an infusion
       (for example a maintenance crystalloid run at mL/h);
@@ -219,6 +220,8 @@ def is_infusion(drug_key: Any, rate: Any, dose: Any = None, dose_unit: Any = Non
     """
     from synthicu.items import DRUGS
 
+    if is_na(rate) and text(dose_unit) is not None:
+        return False
     key = text(drug_key)
     if key in DRUGS and "/" in DRUGS[key][2]:
         return True
@@ -226,27 +229,7 @@ def is_infusion(drug_key: Any, rate: Any, dose: Any = None, dose_unit: Any = Non
 
 
 def drop_future(df: pd.DataFrame, t: pd.Timestamp, *, table: str | None = None) -> pd.DataFrame:
-    """Second line of defence after the view: nothing may be timed after T.
+    """Use the same projection on supplied frames as on a stay, including dependent values."""
+    from synthicu.record.view import project
 
-    Drops rows whose available_time is missing or after T, rows whose event_time is after T and
-    rows not yet started (start_time after T); blanks any other datetime column after T.
-    Prescriptions alone retain intended start and planned end times. These are intentions
-    already available at T, not future facts. Actual stops and their reasons remain masked.
-    """
-    if df.empty:
-        return df
-    keep = df["available_time"].notna() & (df["available_time"] <= t)
-    keep &= df["event_time"].isna() | (df["event_time"] <= t)
-    intentions = {"start_time", "planned_end_time"} if table == "prescriptions" else set()
-    if "start_time" in df.columns and "start_time" not in intentions:
-        keep &= df["start_time"].isna() | (df["start_time"] <= t)
-    out = df[keep.fillna(False).astype(bool)].copy()
-    if table == "prescriptions":
-        out.loc[out["stop_time"].isna() | (out["stop_time"] > t), "stop_reason"] = pd.NA
-    for col in out.select_dtypes(include=["datetime64[ns]", "datetimetz"]).columns:
-        if col in {"event_time", "available_time"} | intentions:
-            continue
-        late = out[col] > t
-        if late.any():
-            out.loc[late, col] = pd.NaT
-    return out
+    return df if df.empty else project(df, table, t)

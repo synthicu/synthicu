@@ -1,7 +1,7 @@
 """Rolling HTTP client and checkpoint lifecycle, using the shared bounded model loop.
 
 Only confirmed submissions cross checkpoint boundaries. Scores and transition
-responses stay in the harness. Synthetic data. Clinically unreviewed.
+responses stay in the harness. Synthetic data. Clinician-designed.
 
 Stops: every scheduled checkpoint counts. A model fault scores the stopped checkpoint
 and every later one as skipped. A technical fault leaves the fault checkpoint

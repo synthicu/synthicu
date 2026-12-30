@@ -1,7 +1,7 @@
 """CSV export of the visible tables.
 
 `export_csv(cohort_path, out)` writes one CSV per visible table, each starting with the line
-"# Synthetic data. Clinically unreviewed." so a file copied out of its folder keeps the label
+"# Synthetic data. Clinician-designed." so a file copied out of its folder keeps the label
 (read with `pandas.read_csv(path, comment="#")`, or skip the first line). Times are ISO 8601 UTC
 with a trailing Z; missing values are empty. Oracle tables are never written.
 
@@ -9,7 +9,7 @@ This is the whole visible record, including rows not yet available at any given 
 analysis and checking, not for agents. Agents get the record as of T through the tools or the
 as-of FHIR export.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

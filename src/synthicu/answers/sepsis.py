@@ -2,7 +2,7 @@
 
 Source: the Sepsis-3 definitions (Singer 2016), Seymour's rule for suspected infection (Seymour 2016) and mimic-code's
 sepsis3 concept, read for their criteria and their ambiguities. The choices this build makes are listed below.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 
 - Suspected infection (Seymour's rule): an antibiotic ordered within 72 h after a culture, or a culture taken within 24 h
   after an antibiotic; a culture and an antibiotic at the same minute match, as culture first (this suite's

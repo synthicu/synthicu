@@ -5,7 +5,7 @@ minus earlier value, in mL. The tolerance is just under half a millilitre, as fo
 to the whole number, not the 50 mL registered for a balance.
 At a half-mL gold, the fractional answer passes but neither neighbouring whole mL does.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

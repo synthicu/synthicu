@@ -3,7 +3,7 @@
 synthicu.tools.server looks for `load_task_source(cohort_path)` here. The source hands the server whole TaskItems
 (the server sends agents only the public fields) and returns only the reward and metrics from scoring.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

@@ -1,1 +1,1 @@
-"""Model evaluation through the public environment. Synthetic data. Clinically unreviewed."""
+"""Model evaluation through the public environment. Synthetic data. Clinician-designed."""

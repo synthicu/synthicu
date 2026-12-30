@@ -46,6 +46,7 @@ from synthicu.runner.trace import (
     Trace, charged_cost, completed, encode, fingerprint, output_directory,
     read_events, run_lock, storage_report, write_json,
 )
+from synthicu.json_depth import exceeds_json_depth
 
 
 # Status prefixes for episodes that a run stop ended: neither is the episode's own failure.
@@ -356,7 +357,10 @@ async def rate_wait(delay, spend):
 
 
 def _arguments(raw):
-    if isinstance(raw, str):
+    from_text = isinstance(raw, str)
+    if from_text:
+        if exceeds_json_depth(raw):
+            raise ValueError("JSON nesting depth exceeded")
         # Python otherwise accepts non-JSON NaN and Infinity and silently drops duplicate keys.
         def object_pairs(pairs):
             result = {}
@@ -372,6 +376,8 @@ def _arguments(raw):
         raw = json.loads(raw, object_pairs_hook=object_pairs, parse_constant=invalid_constant)
     if not isinstance(raw, dict):
         raise ValueError("arguments must be a JSON object")
+    if not from_text and exceeds_json_depth(raw):
+        raise ValueError("JSON nesting depth exceeded")
     encode(raw)  # rejects NaN in Anthropic/mock input objects too
     # --- Broken Unicode begin: a lone surrogate half, in any key or value, raises UnicodeEncodeError (a
     # ValueError), so the call is refused as invalid arguments and never reaches the chart server.
@@ -1017,6 +1023,18 @@ def rolling_lines(rows):
             f"revision mean {only['revision_score']}."]
 
 
+def count_line(overall):
+    """Synthetic data. Clinician-designed. Where each question of a run ended; the parts add up to those attempted."""
+    failures = overall["failures"]
+    unreadable, cut = failures.get("malformed_submission", 0), failures.get("output_limit", 0)
+    failed = overall["unscored_n"] - overall["stopped"] - overall["not_run"]
+    without = sum(failures.values())
+    attempted = overall["n"] - overall["not_run"]
+    return (f"Attempted: {attempted}; answered: {attempted - overall['stopped'] - without}; unreadable: {unreadable}; "
+            f"cut off: {cut}; other without an answer: {without - unreadable - cut - failed}; "
+            f"failed calls, not scored: {failed}; stopped, not scored: {overall['stopped']}.")
+
+
 def format_summary(report):
     from synthicu.tasks.score import format_table
 
@@ -1061,13 +1079,15 @@ def format_summary(report):
         lines.append(f"{family} | {row.get('malformed_first_try', 0)} | {failures}")
     lines += ["", "Infrastructure failures and unstarted tasks are unscored and excluded from reward percentages.",
               "Missing metrics are excluded; scored model failures without an answer count as zero.",
-              "Tokens and cost in family rows cover the latest attempt of each task; partial traces retain earlier attempts."]
+              "Tokens in family rows cover the latest attempt of each task; partial traces retain earlier attempts."]
     overall = report["family"].get("all", {})
     lines.append(f"Scored: {overall.get('scored_n', 0)}; unscored: {overall.get('unscored_n', 0)}; "
                  f"unfinished: {overall.get('unfinished', 0)}.")
     failures = report["family"].get("all", {}).get("failures", {})
     if failures:
         lines.append("Episode failures: " + ", ".join(f"{status}={n}" for status, n in failures.items()) + ".")
+    if "rolling" not in report and "not_run" in overall:
+        lines.append(count_line(overall))
     stop = report.get("stop")
     if stop:
         if stop.get("reason") == BillingError.reason and (line := billing_stop_line(stop.get("code"))):
@@ -1091,10 +1111,7 @@ def format_summary(report):
                      f"{overall.get('stopped', 0)}. Not run: {overall.get('not_run', 0)}.")
     if "all_attempts" in report:
         usage = report["all_attempts"]
-        cost = "unknown (supply price rates)" if usage["cost_estimate_usd"] is None else f"${usage['cost_estimate_usd']:.6f}"
-        lines.append(f"All attempts: {usage['input_tokens']} input tokens, {usage['output_tokens']} output tokens; estimated cost {cost}.")
-        if usage.get("charged_or_reserved_usd") is not None:
-            lines.append(f"Spend accounted for, including uncertain request reservations: ${usage['charged_or_reserved_usd']:.6f}.")
+        lines.append(f"All attempts: {usage['input_tokens']} input tokens, {usage['output_tokens']} output tokens.")
         if usage["usage_estimated"] or usage["usage_may_be_incomplete"]:
             lines.append("Usage includes estimates or may be incomplete after a failed request; see private/summary.json.")
     return "\n".join(lines)

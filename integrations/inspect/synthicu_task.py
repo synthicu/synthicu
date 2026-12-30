@@ -1,6 +1,6 @@
 """Inspect adapter for the SynthICU public practice evaluator.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 from __future__ import annotations
 
@@ -26,8 +26,10 @@ from inspect_ai.solver import solver
 from inspect_ai.tool import ToolCall, ToolInfo
 from inspect_ai.util import LimitExceededError
 
+from synthicu.runner.observations import ObservationLimitError, observation_text
+
 SUBMIT = "submit_answer"
-LABEL = "Synthetic data. Clinically unreviewed."
+LABEL = "Synthetic data. Clinician-designed."
 _RELEASE_ROOT = Path(__file__).resolve().parents[2]
 _HARNESSES = WeakValueDictionary()  # Registry arguments must not contain runtime credentials or app objects.
 
@@ -117,9 +119,15 @@ def _finite_reward(closed):
             and math.isfinite(closed["reward"]))
 
 
+def _malformed(closed):
+    """The server's own mark on the submission: its form could not be read. Nothing else of the trace is copied."""
+    return any(step.get("malformed") is True for step in closed.get("trace", []) if step.get("tool_name") == SUBMIT)
+
+
 def _record(state, closed):
     state.store.set("synthicu_public_reward", float(closed["reward"]))
     state.store.set("synthicu_public_submitted", bool(closed["submitted"]))
+    state.store.set("synthicu_public_malformed", _malformed(closed))
 
 
 @solver
@@ -129,6 +137,11 @@ def play(harness_id: str, budget: int, max_turns: int, agent: str):
         raise ValueError("Model mode requires verified public inputs")
 
     async def solve(state, generate):
+        named = f"{state.model.api}/{state.model.name}"
+        if agent == "scripted" and named != "mockllm/model":
+            # The script would answer in the model's place, and the log would give its score to the model.
+            raise ValueError(f"No question was asked and nothing is scored: {named} would not be called. "
+                             "To evaluate a model, add -T agent=model. To check the kit alone, use --model mockllm/model.")
         brief = await asyncio.to_thread(harness.reset, str(state.sample_id), budget)
         episode = brief["episode_id"]
         limited = False
@@ -140,7 +153,8 @@ def play(harness_id: str, budget: int, max_turns: int, agent: str):
             names = {tool.name for tool in tools}
             done, remaining = False, budget
             for turn in range(max_turns):
-                offered = tools if remaining else [tool for tool in tools if tool.name == SUBMIT]
+                # The submission is one of the calls, as in the package's runner: the last one is kept for it.
+                offered = tools if remaining > 1 else [tool for tool in tools if tool.name == SUBMIT]
                 output = (_scripted_output(turn) if agent == "scripted"
                           else await get_model().generate(state.messages, tools=offered, cache=False))
                 state.output = output
@@ -151,7 +165,7 @@ def play(harness_id: str, budget: int, max_turns: int, agent: str):
                 for call in calls:
                     if done:
                         message = "The episode has finished; no further call was executed."
-                    elif call.function != SUBMIT and remaining == 0:
+                    elif call.function != SUBMIT and remaining <= 1:
                         message = "Chart action budget spent; submit your answer."
                     elif call.function not in names:
                         # Unknown names are not dispatched; the agent sees only a fixed message.
@@ -161,7 +175,15 @@ def play(harness_id: str, budget: int, max_turns: int, agent: str):
                             harness.step, episode, brief["agent_token"], call.function, call.arguments
                         )
                         remaining, done = response["remaining"], response["done"]
-                        message = response["observation_text"]
+                        try:
+                            # A long result is shortened as the package's runner does it: the oldest rows go,
+                            # and a note says how to ask for them. The server's own text loses the newest rows.
+                            message = observation_text(response["observation"], response["observation_text"],
+                                                       call.function, call.arguments)
+                        except ObservationLimitError:
+                            # Also as in that runner: the question ends here without a score and the run goes on.
+                            state.store.set("synthicu_public_unscored", "observation_limit")
+                            return state
                     state.messages.append(ChatMessageTool(
                         tool_call_id=call.id, function=call.function, content=message
                     ))
@@ -187,14 +209,21 @@ def play(harness_id: str, budget: int, max_turns: int, agent: str):
 @scorer(metrics=[mean()])
 def practice_reward():
     async def score(state, target):
+        unscored = state.store.get("synthicu_public_unscored")
+        if unscored is not None:
+            # Inspect keeps this in the log and leaves it out of the mean.
+            return Score.unscored(reason=unscored, metadata={"submitted": False},
+                                  explanation="A chart result was too long and could not be shortened, "
+                                              "so the model never got it.")
         reward = state.store.get("synthicu_public_reward")
         if reward is None:
             raise RuntimeError("No scored SynthICU episode is available")
-        return Score(value=reward, metadata={"submitted": state.store.get("synthicu_public_submitted")})
+        return Score(value=reward, metadata={"submitted": state.store.get("synthicu_public_submitted"),
+                                             "malformed": state.store.get("synthicu_public_malformed")})
     return score
 
 
-def build_task(harness, *, family=None, split=None, limit=10, budget=12, max_turns=16, agent="scripted"):
+def build_task(harness, *, family=None, split=None, limit=10, budget=40, max_turns=40, agent="scripted"):
     if not 1 <= limit <= 5000 or not 1 <= budget <= 100 or not 1 <= max_turns <= 100:
         raise ValueError("Invalid limit, action budget, or turn cap")
     if agent not in {"scripted", "model"}:
@@ -328,7 +357,7 @@ def _copy_verified(dest, name, record, parent_fd):
 
 @task
 def synthicu_practice(cohort: str = "data/dev", family: str | None = None, split: str | None = None,
-                      limit: int = 10, budget: int = 12, max_turns: int = 16, agent: str = "scripted",
+                      limit: int = 10, budget: int = 40, max_turns: int = 40, agent: str = "scripted",
                       trusted_manifest: str | None = None, trusted_manifest_sha256: str | None = None):
     if agent not in {"scripted", "model"}:
         raise ValueError("agent must be scripted or model")

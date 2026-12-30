@@ -6,7 +6,7 @@ met. The answer is the sorted list of criterion keys whose status differs, or ["
 rests on a value the uncommented-jump rule marks implausible, and judging that value an artefact (using the valid value before
 it) changes the list, the item is a boundary item (judgement_input) with that list as the alternative.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

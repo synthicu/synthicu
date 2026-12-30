@@ -7,7 +7,7 @@ from chart_data import (ChartStore, CONTRACT, CONTRACT_VERSION, MAX_FILE_BYTES,
                         ContractError, IndexedTables, visible_root, visible_file)
 
 IMPORT_VERSION = "patient-chart-snapshot-v1"
-DISCLAIMER = "Synthetic data. Clinically unreviewed."
+DISCLAIMER = "Synthetic data. Clinician-designed."
 
 
 def canonical(value):
@@ -133,7 +133,7 @@ class SourceSnapshot:
 
 
 def file_manifest(directory):
-    """Hash only the sixteen explicit files and optional static dictionary."""
+    """Hash only the seventeen explicit files and optional static dictionary."""
     directory = visible_root(directory)
     files = []
     for name in CONTRACT:

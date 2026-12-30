@@ -54,7 +54,7 @@
     }
   },
   "codified_share": 0.963,
-  "label": "Synthetic data. Clinically unreviewed.",
+  "label": "Synthetic data. Clinician-designed.",
   "n_items": 730,
   "n_stays": 30,
   "n_stays_with_items": 30,

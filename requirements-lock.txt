@@ -1,4 +1,4 @@
-# Synthetic data. Clinically unreviewed.
+# Synthetic data. Clinician-designed.
 # Exact runtime, dev and build dependencies. See docs/INSTALL.md.
 # Generated with uv 0.12.23 from installed version pins, not a new resolution.
 # Source checkout, chart extras, Node and browsers are outside this lock.

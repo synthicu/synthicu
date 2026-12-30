@@ -26,7 +26,7 @@ from typing import Any
 from descriptive_dictionary import DictionaryError, validate_dictionary, dictionary_for_rows
 
 CONTRACT_VERSION = "visible-patient-v8"
-SOURCE_LABEL = "Synthetic data. Clinically unreviewed."
+SOURCE_LABEL = "Synthetic data. Clinician-designed."
 COMMON = {"row_id": "string", "stay_id": "string", "event_time": "timestamp", "available_time": "timestamp", "status": "string", "supersedes_row_id": "string"}
 SPECIFIC = {
     "patients": {"patient_id": "string", "sex": "string", "age_years": "integer", "height_cm": "number", "comorbidities": "string", "premorbid_creatinine_umol_l": "number", "premorbid_creatinine_date": "timestamp"},
@@ -253,6 +253,25 @@ def _canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
 
 
+# Standalone visible-file reader. The repository parity test checks these
+# clocks against schema.ACTUAL_STARTS. Premorbid data is masked as a pair.
+ACTUAL_STARTS = {
+    "admissions": "admit_time",
+    "medication_administrations": "start_time",
+    "procedures": "start_time",
+    "prescription_holds": "start_time",
+    "dose_omissions": "due_time",
+    "fluid_io": "period_start",
+    "conditions": "onset_time",
+}
+
+
+def _row_clocks(table, row):
+    clocks = (parse_time(row["event_time"]), parse_time(row["available_time"]))
+    actual = row.get(ACTUAL_STARTS.get(table))
+    return clocks if actual is None else (*clocks, parse_time(actual))
+
+
 class IndexedTables(Mapping):
     """Private temporary, immutable normalized rows with table/stay indexes.
 
@@ -325,7 +344,7 @@ class IndexedTables(Mapping):
         except sqlite3.IntegrityError:
             raise ContractError("Invalid patient status or duplicate row identifier.") from None
         self._counts[table] += 1
-        eligible = max(parse_time(out["event_time"]), parse_time(out["available_time"]))
+        eligible = max(_row_clocks(table, out))
         latest = max([eligible] + [parse_time(out[key]) for key, kind in fields.items()
                                   if kind == "timestamp" and out[key] is not None])
         review = parse_time(out["available_time"])
@@ -518,7 +537,7 @@ class ChartStore:
         for table, rows in self._tables.items():
             for row in rows:
                 self._by_stay.setdefault(row["stay_id"], {key: [] for key in self.contract})[table].append(row)
-                self._row_times[(table, row["row_id"])] = (parse_time(row["event_time"]), parse_time(row["available_time"]))
+                self._row_times[(table, row["row_id"])] = _row_clocks(table, row)
         self._stay_ids = sorted({row["stay_id"] for row in self._tables["admissions"]})
         self._bounds, self._revelation_times = {}, {}
         for stay in self._stay_ids:
@@ -597,10 +616,8 @@ class ChartStore:
             if date is None or value is None or parse_time(date) > as_of:
                 row["premorbid_creatinine_date"] = None
                 row["premorbid_creatinine_umol_l"] = None
-        if (table == "medication_administrations" and row["end_time"] is not None and parse_time(row["end_time"]) > as_of
-                and (row["rate"] is not None or row["route"] == "iv_additive")):
-            # A running infusion's total, or a running bag additive's dose (cut to the share that ran when the bag
-            # stops early), would reveal the masked end time, as record/view.py says.
+        if table == "medication_administrations" and row["end_time"] is not None and parse_time(row["end_time"]) > as_of:
+            # Even a dose without a rate can be cut by a later stop (record/view.py).
             row["dose"] = None
         if table == "prescriptions" and (row["stop_time"] is None or parse_time(row["stop_time"]) > as_of):
             row["stop_reason"] = None
@@ -634,7 +651,7 @@ class ChartStore:
                         superseded.add(target)
                     target = previous["supersedes_row_id"]
             visible = [self._safe_row(table, row, as_of, visible_ids) for row in eligible]
-            visible.sort(key=lambda row: (*self._row_times[(table, row["row_id"])], row["row_id"]))
+            visible.sort(key=lambda row: (*self._row_times[(table, row["row_id"])][:2], row["row_id"]))
             current[table] = [row for row in visible if row["row_id"] not in superseded]
             chain_ids = superseded | {row["row_id"] for row in eligible if row["supersedes_row_id"] is not None}
             history[table] = [{**row, "superseded": row["row_id"] in superseded} for row in visible

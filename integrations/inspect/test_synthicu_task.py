@@ -1,13 +1,17 @@
 """Offline Inspect -> real ASGI harness -> real scorer tests.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
+import asyncio
 import contextlib
 import hashlib
+import inspect
 import itertools
 import json
+import math
 import os
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import time
@@ -20,8 +24,12 @@ from inspect_ai.tool import ToolCall
 import pandas as pd
 
 from synthicu.record.store import Cohort
+from synthicu.runner import adapters as runner_adapters
+from synthicu.runner.config import RunConfig
+from synthicu.runner.core import run as run_agent
 from synthicu.tasks.score import score_item
 from synthicu.tasks.source import JsonlTaskSource
+from synthicu.tools import server
 from synthicu.tools.server import create_app
 
 import synthicu_task as adapter
@@ -297,12 +305,8 @@ class StagedReleaseRootTest(unittest.TestCase):
         score, = sample.scores.values()
         return score
 
-    def test_scripted_command_from_release_root(self):
-        score = self.run_readme_command("mockllm/model")
-        self.assertTrue(score.metadata["submitted"])
-        self.assertEqual(score.value, repository_reward(self.tasks, "unknown"))
-
-    def test_model_command_from_release_root_with_relative_manifest(self):
+    def model_score(self, *calls):
+        """The score of the one question in model mode, when the mock model makes these calls: (name, arguments)."""
         records = {}
         for path in sorted((self.root / "data/dev").rglob("*")):
             if path.is_file():
@@ -312,15 +316,39 @@ class StagedReleaseRootTest(unittest.TestCase):
         manifest = self.root / "PUBLIC_TREE_MANIFEST.json"
         manifest.write_text(json.dumps({"files": records}))
         usage = ModelUsage(input_tokens=1, output_tokens=1, total_tokens=2)
-        outputs = [ModelOutput.for_tool_call("mockllm/model", "get_vitals", {"items": ["hr"]}),
-                   ModelOutput.for_tool_call("mockllm/model", "submit_answer",
-                                             {"answer": 73.0, "boundary_flag": False})]
+        outputs = [ModelOutput.for_tool_call("mockllm/model", *call) for call in calls]
         for output in outputs:
             output.usage = usage  # Set so mockllm does not fetch a tokenizer.
-        score = self.run_readme_command(
+        return self.run_readme_command(
             get_model("mockllm/model", custom_outputs=outputs), agent="model",
             trusted_manifest="PUBLIC_TREE_MANIFEST.json",
             trusted_manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest())
+
+    def test_scripted_command_from_release_root(self):
+        score = self.run_readme_command("mockllm/model")
+        self.assertTrue(score.metadata["submitted"])
+        self.assertEqual(score.value, repository_reward(self.tasks, "unknown"))
+
+    def test_scripted_mode_refuses_a_model_that_it_would_not_call(self):
+        # Without -T agent=model the script answers, so another model's name must never get a score.
+        called = []
+        other = get_model("mockllm/other-model", custom_outputs=lambda *args: called.append(1))
+        with working_directory(self.root):
+            log, = eval("integrations/inspect/synthicu_task.py@synthicu_practice", model=other,
+                        task_args={"cohort": "data/dev", "limit": 1}, display="none", log_dir=str(self.logs))
+        self.assertEqual((log.status, called), ("error", []))
+        self.assertIn("-T agent=model", log.error.message)
+        self.assertFalse(log.results and log.results.scores)
+        self.assertFalse(any(sample.scores for sample in log.samples or []))
+
+    def test_an_unreadable_submission_is_marked_and_a_wrong_one_is_not(self):
+        for arguments, malformed in (({"val": 73.0}, True), ({"answer": 1.0, "boundary_flag": False}, False)):
+            score = self.model_score(("submit_answer", arguments))
+            self.assertEqual((score.value, score.metadata), (0.0, {"submitted": True, "malformed": malformed}))
+
+    def test_model_command_from_release_root_with_relative_manifest(self):
+        score = self.model_score(("get_vitals", {"items": ["hr"]}),
+                                 ("submit_answer", {"answer": 73.0, "boundary_flag": False}))
         self.assertTrue(score.metadata["submitted"])
         self.assertEqual(score.value, 1.0)
         self.assertEqual(score.value, repository_reward(self.tasks, 73.0))
@@ -501,6 +529,141 @@ class InspectTimeLimitTest(unittest.TestCase):
                 self.assertEqual(sample.limit.type, limit.removesuffix("_limit"))
                 self.assertIsNotNone(sample.error)
                 self.assertFalse(sample.scores)
+
+
+def without_row_names(text):
+    """A result without the part of each row name that is new in every run."""
+    return re.sub(r'"([a-z]+)-[0-9a-f]{12}"', r'"\1"', text)
+
+
+class SameAsTheRunnerTest(unittest.TestCase):
+    """The same chart, questions and calls through the kit and through the package's runner, `synthicu run-agent`.
+
+    The chart holds a heart rate for each of 300 hours: 73 in every row, but for its time. All of them together are too
+    long for one result. Two questions ask for the heart rate, a day apart.
+    """
+
+    ALL_ROWS = ("get_vitals", {"items": ["hr"], "max_rows": 5000})
+    LATEST_ROWS = ("get_vitals", {"items": ["hr"]})
+    ANSWER = ("submit_answer", {"answer": 73.0, "boundary_flag": False})
+    SCORER_FIXTURE = "local-invented-scorer-fixture-only"
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        tables, hours = invented_tables(), pd.date_range("2150-01-01", periods=300, freq="h").strftime("%Y-%m-%dT%H:%M:%S")
+        rate = tables["chart_events"].iloc[0].to_dict()
+        tables["chart_events"] = pd.DataFrame([{**rate, "row_id": f"invented-vital-{n}", "event_time": t, "available_time": t}
+                                               for n, t in enumerate(hours)])
+        Cohort(tables).save(self.root / "cohort")
+        task = json.loads(invented_tasks(self.root / "cohort").read_text())
+        self.last = {"first": hours[-25], "second": hours[-1]}  # question -> its newest row
+        (self.root / "cohort/tasks.jsonl").write_text(
+            "".join(json.dumps({**task, "task_id": n, "as_of": t}) + "\n" for n, t in self.last.items()))
+
+    def through_the_kit(self, calls, limit):
+        """For each question the results that the model reads and its score; then Inspect's log."""
+        def output(turn):
+            message = ModelOutput.from_content("scripted/invented", "")
+            message.message.tool_calls = [ToolCall(id=f"local-{turn}", function=calls[turn][0], arguments=calls[turn][1])]
+            return message
+
+        app = create_app(self.root / "cohort", scorer_token=self.SCORER_FIXTURE, env_current=False,
+                         task_source=JsonlTaskSource(self.root / "cohort/tasks.jsonl"))
+        with patch.object(adapter, "_scripted_output", output):
+            log, = eval(adapter.build_task(adapter.Harness(app, self.SCORER_FIXTURE), budget=limit),
+                        model="mockllm/model", display="none", log_dir=str(self.root / "logs"))
+        self.assertEqual(log.status, "success", log.error)
+        read = {s.id: ([m.text for m in s.messages if m.role == "tool"], s.scores["practice_reward"]) for s in log.samples}
+        return read, log
+
+    def through_the_runner(self, calls, limit):
+        read = {}
+
+        class Reader:
+            async def complete(self, system, messages, tools, max_tokens, timeout):
+                turn = sum(m["role"] == "assistant" for m in messages)
+                question = json.loads(messages[0]["content"].rsplit("\n", 1)[1])["task_id"]
+                read[question] = [m["content"] for m in messages if m["role"] == "tool"]
+                return runner_adapters.Reply("", [runner_adapters.ToolCall(f"local-{turn}", *calls[turn])], 1, 1)
+
+        config = RunConfig(cohort="cohort", out=f"data/runs/{len(calls)}", split=None, per_family=None, workers=1,
+                           max_tool_calls=limit)
+        with working_directory(self.root), patch.dict(os.environ, SYNTHICU_SCORER_TOKEN=self.SCORER_FIXTURE):
+            report = asyncio.run(run_agent(config, model_factory=Reader))
+            rows = json.loads(Path(config.out, "private/scoring.json").read_text())["results"]
+        return {row["task_id"]: (read[row["task_id"]], row["reward"]) for row in rows}, report["family"]["all"]
+
+    def test_the_model_reads_the_same_text(self):
+        """A result that is too long keeps its newest rows and says how to get the others. One that fits is not touched."""
+        served = []
+        real_step = adapter.Harness.step
+
+        def step(*args):
+            served.append(real_step(*args))
+            return served[-1]
+
+        with patch.object(adapter.Harness, "step", step):
+            kit, _ = self.through_the_kit([self.ALL_ROWS, self.LATEST_ROWS, self.ANSWER], 40)
+        runner, _ = self.through_the_runner([self.ALL_ROWS, self.LATEST_ROWS, self.ANSWER], 40)
+        for question, newest in self.last.items():
+            with self.subTest(question=question):
+                (long, short, _), score = kit[question]
+                self.assertEqual([without_row_names(t) for t in (long, short)], [without_row_names(t) for t in runner[question][0]])
+                self.assertEqual((score.value, runner[question][1]), (1.0, 1.0))
+                self.assertLessEqual(len(long), server.MAX_OBS_CHARS)
+                rows, = [item["rows"] for item in json.loads(long)["items"]]
+                self.assertEqual(rows[-1]["event_time"], newest + "Z")
+                self.assertGreater(json.loads(long)["observation_truncation"]["rows_omitted"], 0)
+                self.assertIn(short, [reply["observation_text"] for reply in served])
+
+    def test_a_result_that_cannot_be_shortened_leaves_the_question_without_a_score(self):
+        """The question ends with a named reason and is left out of the mean. The other question is asked and scored."""
+        real_call = server.call_tool
+
+        def call_tool(view, name, arguments, **more):
+            if view.as_of < pd.Timestamp(self.last["second"]):
+                return {"window": {}, "rows": [{"row_id": "invented", "event_time": self.last["first"], "values": list(range(15000))}]}
+            return real_call(view, name, arguments, **more)
+
+        with patch.object(server, "call_tool", call_tool):
+            kit, log = self.through_the_kit([self.LATEST_ROWS, self.ANSWER], 40)
+            runner, report = self.through_the_runner([self.LATEST_ROWS, self.ANSWER], 40)
+        read, score = kit["first"]
+        self.assertEqual((read, score.reason, score.metadata), ([], "observation_limit", {"submitted": False}))
+        self.assertTrue(math.isnan(score.value))
+        self.assertEqual([sample.error for sample in log.samples], [None, None])
+        self.assertEqual(kit["second"][1].value, 1.0)
+        result, = log.results.scores
+        self.assertEqual((result.metrics["mean"].value, result.scored_samples, result.unscored_samples), (1.0, 1, 1))
+        self.assertEqual({question: reward for question, (_, reward) in runner.items()}, {"first": None, "second": 1.0})
+        self.assertEqual((report["mean_reward"], report["scored_n"], report["unscored_n"]), (100.0, 1, 1))
+
+    def test_the_limit_on_calls_is_the_same(self):
+        """40 calls and as many turns, and the submission is one of the calls."""
+        for builder in (adapter.build_task, adapter.synthicu_practice):
+            default = inspect.signature(builder).parameters
+            self.assertEqual((default["budget"].default, default["max_turns"].default),
+                             (RunConfig().max_tool_calls, RunConfig().max_turns))
+        calls = [self.LATEST_ROWS] * 2 + [self.ANSWER]
+        kit, _ = self.through_the_kit(calls, 3)
+        runner, _ = self.through_the_runner(calls, 3)
+        self.assertEqual([(kit[question][1].value, runner[question][1]) for question in self.last], [(1.0, 1.0)] * 2)
+
+    def test_the_two_differences_that_the_page_names(self):
+        """Past the limit on calls only the kit takes an answer. After a malformed submission only the runner does."""
+        for name, calls, limit, rewards in (
+                ("past the limit", [self.LATEST_ROWS] * 3 + [self.ANSWER], 3, (1.0, 0.0)),
+                ("malformed first", [("submit_answer", {"value": 73.0}), self.ANSWER], 40, (0.0, 1.0))):
+            with self.subTest(name):
+                kit, _ = self.through_the_kit(calls, limit)
+                runner, _ = self.through_the_runner(calls, limit)
+                for question in self.last:
+                    read, score = kit[question]
+                    self.assertEqual((score.value, runner[question][1]), rewards)
+                    self.assertLess(sum('"tool":"get_vitals"' in text for text in read), 3)  # the last call is kept for the answer
+
 
 if __name__ == "__main__":
     unittest.main()

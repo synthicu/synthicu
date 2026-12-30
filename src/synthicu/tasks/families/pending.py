@@ -2,7 +2,7 @@
 
 The answer is the sorted list of distinct order keys. Items with nothing pending are not generated (no empty gold).
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

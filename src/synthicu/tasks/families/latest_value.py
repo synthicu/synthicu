@@ -1,11 +1,12 @@
 """Family 1, latest value: the latest valid charted value of an item at T.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
 
-from synthicu.tasks.common import Question, Solution, ViewAt, decimals, gold_from_values, item_history_tags, item_table, latest_valid, rnd, row_tags, txt, value_tolerance
+from synthicu.tasks.common import Question, Solution, ViewAt, decimals, gold_from_values, item_history_tags, item_table, latest_valid, reported_limit, rnd, row_tags, txt, value_tolerance
+from synthicu.tasks.schema import LIMIT_TAGS
 from synthicu.tasks.templates import LATEST_ENUM
 
 
@@ -20,6 +21,8 @@ def solve(q: Question, view_at: ViewAt) -> Solution | None:
     prov = [txt(lv.row["row_id"])]
     if q.key in LATEST_ENUM:
         return Solution("enum", gold_from_values(lv.value, [], [], None), prov, sorted(tags))
+    if limit := reported_limit(lv.row["value_text"]):
+        tags.add(LIMIT_TAGS[limit[0]])
     d = decimals(q.key)
     value = rnd(lv.value, d)
     alts, reasons = [], []

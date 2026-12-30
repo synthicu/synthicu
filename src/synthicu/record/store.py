@@ -1,8 +1,8 @@
-"""Cohort storage for visible tables. Oracle tables are handled by synthicu.oracle (firewall).
+"""Cohort storage for visible tables.
 
 Also the cohort manifest: one writer, a reader that checks it. They
-sit here, not in the generator, so a command that only touches the visible export loads neither
-the generator nor synthicu.oracle.
+sit here, not in the generator, so a command that only touches the visible export does not load
+the generator.
 """
 
 from __future__ import annotations
@@ -13,12 +13,14 @@ import os
 import secrets
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterable
 
 import pandas as pd
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from synthicu import LABEL, schema
+from synthicu import LABEL, ChartSetError, schema
 
 MANIFEST_NAME = "manifest.json"
 LABEL_KEY = b"label"  # the schema metadata key of every Parquet file of a cohort
@@ -117,6 +119,71 @@ def record_dictionary_hash(cohort_path: str | Path, dictionary_file: str | Path,
     return True
 
 
+def table_files(root: str | Path) -> dict[str, Path]:
+    """The Parquet file of each visible table of a cohort folder. A folder without one of them stops with its name:
+    read as an empty table it would only look like a worse agent."""
+    root = Path(root)
+    files = {t: root / "visible" / f"{t}.parquet" for t in schema.VISIBLE_TABLES}
+    if not (root / "visible").is_dir():
+        if (root / files["admissions"].name).is_file():
+            raise ChartSetError(f"{root} holds the tables themselves. Use the folder above it, {root.parent}.")
+        raise ChartSetError(f"No charts in {root}: it has no visible/ folder.")
+    missing = [f"visible/{f.name}" for f in files.values() if not f.is_file()]
+    if missing:
+        more = f" and {len(missing) - 5} more" if len(missing) > 5 else ""
+        raise ChartSetError(f"The charts in {root} are not whole. Missing: {', '.join(missing[:5])}{more}. "
+                            "Restore the complete set first.")
+    return files
+
+
+def check_same_set(cohort_path: str | Path, items: Iterable, tasks_path: str | Path | None = None) -> None:
+    """Stop when questions were not made from these charts.
+
+    Practice sets share stay numbers, question ids and many times, so none of these can tell. Each question names the
+    chart rows that its key rests on. Here every one of them must exist and have been available at the time of the
+    question, and the stay must exist. A name that is not a row of the question's own stay tells nothing and is passed
+    over. Only three columns of each table are read. A stay that is the same in both sets passes, and its score is
+    right with either."""
+    root, items = Path(cohort_path), list(items)
+    needs = {it.task_id: [r for r in it.provenance_row_ids if str(r).startswith(f"{it.stay_id}-")] for it in items}
+    wanted = pa.array(sorted({r for rows in needs.values() for r in rows}), pa.string())
+    available: dict[str, pd.Timestamp] = {}
+    stays: set[str] = set()
+    for name, file in table_files(root).items():
+        rows = pq.read_table(file, columns=["row_id", "stay_id", "available_time"])
+        if name == "admissions":
+            stays = set(rows["stay_id"].to_pylist())
+        rows = rows.filter(pc.is_in(rows["row_id"].cast(pa.string()), value_set=wanted)).to_pandas()
+        available.update(zip(rows["row_id"], pd.to_datetime(rows["available_time"])))
+    for it in items:
+        asked = pd.Timestamp(it.as_of)
+        asked = asked.tz_convert("UTC").tz_localize(None) if asked.tzinfo is not None else asked
+        if it.stay_id not in stays or not all(r in available and available[r] <= asked for r in needs[it.task_id]):
+            origin = _set_with(items, root, tasks_path)
+            if origin is not None:
+                raise ChartSetError(f"Questions came from {origin.name}, charts from {root.resolve().name}. Use {origin} for both.")
+            raise ChartSetError(f"The questions do not belong to the charts in {root}: {it.task_id} rests on a record "
+                                "that they do not hold. Use the questions and the charts of one set.")
+
+
+def _set_with(items: list, root: Path, tasks_path: str | Path | None) -> Path | None:
+    """The set that holds all these questions: the folder of the question file, or one beside the charts."""
+    asked = {it.task_id: (it.as_of, it.prompt) for it in items}
+    beside = sorted(p for p in root.parent.iterdir() if p.is_dir())
+    for folder in ([Path(tasks_path).parent] if tasks_path is not None else []) + beside:
+        file = folder / "tasks.jsonl"
+        if folder.resolve() == root.resolve() or not (folder / "visible").is_dir() or not file.is_file():
+            continue
+        try:
+            with file.open(encoding="utf-8") as fh:
+                there = {d["task_id"]: (d["as_of"], d["prompt"]) for d in map(json.loads, filter(str.strip, fh))}
+        except (OSError, ValueError, KeyError, TypeError):  # not a set of ours: it only means no name to give
+            continue
+        if all(there.get(tid) == q for tid, q in asked.items()):
+            return folder
+    return None
+
+
 @dataclass
 class StayRecord:
     """Every visible-table row of one stay, including rows not yet available at any given T.
@@ -183,12 +250,12 @@ class Cohort:
         write_manifest(root, self.manifest)
 
     @classmethod
-    def load(cls, path: str | Path) -> "Cohort":
+    def load(cls, path: str | Path, *, whole: bool = True) -> "Cohort":
+        """The cohort in a folder. It stops when a table is missing (`table_files`). With whole=False a missing table
+        reads as an empty one, for a report that says itself what it lacks."""
         root = Path(path)
-        tables = {}
-        for t in schema.VISIBLE_TABLES:
-            f = root / "visible" / f"{t}.parquet"
-            tables[t] = pd.read_parquet(f) if f.exists() else schema.empty(t)
+        files = table_files(root) if whole else {t: root / "visible" / f"{t}.parquet" for t in schema.VISIBLE_TABLES}
+        tables = {t: pd.read_parquet(f) if f.exists() else schema.empty(t) for t, f in files.items()}
         manifest_file = root / MANIFEST_NAME
         manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
         return cls(tables, manifest)

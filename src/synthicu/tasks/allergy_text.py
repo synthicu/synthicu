@@ -1,4 +1,4 @@
-"""Two chart-record allergy questions. Synthetic data. Clinically unreviewed."""
+"""Two chart-record allergy questions. Synthetic data. Clinician-designed."""
 
 from synthicu import LABEL
 from synthicu.tasks.common import Question

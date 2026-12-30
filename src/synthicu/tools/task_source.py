@@ -5,7 +5,7 @@ implementation later (for example a source built from tasks.jsonl and synthicu.t
 The server never reads gold itself: it asks the source for the agent-visible part of an item
 (TaskItem.public()) and hands responses to `score`, which returns a reward in [0, 1].
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

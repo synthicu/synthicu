@@ -1,6 +1,6 @@
 """Public capability broker for the deterministic expert reader.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 
 The caller owns the episode and credentials. Only whitelisted public tool
 observations cross the worker pipe. Scoring is a separate caller operation after

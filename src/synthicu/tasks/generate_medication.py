@@ -16,7 +16,7 @@ Per stay, deterministic for a seed:
 
 Gold always comes from `families.solve` on the view at T.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

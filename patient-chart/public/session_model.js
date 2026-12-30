@@ -4,7 +4,7 @@ export const KINDS = {
   diagnostic_order: "Diagnostic order",
   medication_order: "Medication order",
 };
-export const DISCLAIMER = "Synthetic data. Clinically unreviewed.";
+export const DISCLAIMER = "Synthetic data. Clinician-designed.";
 // Match Python's len(str): code points, not UTF-16 units or grapheme clusters.
 // Do not normalize text: combining marks and supplementary characters survive.
 export const RECOVERY_JSON_LIMIT = 2000000;

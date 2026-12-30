@@ -1,4 +1,4 @@
-"""Deterministic chart reader. Synthetic data. Clinically unreviewed.
+"""Deterministic chart reader. Synthetic data. Clinician-designed.
 
 Only ``read(public_task, call)`` and JSON public tool observations enter the policy.
 Run this file with Python -I -S for the pipe worker. The worker installs an audit
@@ -27,7 +27,7 @@ import re
 import sys
 
 
-LABEL = "Synthetic data. Clinically unreviewed."
+LABEL = "Synthetic data. Clinician-designed."
 HOUR = 3600.0
 DAY = 24 * HOUR
 READ_TOOLS = frozenset({
@@ -609,7 +609,7 @@ def sofa(c, version=1, component=None):
         clean = [number(r) for r in maps if r["row_id"] not in suspect]
         if val == 1 and not any(v < 70 for v in clean):
             flags["cardiovascular"] = True
-            c.evidence.append({"judgement": "A13 isolated arterial MAP drop", "rows": sorted(suspect)})
+            c.evidence.append({"judgement": "isolated arterial MAP drop", "rows": sorted(suspect)})
 
     # Assessability follows hypnosis and the charted T, not the stay's diagnosis.
     allgcs = c.series("gcs_total")

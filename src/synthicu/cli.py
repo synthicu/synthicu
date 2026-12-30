@@ -6,7 +6,12 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import threading
+import time
+from contextlib import contextmanager
 from pathlib import Path
+
+from synthicu import ChartSetError
 
 # One fixed line for a command whose module the public tree leaves out (it holds the minimum code to run the suite).
 NOT_PUBLIC = "this command is not part of the public release"
@@ -21,8 +26,53 @@ def require_module(name: str) -> None:
         raise SystemExit(NOT_PUBLIC)
 
 
+def say(text: str) -> None:
+    """A line for the person who waits. It goes to stderr at once, so what a script reads from stdout stays as it is."""
+    print(text, file=sys.stderr, flush=True)
+
+
+@contextmanager
+def still_working(every: float = 30.0):
+    """Say now and then that the work goes on."""
+    start, over = time.monotonic(), threading.Event()
+
+    def tell() -> None:
+        while not over.wait(every):
+            say(f"Still working, {time.monotonic() - start:.0f} seconds so far.")
+
+    teller = threading.Thread(target=tell, daemon=True)
+    teller.start()
+    try:
+        yield
+    finally:
+        over.set()
+        teller.join()  # so no such line comes after the end
+
+
+def say_how_long(stay_id: str, stay) -> None:
+    """Say at once that the chart is being made, and then how long that takes on this computer.
+
+    Nearly all of the time goes into the answers of each hour. An hour of one practice stay costs seven times as much as
+    an hour of another, so the length of the stay does not tell. The middle hour is made once for the clock alone.
+    """
+    from synthicu.viewer.build import _precompute_answers, hour_grid
+
+    hours = hour_grid(stay)
+    say(f"Making the chart of {stay_id}, which has {len(hours)} hourly views.")
+    start, middle = time.monotonic(), len(hours) // 2
+    _precompute_answers(stay, hours[middle:middle + 1], None)
+    say(f"That takes about {max(1, round((time.monotonic() - start) * len(hours) / 60))} min on this computer.")
+
+
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="synthicu", description="Synthetic ICU EHR. Synthetic data. Clinically unreviewed.")
+    try:
+        return _main(argv)
+    except ChartSetError as exc:  # one line that names the file or the two sets, and no traceback
+        raise SystemExit(str(exc)) from None
+
+
+def _main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="synthicu", description="Synthetic ICU EHR. Synthetic data. Clinician-designed.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     ck = sub.add_parser("selfcheck", help="compare the installed environment with a dependency lock")
@@ -41,22 +91,23 @@ def main(argv: list[str] | None = None) -> int:
 
     tk = sub.add_parser("tasks", help="generate task items")
     tk.add_argument("--cohort", default="data/v0")
-    tk.add_argument("--out", default="data/v0/tasks.jsonl")
+    tk.add_argument("--out", default=None, help="default: tasks.jsonl in the cohort folder")
     tk.add_argument("--update-per-stay", type=int, default=1, help="target update items per stay (positive integer)")
     tk.add_argument("--revision-per-stay", type=int, default=1, help="target revision items per stay (positive integer)")
     tk.add_argument("--seed", type=int, default=20261007)
 
     sc = sub.add_parser("score", help="score responses against task gold")
     sc.add_argument("--tasks", required=True)
-    sc.add_argument("--responses", required=True)
+    sc.add_argument("--responses", required=True,
+                    help="one JSON object a line: task_id, answer, boundary_flag. A question in --tasks without a line scores 0")
 
     bl = sub.add_parser("baselines", help="run the baseline agents and print scores")
     bl.add_argument("--cohort", default="data/v0")
-    bl.add_argument("--tasks", default="data/v0/tasks.jsonl")
+    bl.add_argument("--tasks", default=None, help="default: tasks.jsonl in the cohort folder")
 
     fx = sub.add_parser("export-fhir", help="write FHIR R4 bundles")
     fx.add_argument("--cohort", default="data/v0")
-    fx.add_argument("--out", default="data/v0/fhir")
+    fx.add_argument("--out", required=True)
     fx.add_argument("--as-of", default=None)
     fx.add_argument("--no-validate", action="store_true",
                     help="skip FHIR R4B model validation (validation is enabled by default)")
@@ -64,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     dc = sub.add_parser("dictionary", help="write the display dictionary for the visible tables (static; no regeneration)")
     dc_target = dc.add_mutually_exclusive_group(required=True)
     dc_target.add_argument("--cohort", default=None,
-                           help="write <cohort>/visible/dictionary.json and set its sha256 in the cohort's manifest")
+                           help="write <cohort>/visible/dictionary.json and set its sha256 in the cohort's manifest, if the manifest lists hashes")
     dc_target.add_argument("--out", default=None, help="write to this file")
 
     vw = sub.add_parser("viewer", help="write a single-file HTML viewer for one stay")
@@ -72,9 +123,19 @@ def main(argv: list[str] | None = None) -> int:
     vw.add_argument("--stay", required=True)
     vw.add_argument("--out", required=True)
     vw.add_argument("--with-oracle", action="store_true")
+    vw.add_argument("--with-answers", action="store_true",
+                    help="add what our rules answer at every hour: a minute for a short stay, 40 for one of three weeks")
 
-    sv = sub.add_parser("serve", help="run the HTTP server")
-    sv.add_argument("--cohort", default="data/v0")
+    sv = sub.add_parser("serve", help="run the HTTP server", formatter_class=argparse.RawDescriptionHelpFormatter, description=(
+        "Give your own program the chart tools, the questions and the scores over HTTP.\n\n"
+        "1. Set SYNTHICU_SCORER_TOKEN to a word of your own and start the server. /docs on it lists every request.\n"
+        "2. POST /env/reset with the header X-Scorer-Token and {\"task_id\": \"S00001-LV-01\"} gives the question and an agent_token.\n"
+        "3. POST /env/step with the header X-Episode-Token: <agent_token> and {\"episode_id\", \"name\", \"arguments\"} calls a tool.\n"
+        "   GET /agent/tools lists them. Only submit_answer ends the question: when `remaining` is 0, ask for the answer once and stop.\n"
+        "   Give the model `observation`, which can hold 150,000 characters. `observation_text` is cut at 24,000 and loses the newest rows.\n"
+        "4. GET /env/state/<episode_id> with X-Scorer-Token gives the reward.\n\n"
+        "Give a model the agent_token only: never the scorer token and never the cohort folder, which holds the answers."))
+    sv.add_argument("--cohort", default="data/v0", help="default: data/v0")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
 
@@ -140,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "tasks":
         from synthicu.tasks.generate import generate_tasks
 
-        generate_tasks(cohort_path=args.cohort, out=args.out, seed=args.seed,
+        generate_tasks(cohort_path=args.cohort, out=args.out or Path(args.cohort) / "tasks.jsonl", seed=args.seed,
                        update_per_stay=args.update_per_stay, revision_per_stay=args.revision_per_stay)
     elif args.cmd == "score":
         from synthicu.tasks.score import score_files
@@ -149,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "baselines":
         from synthicu.tasks.baselines import run_baselines
 
-        print(run_baselines(args.cohort, args.tasks))
+        print(run_baselines(args.cohort, args.tasks or Path(args.cohort) / "tasks.jsonl"))
     elif args.cmd == "export-fhir":
         from synthicu.export.fhir import FHIRValidationDependencyError, export_cohort
 
@@ -199,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
             if resolved == cohort_dictionary_path(cohort) and (cohort / "manifest.json").exists():
                 # The file is a cohort's own dictionary, and --out does not touch the manifest that hashes it.
                 print(f"note: manifest.json in {cohort} was not updated. Use `synthicu dictionary --cohort {cohort}` "
-                      "to write a cohort's dictionary and keep its sha256 in step.", file=sys.stderr)
+                      "to write a cohort's dictionary and keep its sha256 in step, if the manifest lists hashes.", file=sys.stderr)
     elif args.cmd == "profile":
         require_module("synthicu.calibration.profile")
         from synthicu.calibration.profile import run_profile
@@ -238,9 +299,23 @@ def main(argv: list[str] | None = None) -> int:
         env["PYTHONPATH"] = os.pathsep.join(x for x in (package_root, env.get("PYTHONPATH")) if x)
         return subprocess.run(child, env=env, check=False).returncode
     elif args.cmd == "viewer":
-        from synthicu.viewer.build import build_viewer
+        if args.with_oracle:
+            require_module("synthicu.devtools.overlay")
+            import subprocess
 
-        build_viewer(cohort_path=args.cohort, stay_id=args.stay, out=args.out, with_oracle=args.with_oracle)
+            return subprocess.run([sys.executable, "-m", "synthicu.devtools.overlay", "--cohort", str(args.cohort),
+                                   "--stay", args.stay, "--out", str(args.out)], check=False).returncode
+        from synthicu.record.store import Cohort
+        from synthicu.viewer.build import build_viewer_from_cohort
+
+        cohort = Cohort.load(args.cohort)
+        if args.with_answers:
+            with still_working():
+                say_how_long(args.stay, cohort.stay(args.stay))
+                build_viewer_from_cohort(cohort, args.stay, args.out)
+        else:
+            build_viewer_from_cohort(cohort, args.stay, args.out, answers=False)
+        say(f"Done. Open {args.out} in a web browser.")
     elif args.cmd == "serve":
         from synthicu.tools.server import serve
 

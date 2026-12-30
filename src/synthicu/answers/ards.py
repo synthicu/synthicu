@@ -2,7 +2,7 @@
 
 Source: the Berlin definition (ARDS Definition Task Force 2012) and the global definition (Matthay 2024), read for
 their criteria and their ambiguities. The choices this build makes are listed below. Synthetic data.
-Clinically unreviewed.
+Clinician-designed.
 
 - Oxygenation: the latest arterial gas in (T - 24 h, T] with a FiO2 charted in the hour before it (as `pf_ratio`
   reads it), with the device and the end-expiratory pressure of the gas's minute: the latest PEEP, CPAP or NIV EPAP

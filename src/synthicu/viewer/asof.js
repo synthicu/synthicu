@@ -1,9 +1,9 @@
-/* synthicu viewer: the record as it stood at time T. Synthetic data. Clinically unreviewed.
+/* synthicu viewer: the record as it stood at time T. Synthetic data. Clinician-designed.
 
    A line-for-line port of synthicu.record.view (make_view, StayView.table, StayView.pending,
    StayView.series).
 
-   - a row is visible at T if available_time <= T (a missing available_time is never visible);
+   - check filing and actual clocks before supersession;
    - a visible row is superseded at T if another visible row names it in supersedes_row_id;
      `current` holds only rows not superseded at T, `visible` holds every visible version;
    - columns in futureMask are set to null where they fall after T;
@@ -42,6 +42,8 @@
     return {
       tables: tables,
       order: payload.table_order.slice(),
+      dependencies: payload.dependencies,
+      actualStarts: payload.actual_starts,
       futureMask: payload.future_mask || {},
       invalid: (payload.invalid_statuses || []).slice(),
       baseMs: payload.base_ms,
@@ -49,12 +51,16 @@
     };
   }
 
-  function at(rows, maskCols, T, name) {
+  function at(rows, maskCols, T, rules, starts) {
     var vis = [];
     var i, r;
     for (i = 0; i < rows.length; i++) {
       r = rows[i];
-      if (!isNull(r.available_time) && r.available_time <= T) vis.push(r);
+      if (!isNull(r.available_time) && r.available_time <= T) {
+        if (!isNull(r.event_time) && r.event_time > T) continue;
+        if (starts.some(function (key) { return !isNull(r[key]) && r[key] > T; })) continue;
+        vis.push(r);
+      }
     }
     var superseding = new Set();
     for (i = 0; i < vis.length; i++) {
@@ -65,21 +71,16 @@
     var superseded = new Set();
     for (i = 0; i < vis.length; i++) {
       r = vis[i];
-      // Same rules as record/view.py: a future cancellation must not show through the order
-      // status, and a running infusion's total dose, or a running bag additive's dose, must not reveal its masked end time.
-      if (name === "orders" && r.status === "cancelled" && !isNull(r.cancelled_time) && r.cancelled_time > T) {
-        r = Object.assign({}, r, { status: "final" });
-      }
-      if (name === "medication_administrations" && !isNull(r.end_time) && r.end_time > T && (!isNull(r.rate) || r.route === "iv_additive")) {
-        r = Object.assign({}, r, { dose: null });
-      }
-      if (name === "prescriptions" && !isNull(r.stop_time) && r.stop_time > T) {
-        r = Object.assign({}, r, { stop_reason: null });
-      }
       if (maskCols.length) {
         var copy = null;
         for (var c = 0; c < maskCols.length; c++) {
           var v = r[maskCols[c]];
+          var rule = rules[maskCols[c]];
+          if (rule && (isNull(v) ? rule.require_time : v > T) &&
+              (isNull(rule.match) || r[rule.field] === rule.match)) {
+            if (copy === null) copy = Object.assign({}, r);
+            copy[rule.field] = rule.replacement || null;
+          }
           if (!isNull(v) && v > T) {
             if (copy === null) copy = Object.assign({}, r);
             copy[maskCols[c]] = null;
@@ -100,7 +101,8 @@
     var superseded = {};
     for (var i = 0; i < store.order.length; i++) {
       var name = store.order[i];
-      var res = at(store.tables[name], store.futureMask[name] || [], T, name);
+      var res = at(store.tables[name], store.futureMask[name] || [], T, store.dependencies[name] || {},
+                   store.actualStarts[name] || []);
       current[name] = res.current;
       visible[name] = res.visible;
       superseded[name] = res.superseded;

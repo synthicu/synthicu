@@ -1,16 +1,15 @@
-"""Single-file HTML viewer for one stay. Synthetic data. Clinically unreviewed.
+"""Single-file HTML viewer for one stay. Synthetic data. Clinician-designed.
 
 The page embeds every visible-table row of the stay with its event and available times and
 reproduces synthicu.record.view in JavaScript (asof.js), so the as-of slider shows the record
-exactly as an agent would see it at T. Codified answers are precomputed here at every slider
+at T. With answers=True, codified answers are precomputed here at every slider
 hour with synthicu.answers.registry.REGISTRY; an answer whose import or function fails is shown
 as "not available".
 
 The file holds the whole stay, including rows that become visible only later. It is a tool for
 people. Never give it to an agent as context.
 
-This module never imports synthicu.oracle. The oracle overlay arrives as plain data through
-build_viewer_from_cohort(overlay=...), normally from synthicu.devtools.overlay.
+build_viewer_from_cohort(overlay=...) takes a layer that a developer's tool draws over the page. The package has none.
 """
 
 from __future__ import annotations
@@ -40,33 +39,23 @@ _MAX_SAFE_INTEGER = 2**53 - 1
 # ----------------------------------------------------------------------------- public API
 
 
-def build_viewer(cohort_path: str | Path, stay_id: str, out: str | Path, with_oracle: bool = False) -> Path:
-    """Write the viewer for one stay of a saved cohort. with_oracle adds the developer overlay, or stops with NOT_PUBLIC without it."""
-    cohort = Cohort.load(cohort_path)
-    overlay = None
-    if with_oracle:
-        # Developer path only: devtools reads the oracle tables and hands over plain data.
-        from synthicu.cli import require_module
-
-        require_module("synthicu.devtools.overlay")  # the public tree leaves the overlay out: one fixed line
-        from synthicu.devtools.overlay import load_overlay
-
-        overlay = load_overlay(cohort_path, stay_id)
-    return build_viewer_from_cohort(cohort, stay_id, out, overlay=overlay)
+def build_viewer(cohort_path: str | Path, stay_id: str, out: str | Path) -> Path:
+    """Write the viewer for one stay of a saved cohort."""
+    return build_viewer_from_cohort(Cohort.load(cohort_path), stay_id, out)
 
 
 def build_viewer_from_cohort(
     cohort: Cohort,
     stay_id: str,
     out: str | Path,
-    overlay: Mapping[str, Any] | None = None,
+    overlay: Any = None,
     *,
     registry: Mapping[str, Any] | None = None,
     answers: bool = True,
 ) -> Path:
     """Write the viewer for one stay of an in-memory cohort.
 
-    overlay: plain oracle data from synthicu.devtools.overlay.load_overlay, or None (default).
+    overlay: a developer's layer, with times() and encode(axis), or None (default).
     registry: answer registry to use instead of synthicu.answers.registry.REGISTRY (tests).
     answers: False skips the codified-answer precomputation.
     """
@@ -79,7 +68,7 @@ def build_viewer_from_cohort(
 
 def render_html(
     stay: StayRecord,
-    overlay: Mapping[str, Any] | None = None,
+    overlay: Any = None,
     *,
     registry: Mapping[str, Any] | None = None,
     answers: bool = True,
@@ -188,10 +177,14 @@ def _last_available(stay: StayRecord) -> pd.Timestamp:
 
 
 def hour_grid(stay: StayRecord) -> pd.DatetimeIndex:
-    """Slider times: every hour from the first whole hour at or after admission to the end of the record."""
-    start = stay.admit_time.ceil("h")
-    end = max(_last_available(stay), start).ceil("h")
-    return pd.date_range(start, end, freq="h")
+    """Slider times: every hour from the first whole hour at or after admission to the last note of a patient who has left.
+    A stay with no discharge on file ends with its last row."""
+    start, gone = stay.admit_time.ceil("h"), stay.tables.get("discharges")
+    if gone is None or gone.empty:
+        end = _last_available(stay)
+    else:
+        end = max(t for t in (gone["available_time"].max(), stay.tables["notes"]["available_time"].max()) if pd.notna(t))
+    return pd.date_range(start, max(end, start).ceil("h"), freq="h")
 
 
 def _make_axis(stay: StayRecord, hours: pd.DatetimeIndex, extra_ns: list[int]) -> TimeAxis:
@@ -437,73 +430,6 @@ def _precompute_answers(stay: StayRecord, hours: pd.DatetimeIndex, registry: Map
 # ----------------------------------------------------------------------------- overlay
 
 
-def _records(x: Any) -> list[dict]:
-    if x is None:
-        return []
-    if isinstance(x, pd.DataFrame):
-        return x.to_dict(orient="records")
-    if isinstance(x, Mapping):
-        return [dict(x)]
-    return [dict(r) for r in x]
-
-
-def _has_time(v: Any) -> bool:
-    return v is not None and (isinstance(v, str) or not pd.isna(v))
-
-
-def _overlay_times(overlay: Mapping[str, Any]) -> list[int]:
-    out = []
-    for key, col in (("truth", "time"), ("latent", "time"), ("outcome", "outcome_time")):
-        for r in _records(overlay.get(key)):
-            v = r.get(col)
-            if _has_time(v):
-                out.append(_ns(v))
-    return out
-
-
-def _encode_overlay(overlay: Mapping[str, Any], axis: TimeAxis) -> dict:
-    truth: dict[str, list] = {}
-    for r in _records(overlay.get("truth")):
-        t, v = axis.enc(r.get("time")), _num(r.get("value"))
-        if t is None or v is None:
-            continue
-        truth.setdefault(str(r.get("item_key")), []).append([t, _num(round(v, 4))])
-    for pts in truth.values():
-        pts.sort(key=lambda p: p[0])
-    latent_rows = sorted((r for r in _records(overlay.get("latent")) if _has_time(r.get("time"))), key=lambda r: _ns(r["time"]))
-    latent = {
-        "time": [axis.enc(r.get("time")) for r in latent_rows],
-        "phase": [None if r.get("phase") is None or pd.isna(r.get("phase")) else str(r.get("phase")) for r in latent_rows],
-    }
-    for k in ("I", "C", "R", "K", "P", "N", "M"):
-        latent[k] = [_num(r.get(k)) for r in latent_rows]
-    mess = []
-    for r in _records(overlay.get("mess")):
-        ids = r.get("row_ids")
-        ids = [] if ids is None or (not isinstance(ids, (list, tuple)) and pd.isna(ids)) else ids
-        if isinstance(ids, str):
-            ids = [i for i in re.split(r"[;,]", ids) if i]
-        mess.append(
-            {
-                "mess_id": _plain(r.get("mess_id")),
-                "mess_type": _plain(r.get("mess_type")),
-                "table": _plain(r.get("table")),
-                "row_ids": [str(i) for i in ids],
-                "true_value": _plain(r.get("true_value")),
-                "charted_value": _plain(r.get("charted_value")),
-                "flagged_in_chart": _plain(r.get("flagged_in_chart")),
-                "detail": _plain(r.get("detail")),
-            }
-        )
-    outcome = _records(overlay.get("outcome"))
-    outcome = outcome[0] if outcome else None
-    if outcome is not None:
-        outcome = {k: (axis.enc(v) if k == "outcome_time" else _plain(v)) for k, v in outcome.items()}
-    params = _records(overlay.get("params"))
-    params = _plain(params[0]) if params else None
-    return {"truth": truth, "latent": latent, "mess": mess, "outcome": outcome, "params": params}
-
-
 # ----------------------------------------------------------------------------- payload and page
 
 
@@ -528,13 +454,13 @@ def _dictionary() -> dict:
 
 def build_payload(
     stay: StayRecord,
-    overlay: Mapping[str, Any] | None = None,
+    overlay: Any = None,
     *,
     registry: Mapping[str, Any] | None = None,
     answers: bool = True,
 ) -> dict:
     hours = hour_grid(stay)
-    axis = _make_axis(stay, hours, _overlay_times(overlay) if overlay is not None else [])
+    axis = _make_axis(stay, hours, overlay.times() if overlay is not None else [])
     payload: dict[str, Any] = {
         "label": LABEL,
         "version": PAYLOAD_VERSION,
@@ -547,12 +473,14 @@ def build_payload(
         "admit": axis.enc(stay.admit_time),
         "hours": [axis.enc(t) for t in hours],
         "table_order": list(schema.VISIBLE_TABLES),
+        "dependencies": schema.DEPENDENCIES,
+        "actual_starts": schema.ACTUAL_STARTS,
         "future_mask": {k: list(v) for k, v in schema.FUTURE_MASK.items()},
         "invalid_statuses": list(schema.INVALID_STATUSES),
         "tables": {name: _encode_table(stay.tables[name], name, axis) for name in schema.VISIBLE_TABLES},
         "dict": _dictionary(),
         "answers": _precompute_answers(stay, hours, registry) if answers else _no_answers("not computed for this file"),
-        "overlay": _encode_overlay(overlay, axis) if overlay is not None else None,
+        "overlay": overlay.encode(axis) if overlay is not None else None,
     }
     return payload
 

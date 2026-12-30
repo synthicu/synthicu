@@ -1,4 +1,4 @@
-"""Prescription state from an already masked view. Synthetic data. Clinically unreviewed."""
+"""Prescription state from an already masked view. Synthetic data. Clinician-designed."""
 
 from __future__ import annotations
 
@@ -95,7 +95,7 @@ DAY = pd.Timedelta(hours=24)
 
 
 def round_settings() -> dict:
-    """The drug-round settings: the round map, the drug maps and the late limits.
+    """The drug-round settings: the round map and the drug maps.
 
     The round times are ward policy, the same for every stay, so the tools read them from `tools.drug_rounds`.
     """
@@ -225,8 +225,8 @@ def course_due_fields(view: StayView) -> dict[str, dict]:
     as_of (null without a first giving to anchor the course).
 
     The next due time is an intention known at as_of, like a planned end: it reads only the anchor, the
-    schedule and the interval, never a later giving, omission or stop. A prescription whose planned end has been
-    reached is completed and has none, whatever its schedule says."""
+    schedule and the interval, never a later giving, omission or stop. A dose at or beyond the current
+    prescription’s planned end is outside that prescription."""
     t = view.as_of
     holds = holds_by_prescription(view)
     out: dict[str, dict] = {}
@@ -236,6 +236,10 @@ def course_due_fields(view: StayView) -> dict[str, dict]:
         if current is not None and prescription_state(current, holds.get(str(current["row_id"]), []), t) not in ("active", "on_hold"):
             current = None
         nxt = next((d for d in due if d > t), None) if current is not None and not is_na(c.anchor) else None
+        if nxt is not None:
+            end = current.get("planned_end_time")
+            if not is_na(end) and nxt >= end:
+                nxt = None
         for r in c.rows:
             stop, planned = r.get("stop_time"), r.get("planned_end_time")
             mine = [d for d in due if t - DAY < d <= t and r["start_time"] <= d and (is_na(stop) or d < stop)

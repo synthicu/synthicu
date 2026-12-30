@@ -47,25 +47,6 @@ ANALYTIC_CV: dict[str, float] = {
     "gas_pao2": 0.02,
     "gas_lactate": 0.03,
 }
-# Desirable imprecision I% of the Ricos biological-variation database: kept for reference only; not used.
-QUALITY_TARGET_CV: dict[str, float] = {
-    "creatinine": 0.0298,
-    "bilirubin": 0.109,
-    "platelets": 0.046,
-    "gas_lactate": 0.136,
-    "k": 0.023,
-    "na": 0.003,
-    "cl": 0.006,
-    "urea": 0.0605,
-    "glucose": 0.028,
-    "gas_ph": 0.001,
-    "gas_hco3": 0.024,
-    "gas_paco2": 0.024,
-    "albumin": 0.016,
-    "hb": 0.0143,
-    "wbc": 0.0573,
-}
-
 # Sedation for GCS purposes: a hypnotic infusion running. Opioid infusions alone do not count.
 HYPNOTICS = ("propofol", "midazolam", "dexmedetomidine", "lorazepam", "ketamine", "thiopental")
 DELIRIUM_DRUGS = ("haloperidol", "quetiapine", "olanzapine", "risperidone")

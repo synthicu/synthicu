@@ -305,7 +305,7 @@ def database_within_source(database_path, source_root):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Local patient chart with durable replay and authored overlays. Synthetic data. Clinically unreviewed.")
+    parser = argparse.ArgumentParser(description="Local patient chart with durable replay and authored overlays. Synthetic data. Clinician-designed.")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--demo", action="store_true", help="Use only the hand-authored isolated UI demonstration fixture.")
     source.add_argument("--visible-dir", type=Path, help="Absolute path to an existing, trusted generated-cohort visible directory; never the cohort parent.")
@@ -344,7 +344,7 @@ def main(argv=None):
         # third-party Parquet errors, which could include source text.
         parser.exit(2, "The patient chart could not start. Check the visible contract, optional pyarrow dependency, mode and UTC cutoff. No patient data was served.\n")
     print(f"Patient chart: http://{args.host}:{server.server_port} — {args.mode} mode")
-    print("Synthetic data. Clinically unreviewed.")
+    print("Synthetic data. Clinician-designed.")
     if args.demo:
         print("DEMONSTRATION ONLY: hand-authored dummy records, not an existing synthetic cohort.")
     try:

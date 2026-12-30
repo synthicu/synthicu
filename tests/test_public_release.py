@@ -1,24 +1,34 @@
-"""Public package and payload smoke check. Synthetic data. Clinically unreviewed."""
+"""Public package and payload smoke check. Synthetic data. Clinician-designed."""
 import hashlib
 import json
 from pathlib import Path
 
 import synthicu
 
+# What each release calls its data. The check runs on the practice set of either.
+LABELS = {"0.1.0": "Synthetic data. Clinically unreviewed.", "0.1.1": "Synthetic data. Clinician-designed."}
+
+
+def label_of(version):
+    """The label of a release. An invented test package has a version of its own and carries the newest label."""
+    return LABELS.get(version, LABELS["0.1.1"])
+
 
 def test_public_package_and_payload():
     root = Path(__file__).resolve().parents[1]
     manifest = json.loads((root / "PUBLIC_TREE_MANIFEST.json").read_text())
-    assert synthicu.LABEL == manifest["label"] == "Synthetic data. Clinically unreviewed."
-    assert manifest["dry_run"] is True and manifest["publication_allowed"] is False
+    assert synthicu.LABEL == manifest["label"] == label_of(synthicu.__version__)
+    assert manifest["dry_run"] is False and manifest["publication_allowed"] is False
     assert len(manifest["source"]["commit"]) == 40
     assert len(manifest["allowlist_sha256"]) == 64
     for rel, record in manifest["files"].items():
         data = (root / rel).read_bytes()
         assert len(data) == record["bytes"]
         assert hashlib.sha256(data).hexdigest() == record["sha256"]
+    assert not [*(root / ".github").glob("README*")], "GitHub shows a README in .github before README.md: delete it"
     cohort = json.loads((root / "data/dev/manifest.json").read_text())
-    assert cohort["label"] == synthicu.LABEL
+    print("practice set of release", cohort["package_version"])
+    assert cohort["label"] == label_of(cohort["package_version"])
     assert cohort["seed"] == 20261007
 
 

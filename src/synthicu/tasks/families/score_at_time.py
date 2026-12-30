@@ -4,7 +4,7 @@ Gold is the Answer itself: codified, value, the registered tolerance, the Answer
 Answer.reasons. A SOFA component is read from the SOFA total's components, which hold each component's score, its
 alternatives (only those that differ) and its flags; this is what sofa(view, component=...) resolves (tested).
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

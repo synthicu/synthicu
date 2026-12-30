@@ -13,7 +13,7 @@ a LOINC or ICD-10-CM code keep it.
 ICD-10-CM codes appear in MIMIC in its undotted form; they are written here in the
 dotted form used with the FHIR system http://hl7.org/fhir/sid/icd-10-cm, as FHIR examples use it.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

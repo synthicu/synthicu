@@ -202,6 +202,10 @@ LATERALITIES = ("left", "right")  # procedures.laterality
 
 VISIBLE_TABLES: tuple[str, ...] = tuple(SPECIFIC)
 
+# Serve a value at T only if it was available by T and depends on nothing that happened after T.
+# A prescription's intended dates are known at filing. The viewer receives these same rules.
+INTENTIONS = {"prescriptions": ("start_time", "planned_end_time")}
+
 # Datetime columns, other than event_time and available_time, that may hold information
 # about the future. The view masks any value after T to NaT. An early dose falls due after it is
 # given, so its due time is hidden until it passes.
@@ -213,66 +217,42 @@ FUTURE_MASK: dict[str, list[str]] = {
     "prescription_holds": ["end_time"],
 }
 
-ORACLE_SCHEMA: dict[str, dict[str, str]] = {
-    "oracle_params": {"stay_id": "string", "script": "string", "params_json": "string"},
-    "oracle_latent": {
-        "stay_id": "string",
-        "time": TS,
-        "I": "float64",
-        "C": "float64",
-        "R": "float64",
-        "K": "float64",
-        "P": "float64",
-        "N": "float64",
-        "M": "float64",
-        "phase": "string",  # "early" | "peak" | "recovery" | "deterioration" | "end_of_life"
-    },
-    "oracle_truth": {"stay_id": "string", "time": TS, "item_key": "string", "value": "float64"},
-    "oracle_mess": {
-        "mess_id": "string",
-        "stay_id": "string",
-        "mess_type": "string",
-        "table": "string",
-        "row_ids": "string",
-        "true_value": "float64",
-        "charted_value": "float64",
-        "flagged_in_chart": "boolean",
-        "detail": "string",
-    },
-    "oracle_outcome": {
-        "stay_id": "string",
-        "script": "string",
-        "outcome": "string",  # "survived" | "died"
-        "outcome_time": TS,
-        "cause": "string",
-    },
-    # the hidden decision trace: each review of a monitoring
-    # sample and each respiratory decision on a gas, with the sample it was tied to and the result it read
-    "oracle_decisions": {
-        "stay_id": "string",
-        "time": TS,
-        "decision": "string",
-        "tied_to": TS,
-        "evidence_item": "string",
-        "evidence_sampled": TS,
-        "evidence_available": TS,
-        "decision_outcome": "string",
-    },
+# Every other actual timestamp gates the whole row, including an actual start.
+ACTUAL_STARTS = {
+    table: tuple(field for field, dtype in fields.items()
+                 if dtype == TS and field not in FUTURE_MASK.get(table, ())
+                 and field not in INTENTIONS.get(table, ()))
+    for table, fields in SPECIFIC.items()
 }
+
+# Apply each dependency before hiding its clock. Match only the specified status.
+DEPENDENCIES = {
+    "orders": {"cancelled_time": dict(field="status", match="cancelled", replacement="final")},
+    "medication_administrations": {"end_time": dict(field="dose")},
+    "prescriptions": {"stop_time": dict(field="stop_reason", require_time=True)},
+}
+
+# Tables that a developer's checkout adds. The package as shipped has none.
+try:
+    from synthicu.schema_extra import TABLES as EXTRA
+except ModuleNotFoundError as missing:
+    if missing.name != "synthicu.schema_extra":
+        raise
+    EXTRA: dict[str, dict[str, str]] = {}
 
 
 def columns(table: str) -> list[str]:
     if table in SPECIFIC:
         return list(COMMON) + list(SPECIFIC[table])
-    if table in ORACLE_SCHEMA:
-        return list(ORACLE_SCHEMA[table])
+    if table in EXTRA:
+        return list(EXTRA[table])
     raise KeyError(table)
 
 
 def dtypes(table: str) -> dict[str, str]:
     if table in SPECIFIC:
         return {**COMMON, **SPECIFIC[table]}
-    return dict(ORACLE_SCHEMA[table])
+    return dict(EXTRA[table])
 
 
 def empty(table: str) -> pd.DataFrame:

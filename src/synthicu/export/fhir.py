@@ -42,9 +42,9 @@ Mapping:
 - Codes only where synthicu.export.codes marks them verified against their code system; otherwise text.
 - Ids are the opaque ids the tools show (synthicu.tools.common.public_id, a keyed HMAC); with the
   same key a bundle and a server show the same ids. Every resource carries the label
-  "Synthetic data. Clinically unreviewed." as a meta tag.
+  "Synthetic data. Clinician-designed." as a meta tag.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -89,7 +89,7 @@ SPECIMEN_SYSTEM = "urn:synthicu:specimen"
 AGE_EXTENSION = "urn:synthicu:fhir:extension:age-at-admission"
 OMISSION_SYSTEM = "urn:synthicu:omission-code"  # the fixed list `omission_codes`; no external code is verified
 
-LABEL_TAG = {"system": LABEL_SYSTEM, "code": "synthetic-unreviewed", "display": LABEL}
+LABEL_TAG = {"system": LABEL_SYSTEM, "code": "synthetic-clinician-designed", "display": LABEL}
 PRESSURE_KEYS = ("sbp_art", "dbp_art", "sbp_nibp", "dbp_nibp")
 
 OBS_STATUS = {
@@ -866,8 +866,10 @@ class _Builder:
                 }
                 line = None
                 if org:
-                    res["valueCodeableConcept"] = _cc(list(C.ORGANISM_CODES.get(org, [])), ORGANISMS.get(org, org))
-                    line = f"{stage.capitalize()}: {ORGANISMS.get(org, org)}"
+                    # The coded category can cover several distinct laboratory reports.
+                    wording = text(r.get("value_text")) or ORGANISMS.get(org, org)
+                    res["valueCodeableConcept"] = _cc(list(C.ORGANISM_CODES.get(org, [])), wording)
+                    line = f"{stage.capitalize()}: {wording}"
                 elif text(r.get("value_text")):
                     res["valueString"] = text(r.get("value_text"))
                     line = f"{stage.capitalize()}: {text(r.get('value_text'))}"
@@ -1227,7 +1229,8 @@ def iter_resources(bundle: dict) -> Iterable[dict]:
 
 def export_cohort(cohort_path: Any, out: Any, as_of: Any = None, *, bundle_type: str = "collection", validate: bool = True,
                   key: str | bytes | None = None) -> dict:
-    """Write one Bundle per stay to out/<stay_id>.json and a manifest.json. Returns the manifest.
+    """Write one Bundle per stay to out/<stay_id>.json and a manifest.json. Returns the manifest, with the stays that were
+    not yet admitted at T.
 
     as_of: None (whole record), an ISO time (stays not yet admitted at T are skipped) or an offset
     after each stay's admission such as '+24h'. key: as for stay_bundle; one key for the whole export.
@@ -1259,5 +1262,9 @@ def export_cohort(cohort_path: Any, out: Any, as_of: Any = None, *, bundle_type:
         "files": files,
         "skipped_not_admitted": skipped,
     }
-    (root / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    filed = dict(manifest)
+    if as_of is not None:  # an admission after T is a later fact: the caller learns which stays, the folder does not
+        del filed["skipped_not_admitted"]
+        filed["not_yet_admitted"] = "left out of this export and not named"
+    (root / "manifest.json").write_text(json.dumps(filed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return manifest

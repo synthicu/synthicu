@@ -7,6 +7,9 @@ from typing import Any
 
 FAMILIES = ("latest_value", "score_at_time", "first_time", "update", "pending", "trend", "revision", "allergy", "medication")
 ANSWER_TYPES = ("number", "integer", "enum", "time", "list", "text")
+# The private tag of a latest-value key whose result the chart writes as "<N" or ">N" (tasks.common.reported_limit).
+# The key is N, and the scorer also takes the chart's own form.
+LIMIT_TAGS = {"<": "below_limit", ">": "above_limit"}
 
 
 @dataclass

@@ -68,7 +68,7 @@ DEFAULT_URLS = {"openai": "https://api.openai.com/v1", "anthropic": "https://api
 SPEND_EXPECTED_RATIO = 0.30
 SPEND_EXPECTED_RATIO_RANGE = (0.05, 1.0)
 # The hard ledger counts them in full and must stay at or under the cap plus
-# this allowance: the most an arm's true bill can pass its cap, per invocation.
+# this allowance before a request is sent, per invocation.
 SPEND_OVERSHOOT_USD = 5.00
 SPEND_OVERSHOOT_MAX_USD = 25.00
 
@@ -101,7 +101,7 @@ RESPONSES_MODELS = ("gpt-6-astra", "gpt-6.1-sol")
 
 
 def named(model, names):
-    """The model is one of these names or a dated snapshot of one."""
+    """The model is one of these names, or one of them followed by "-20" (a dated snapshot)."""
     return any(model == name or model.startswith(name + "-20") for name in names)
 
 
@@ -168,7 +168,7 @@ LONG_FIELDS = ("long_context_tokens", "long_input_price", "long_output_price", "
 PRICE_FIELDS = ("input_price", "output_price", "cache_read_price", "cache_write_price") + LONG_FIELDS
 
 # These identify candidate models, not an authorised roster or a recorded rate set.
-# None means PENDING. Implicit caching has no cache-write/storage charge.
+# None means that the price is not set yet. Implicit caching has no cache-write/storage charge.
 GEMINI_PRICES = {model: {**dict.fromkeys(PRICE_FIELDS), "cache_write_price": 0.0,
                         "long_cache_write_price": 0.0}
                  for model in ("gemini-4-carbon", "gemini-4-argon")}
@@ -178,7 +178,7 @@ AZURE_PRICES = {"PENDING": {"PENDING": dict.fromkeys(PRICE_FIELDS)}}
 
 
 def price_defaults(provider, model, base_url, service_tier="default"):
-    """The PRICES row of a model and tier at OpenAI's URL, or nothing for any other."""
+    """The listed prices of a model and tier at its maker's own URL, or nothing for any other."""
     if provider == "google-gemini" and base_url == DEFAULT_URLS["google-gemini"]:
         return dict(GEMINI_PRICES.get(model, {}))
     if provider == "openai" and base_url == DEFAULT_URLS["openai"]:
@@ -189,7 +189,7 @@ def price_defaults(provider, model, base_url, service_tier="default"):
 
 
 def rate_defaults(provider, model, base_url):
-    """Published standard profiles checked 20 October 2026; see docs/RUNNER.md.
+    """Published standard profiles checked 20 October 2026.
 
     Account, project and Evaluation limits may be lower. Unknown models and
     compatible endpoints require explicit limits for a round.
@@ -433,28 +433,26 @@ class RunConfig(BaseModel, metaclass=_RunConfigMeta):
                                         le=SPEND_EXPECTED_RATIO_RANGE[1])
     spend_overshoot_usd: float = Field(default=SPEND_OVERSHOOT_USD, ge=0, le=SPEND_OVERSHOOT_MAX_USD)
     prompt_caching: bool = True  # Anthropic: explicit 5-minute breakpoints; OpenAI Responses: 30-minute implicit
-    # The OpenAI API for this model. Unset: Responses for RESPONSES_MODELS at OpenAI's
-    # URL, else Chat Completions. The resolved value is part of the run identity.
+    # The OpenAI API for this model. Unset: set by the provider and the model. The
+    # resolved value is part of the run identity.
     openai_api: Literal["chat_completions", "responses"] | None = None
     # Responses API only: the reasoning items from earlier turns the model may use. Always
     # sent, never left to the API default. The leaderboard runs set all_turns.
     reasoning_context: Literal["current_turn", "all_turns"] | None = None
-    # OpenAI only: the service tier sent with every request, which sets the price. Unset:
-    # "default" (the Standard table) at OpenAI's URL; nothing for compatible endpoints.
+    # The service tier sent with every request, which sets the price. Unset: "default"
+    # at OpenAI's URL and on Bedrock Chat, nothing elsewhere.
     service_tier: Literal["default", "flex"] | None = None
-    # Compatibility switches for the pilot, never automatic fallback to another model.
+    # Switches for servers that take the older field names, never automatic fallback to another model.
     openai_output_field: Literal["max_completion_tokens", "max_tokens"] = "max_completion_tokens"
     openai_send_store: bool = True
     openai_send_parallel: bool = True
-    # Compatible endpoints only (provider openai at another URL): the provider's own
-    # exhausted-balance codes that stop the arm. HTTP 402 always stops it. A paid round
-    # on a compatible endpoint must declare the list, even if empty. Omitted when unset.
+    # The provider's own exhausted-balance codes that stop the arm. Omitted when unset.
     billing_stop_codes: list[str] | None = Field(default=None, max_length=16)
     # The platform content filter this route ran under, for the
     # commitment. Azure: the deployment's content-filter policy name, declared by
     # the operator (the request never names it). Gemini: gemini.SAFETY_SETTINGS_SENT,
-    # what the route sends. Required for a paid round on those routes, refused on
-    # every other route, and omitted from settings when unset.
+    # what the route sends. Required for a paid round on those routes and
+    # omitted from settings when unset.
     platform_filter: str | None = None
     round_id: str | None = None
     # Frozen in run identity, including when disabled.
@@ -539,7 +537,7 @@ class RunConfig(BaseModel, metaclass=_RunConfigMeta):
         if self.provider not in ("anthropic-bedrock", "bedrock-chat-completions") and any(value is not None for value in (
                 self.bedrock_region, self.bedrock_credential_source,
                 self.bedrock_access_key_id_env, self.bedrock_secret_access_key_env)):
-            raise ValueError("Bedrock settings require the anthropic-bedrock provider.")
+            raise ValueError("Bedrock settings require a Bedrock provider.")
         official = self.provider == "openai" and self.base_url == DEFAULT_URLS["openai"]
         if self.billing_stop_codes is not None:
             if not (self.provider == "anthropic-bedrock" or (self.provider == "openai" and not official)):
@@ -560,7 +558,7 @@ class RunConfig(BaseModel, metaclass=_RunConfigMeta):
         elif self.provider == "bedrock-chat-completions":
             self.openai_api = self.openai_api or "chat_completions"
         elif self.openai_api is not None:
-            raise ValueError("openai_api applies to the openai provider only")
+            raise ValueError("openai_api does not apply to this provider")
         if self.reasoning_context is not None and self.openai_api != "responses":
             raise ValueError("reasoning_context applies to the Responses API only")
         if self.provider in ("openai", "azure-openai"):
@@ -569,7 +567,7 @@ class RunConfig(BaseModel, metaclass=_RunConfigMeta):
         elif self.provider == "bedrock-chat-completions":
             self.service_tier = self.service_tier or "default"
         elif self.service_tier is not None:
-            raise ValueError("service_tier applies to the openai provider only")
+            raise ValueError("service_tier does not apply to this provider")
         table = price_defaults(self.provider, self.model, self.base_url, self.service_tier)
         if not any(getattr(self, key) is not None for key in PRICE_FIELDS):
             # No price given: the table's row for the model and tier. Any given price replaces the row.
@@ -654,15 +652,15 @@ class RunConfig(BaseModel, metaclass=_RunConfigMeta):
             if self.round_id:
                 bedrock_chat.validate_settings(self)
         elif self.bedrock_output_burndown is not None:
-            raise ValueError("Bedrock settings require the anthropic-bedrock provider.")
+            raise ValueError("Bedrock settings require a Bedrock provider.")
         if self.provider != "bedrock-chat-completions" and (
                 self.bedrock_cache_reads_excluded is not None or "bedrock_cache_reads_excluded" in self.model_fields_set):
             raise ValueError("The Bedrock cache-read quota declaration requires bedrock-chat-completions.")
         if self.platform_filter is not None:
-            # The mock keeps a parent's record: a catch-up or part-two mock copy of an
+            # The mock keeps a parent's record: a catch-up or follow-on mock copy of an
             # Azure or Gemini arm changes only its provider.
             if self.provider not in PLATFORM_FILTER_ROUTES + ("mock",):
-                raise ValueError("platform_filter applies to the Azure and Gemini routes only")
+                raise ValueError("platform_filter does not apply to this provider")
             if not PLATFORM_FILTER_PATTERN.fullmatch(self.platform_filter):
                 raise ValueError("platform_filter must be a plain policy or setting name")
             if (self.provider == "google-gemini" and self.platform_filter.upper() != "PENDING"

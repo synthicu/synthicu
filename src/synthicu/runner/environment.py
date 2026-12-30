@@ -137,6 +137,9 @@ async def connect(config: RunConfig, redactor: Redactor):
             transport = None
             revision = config.server_revision
         else:
+            from synthicu import ChartSetError
+            from synthicu.record.store import check_same_set
+            from synthicu.tasks.generate import load_items
             from synthicu.tasks.source import JsonlTaskSource
             from synthicu.tools.common import process_id_key
             from synthicu.tools.server import create_app
@@ -145,6 +148,10 @@ async def connect(config: RunConfig, redactor: Redactor):
             root = Path(scratch) / "cohort"
             tasks = None if config.episode_type == "rolling" else Path(config.tasks or Path(config.cohort) / "tasks.jsonl")
             revision = prepare_cohort(Path(config.cohort), tasks, root)
+            try:  # the snapshot holds the same bytes; the folders of the user give the names
+                check_same_set(config.cohort, load_items(root / "tasks.jsonl") if tasks else [], tasks)
+            except ChartSetError as exc:
+                raise ValueError(str(exc)) from None  # run-agent shows the reason of a plain ValueError alone
             # Freeze the effective key for both the existing server and the private
             # index. No key or source metadata is added to an HTTP response.
             id_key = id_key or process_id_key()

@@ -2,13 +2,13 @@
 
 `audit(obj, as_of)` lists problems:
 - a timestamp after T except a prescription's planned end and next due time in their exact tool/FHIR locations;
-- an oracle table name, or an oracle-only column name used as a key or quoted in text
-  (names from synthicu.schema.ORACLE_SCHEMA; this module never imports synthicu.oracle);
-- a text field that states a computed score (binding rule 6).
+- a key or a word that starts with `oracle_`, or the name of a table or column that synthicu.schema.EXTRA adds,
+  used as a key or quoted in text;
+- a text field that states a computed score.
 
 Used by the tests; cheap enough to call on any response.
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ SCORE_PATTERNS: tuple[re.Pattern, ...] = (
 
 
 def oracle_table_names() -> set[str]:
-    return set(schema.ORACLE_SCHEMA)
+    return set(schema.EXTRA)
 
 
 def oracle_only_columns() -> set[str]:
@@ -46,14 +46,13 @@ def oracle_only_columns() -> set[str]:
     for cols in schema.SPECIFIC.values():
         visible |= set(cols)
     oracle = set()
-    for cols in schema.ORACLE_SCHEMA.values():
+    for cols in schema.EXTRA.values():
         oracle |= set(cols)
     return oracle - visible
 
 
-# Distinctive oracle names that must not appear even inside text (short generic ones such as
-# "time", "value" or the driver letters are checked as keys only). oracle_phase is a reserved name,
-# checked in text like the others; it is not a column (the phase column lives in oracle_latent).
+# Distinctive names that must not appear even inside text (short generic ones are checked as keys only).
+# oracle_phase is a reserved name, checked in text like the others.
 _DISTINCTIVE = {c for c in oracle_only_columns() if "_" in c} | oracle_table_names() | {"oracle_phase"}
 _ORACLE_WORD = re.compile(r"\boracle\b", re.I)
 
@@ -147,7 +146,7 @@ def audit(obj: Any, as_of: Any | None = None, *, check_keys: bool = True, check_
     if check_keys:
         bad_keys = oracle_only_columns() | oracle_table_names()
         for path, k in iter_keys(obj):
-            if k in bad_keys:
+            if k in bad_keys or str(k).lower().startswith("oracle_"):
                 problems.append(f"{path}: oracle name {k!r} used as a key")
     for path, s in iter_strings(obj):
         low = s.lower()

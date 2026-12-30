@@ -24,9 +24,9 @@ def protect_parser(parser):
 def add_parser(sub):
     parser = sub.add_parser("run-agent", help="evaluate a model through the agent environment (defaults to mock)")
     protect_parser(parser)
-    parser.add_argument("--config", help="JSON object of RunConfig settings; never put credentials here")
-    parser.add_argument("--tier", choices=("smaller", "base", "larger"), help="tier in the separate round-plan config")
-    parser.add_argument("--stays", type=int, help="frozen stay count for the selected round tier")
+    parser.add_argument("--config", help="path to a JSON file of RunConfig settings; never put credentials in it")
+    parser.add_argument("--tier", choices=("smaller", "base", "larger"), help="tier in the separate round-plan config (private runner only)")
+    parser.add_argument("--stays", type=int, help="frozen stay count for the selected round tier (private runner only)")
     for field in ("provider", "model", "base_url", "api_key_env", "cohort", "tasks", "server_url", "server_revision",
                   "out", "split", "reasoning_effort", "mock_script", "user_messages", "round_id", "id_key_env",
                   "openai_output_field", "openai_api", "reasoning_context", "service_tier", "episode_type",
@@ -45,13 +45,14 @@ def add_parser(sub):
     parser.add_argument("--all-tasks", action="store_true", help="every selected task rather than a sample per family")
     parser.add_argument("--resume", action="store_true", default=None)
     parser.add_argument("--freeze-round-plan", action="store_true", default=None,
-                        help="freeze selection and create its zero-spend record without running episodes")
+                        help="freeze selection and create its zero-spend record without running episodes (private runner only)")
     for field in ("prompt_caching", "openai_send_store", "openai_send_parallel"):
         parser.add_argument("--" + field.replace("_", "-"), action=argparse.BooleanOptionalAction, default=None)
 
 
 def execute(args):
     from synthicu.runner.core import format_summary, run
+    from synthicu.tasks.score import do_nothing_line
 
     redactor = Redactor()
     try:
@@ -95,6 +96,11 @@ def execute(args):
             register_round_salt(config.round_plan, redactor)
         report = asyncio.run(run(config, redactor=redactor))
         print(redactor.text(format_summary(report)))
+        results = Path(config.out) / "results.json"
+        if not config.server_url and config.episode_type != "rolling" and config.round_plan is None and results.is_file():
+            rows = json.loads(results.read_text(encoding="utf-8"))["results"]
+            print(redactor.text(do_nothing_line(config.tasks or Path(config.cohort) / "tasks.jsonl",
+                                                (row["task_id"] for row in rows if row.get("scored", True)))))
         if report.get("frozen_round"):
             return 0
         if "round_completeness" in report:
@@ -113,7 +119,7 @@ def execute(args):
         # runner's own checks, such as the output folder) shows its reason, after redaction.
         reason = ": " + redactor.text(str(exc)) if type(exc) is ValueError else ""
         print(f"run-agent could not load or validate the run{reason}; check paths, credentials, settings and resume "
-              f"identity in docs/RUNNER.md ({type(exc).__name__})", file=sys.stderr)
+              f"identity ({type(exc).__name__})", file=sys.stderr)
     except Exception as exc:
         print(f"run-agent failed ({type(exc).__name__}); no raw request or error body was logged", file=sys.stderr)
     return 2

@@ -2,7 +2,7 @@
 
 Source: the RCP's NEWS2 chart and clinical response, read for their table and their ambiguities. The choices
 this build makes are listed below.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 
 - The score takes the latest value in (T - 24 h, T] of each of the six readings: respiration rate, SpO2, systolic
   pressure, pulse, temperature and consciousness. The age of a reading is not flagged.

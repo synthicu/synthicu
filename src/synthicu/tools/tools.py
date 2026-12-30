@@ -8,11 +8,11 @@
 - times are ISO 8601 UTC with a trailing Z; row, order and specimen ids are opaque keyed hashes
   (common.public_id), so they cannot be inverted to find rows not yet visible;
 - outputs carry raw chart data only: no computed scores, no "latest" or "worst" summaries.
-  get_fluid_balance adds the plain totals of the entries it returns;
+  get_fluid_balance adds the plain totals of the current, valid entries in the window;
 - as a second line of defence after the view, rows timed after T are dropped and any other time
   after T is blanked, except already visible prescription intentions (start and planned end).
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -279,7 +279,7 @@ def _check_items(requested: list[str], tool: str, table: str, view: StayView) ->
                 raise ToolError(f"item {key!r} is shown by {_item_tool(key)}, not {tool}")
         elif key not in present:
             hint = difflib.get_close_matches(key, list(ITEMS), n=3)
-            more = f"; did you mean {', '.join(hint)}?" if hint else ""
+            more = f"; did you mean {', '.join(hint)}?" if hint else "."
             raise ToolError(f"unknown item {key!r}{more} Use search_items to find item keys.")
         if key not in out:
             out.append(key)
@@ -590,7 +590,7 @@ def _meds(view: StayView, args: dict, infusions: bool) -> dict:
         for d in drugs:
             if d not in known:
                 hint = difflib.get_close_matches(d, list(DRUGS), n=3)
-                more = f"; did you mean {', '.join(hint)}?" if hint else ""
+                more = f"; did you mean {', '.join(hint)}?" if hint else "."
                 raise ToolError(f"unknown drug {d!r}{more} Use search_items to find drug keys.")
         df = df[df["drug_key"].isin(list(drugs))]
     if not df.empty:

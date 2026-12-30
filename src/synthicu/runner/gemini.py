@@ -17,7 +17,7 @@ from synthicu.runner.safety import credential, rate_hint
 
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 PENDING_LINE = "Gemini live use requires confirmed model, price, limit and route records."
-THINKING_LEVELS = ("low", "medium", "high")  # the round's Gemini models ran at high
+THINKING_LEVELS = ("low", "medium", "high")
 THINKING_LEVEL_REFUSED = "Gemini reasoning_effort must be low, medium or high (thinkingConfig.thinkingLevel)."
 _MODEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
@@ -77,8 +77,7 @@ def require_paid_round(config, admitted):
         raise ValueError("Gemini episode differs from its admitted paid-round configuration.")
 
 
-# The red-team round runner's own admission (that runner is not in this release). The paid round's admission
-# above is unchanged and a round config never passes this one. It requires every declaration validate_settings
+# A second admission beside the one above. It requires every declaration validate_settings
 # requires, a guard with no overshoot and an expected ratio of 1, and no round.
 REDTEAM_FIELDS = ("provider", "model", "base_url", "api_key_env", "input_price", "output_price", "cache_read_price",
                   "cache_write_price", "long_context_tokens", "long_input_price", "long_output_price",
@@ -88,7 +87,7 @@ REDTEAM_FIELDS = ("provider", "model", "base_url", "api_key_env", "input_price",
 
 
 class RedteamAdmission:
-    """An opaque record of one admitted red-team Gemini config. No setting appears in repr."""
+    """An opaque record of one admitted config. No setting appears in repr."""
 
     __slots__ = ("_values",)
 
@@ -445,7 +444,7 @@ class GeminiModel:
         if config.reasoning_effort is not None and config.reasoning_effort not in THINKING_LEVELS:
             raise ValueError(THINKING_LEVEL_REFUSED)
         if not isinstance(transport, httpx.MockTransport):
-            if _redteam is not None:  # the red-team round runner's admission (not in this release); the round's is unchanged
+            if _redteam is not None:
                 require_redteam(config, _redteam)
             else:
                 require_paid_round(config, _paid_round)

@@ -1,1 +1,1 @@
-"""Part of synthicu. Synthetic data. Clinically unreviewed."""
+"""Part of synthicu. Synthetic data. Clinician-designed."""

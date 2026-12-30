@@ -34,7 +34,7 @@ The rules of the checkpoints:
 No sampler, solver, score or public schema of the single-time tasks is changed.
 Gold builders accept StayView only. Episode length is never chosen from future
 rows, and no future checkpoint or private change label enters a public brief.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

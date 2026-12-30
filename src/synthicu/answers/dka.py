@@ -3,7 +3,7 @@
 Source: the JBDS guideline, read for its criteria, its ambiguities and where this build differs from it.
 The rule as the code applies it is stated below, with each choice beside the code that makes it.
 The answer follows the reference: it reads the record.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 
 - DKA: each criterion of the diagnosis met on a result in the view at some time so far (the build's reading):
   glucose above 11 mmol/L or known diabetes; capillary ketones above 3 mmol/L; a pH below 7.3 or a

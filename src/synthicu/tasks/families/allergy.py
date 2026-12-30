@@ -2,7 +2,7 @@
 
 Unconfirmed labels are still recorded labels. This asks what the chart says,
 not whether the patient has a confirmed clinical allergy.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from synthicu.schema import ALLERGY_KEYS

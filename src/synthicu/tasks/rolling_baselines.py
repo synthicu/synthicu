@@ -5,7 +5,7 @@ Run: python -m synthicu.tasks.rolling_baselines --cohort data/dev --out data/rol
 Agents receive a public checkpoint, their own earlier answer and a tool callable.
 They never receive gold, StayRecord or future views. The runner builds gold once
 per checkpoint. No model or network call is made.
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations

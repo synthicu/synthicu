@@ -18,6 +18,7 @@ import stat
 from synthicu.runner.safety import (
     MASK, TOKEN_FORM, _NoExport, _RedactionError, _SecretGroups, _SecretHolder, _secret_operation,
 )
+from synthicu.json_depth import exceeds_json_depth
 
 
 class _Salt(_SecretHolder):
@@ -72,7 +73,10 @@ class TokenLedger(_NoExport):
                         raise _RedactionError("ledger_file")
                     os.fchmod(fh.fileno(), 0o600)
                     try:
-                        document = json.load(fh)
+                        raw = fh.read()
+                        if exceeds_json_depth(raw):
+                            raise ValueError("JSON nesting depth exceeded")
+                        document = json.loads(raw)
                     except (ValueError, UnicodeError, RecursionError):
                         raise _RedactionError("ledger_invalid")
                 self._load(document)

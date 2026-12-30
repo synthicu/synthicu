@@ -14,7 +14,7 @@ Per stay, deterministic for a seed (a per-stay random stream from the seed and t
 
 Writes JSONL of TaskItem.to_dict() and a summary JSON next to it (<name>.summary.json).
 
-Synthetic data. Clinically unreviewed.
+Synthetic data. Clinician-designed.
 """
 
 from __future__ import annotations
@@ -191,10 +191,8 @@ def _weighted(rng: random.Random, weights: dict[str, float]) -> str:
     return rng.choices(keys, weights=[weights[k] for k in keys], k=1)[0]
 
 
-# Decoys: a second, different pending or revision item in a share of
-# stays, so that the id counter 02 of these families has ordinary support and an item that takes it is not marked by
-# its counter alone. Each comes from its own stream, after the first item of its family, so no other draw moves and no
-# ordinary id changes. The shares are this suite's choice.
+# A second, different pending or revision item in a share of stays. Each comes from its own stream, after the first
+# item of its family, so no other draw moves and no other id changes. The shares are this suite's choice.
 SECOND_SHARE = {"pending": 0.5, "revision": 0.5}
 SECOND_APART = 12 * HOUR  # the second item's clock is at least this far from the first's: another result, not a series
 
